@@ -2,10 +2,10 @@
 
 **繁體中文** | [English](README_en.md) | [日本語](README_ja.md) | [한국어](README_ko.md)
 
-讓 AI 助理熟悉 Meta Threads API 的技能（skill）：幫你寫、檢查、除錯串接程式，也能用你的 token 直接發文、回覆、查數據，或把 Threads 貼文嵌入你的網站。
+讓 AI 助理熟悉 Meta Threads API 的技能（skill）：幫你寫、檢查、除錯串接程式，也能用你的 token 直接發文、回覆、查數據，或把 Threads 貼文、個人檔案嵌入你的網站。
 
 - 採用 [Agent Skills](https://agentskills.io) 格式（一個資料夾加一份 `SKILL.md`），Claude Code、Claude 應用程式、ChatGPT、OpenAI Codex、GitHub Copilot、Cursor、Gemini CLI、Devin Desktop（原 Windsurf）、OpenCode 等十多種工具都能安裝。
-- 內容整理自 Meta 官方文件（2026-10-23 同步，涵蓋到 2026-08-18 的 changelog）。嵌入貼文的部分另外參考 2026 年 10 月實際讀取的 embed.js 程式碼、實測結果，以及兩個實際專案的經驗。
+- 內容整理自 Meta 官方文件（2026-11-14 同步；changelog 最新一筆仍是 2026-08-18，之後的文件修改官方沒有記進 changelog）。嵌入貼文的部分另外參考 2026 年 10–11 月實際讀取的 embed.js 程式碼、實測結果，以及兩個實際專案的經驗。
 - 技能本身用英文撰寫，AI 助理會用你使用的語言回覆。下文以 Claude 為例說明。
 - 非 Meta 官方專案。
 - 介紹網站：<https://scorpio-meow.github.io/Threads-skill/>，可以直接在瀏覽器試用「送出前先檢查」。
@@ -199,13 +199,13 @@ Claude 會依序：
 
 Claude 會：
 
-- 用 oEmbed 取得嵌入碼（2026 年 3 月起不需要 token），或從驗證過的貼文網址組出嵌入標記（含 embed.js 移除備援連結要用的 `id`），不把存下來的 HTML 直接用 innerHTML 塞進頁面；比對和去重用貼文的短碼，不用原始網址。
+- 用 oEmbed 取得嵌入碼（2026 年 3 月起不需要 token；貼文和個人檔案都能嵌入，`theme` 可選淺色、深色或自動），或從驗證過的貼文網址組出嵌入標記（含 embed.js 移除備援連結要用的 `id`），不把存下來的 HTML 直接用 innerHTML 塞進頁面；比對和去重用貼文的短碼，不用原始網址。
 - 整頁只載入一次 embed.js，新增貼文後呼叫 `window.instgrm.Embeds.process()`；也會提醒 CSP 要允許 `https://www.threads.com` 的 script 和 iframe。
 - 不能載入 embed.js 的地方（嚴格的 CSP、Chrome 擴充功能頁面）直接用 iframe 嵌 `/embed/`，用嵌入頁以純數字回報的高度調整 iframe，深色主題加 `?theme=dark`。
-- 一頁放很多則時分頁或依序載入，避免被 Threads 限流；以「第一次回報的高度大於 0」判斷成功，失敗的貼文換成連到原文的備援卡片，連續失敗就暫停一段時間再繼續。
+- 一頁放很多則時分頁或依序載入，而且只載入畫面附近的貼文，避免被 Threads 限流，也避免畫面外的嵌入回報高度 0 而消失；以「第一次回報的高度大於 0」判斷成功，回報 0 的貼文等進入畫面再重試，失敗的貼文換成連到原文的備援卡片，連續失敗就暫停一段時間再繼續。
 - 定期檢查貼文是否還在時用 oEmbed，只在回 `code 24`（Media Not Found）時移除，其他錯誤都當成暫時性問題。被刪的貼文在頁面上會顯示「無法顯示串文」卡片，看起來像載入成功，所以只能靠 oEmbed 找出來。只開放登入者觀看的貼文則相反：oEmbed 照樣回嵌入碼，但沒登入 Threads 或封鎖第三方 Cookie 的訪客看不到，技能會說明怎麼分辨。
 
-embed.js 的載入方式和嵌入頁的高度回報官方沒有文件，這部分來自 2026 年 10 月實際讀取的 embed.js 程式碼、在測試頁載入真的嵌入的結果，以及兩個實際專案（貼文展示網站和 Chrome 擴充功能）的經驗，Meta 之後可能改變。
+embed.js 的載入方式和嵌入頁的高度回報官方沒有文件，這部分來自 2026 年 10–11 月實際讀取的 embed.js 程式碼、在測試頁載入真的嵌入的結果，以及兩個實際專案（貼文展示網站和 Chrome 擴充功能）的經驗，Meta 之後可能改變。
 
 ### 裝了有什麼差別
 
@@ -279,7 +279,7 @@ token 要有對應的權限：
 | 8 | 權限、App Review、OAuth、token 續期 |
 | 9 | 配額與流量限制 |
 | 10 | Webhook |
-| 11 | 嵌入貼文：oEmbed、embed.js 的載入方式、嵌入頁的高度回報、直接嵌 `/embed/`、大量嵌入時的節流與失敗處理；Web Intents |
+| 11 | 嵌入貼文與個人檔案：oEmbed（含主題）、embed.js 的載入方式、嵌入頁的高度回報、直接嵌 `/embed/`、大量嵌入時的節流與失敗處理；Web Intents |
 | 12 | 疑難排解：常見錯誤的原因和修法 |
 | 13 | 官方範例裡不能照抄的錯誤 |
 | 14 | 參考用戶端 [`scripts/threads_client.py`](threads-api/scripts/threads_client.py) 的用法與 spec 範例 |
@@ -340,8 +340,9 @@ python3 threads-api/scripts/threads_client.py delete <media-id>           # 刪�
 - 測試只在 Claude 上跑過，其他工具應該能照同樣的流程運作，但沒有實測。
 - Claude 應用程式預設連不到 Threads API，代操作要在自己的電腦上執行。代操作也需要工具能執行終端機指令。
 - 官方文件有幾處互相矛盾或沒說清楚，例如地點搜尋要用 `q` 還是 `query`、限時貼文加上不支援的功能時 API 會報錯還是直接忽略、webhook 需不需要 App Review。技能遇到時會照實說明，不會自行假設。
-- embed.js 的載入行為（一次最多載入 3 則、`instgrm.Embeds.process()`、`data-theme`、嵌入頁的高度回報等）官方沒有文件，是 2026 年 10 月觀察到的，Meta 可能隨時改變。嵌入頁偶爾會回報高度 0，原因還沒找出來。
-- 官方文件在 2026-10-23 重新同步，changelog 最新一筆是 2026-08-18；之後的變動請以[官方 changelog](https://developers.facebook.com/documentation/threads/changelog) 為準。
+- embed.js 的載入行為（一次最多載入 3 則、`instgrm.Embeds.process()`、`data-theme`、嵌入頁的高度回報、在畫面外載入時回報 0 等）官方沒有文件，是 2026 年 10–11 月觀察到的，Meta 可能隨時改變。
+- 1.6 版的修改（`is_made_with_ai`、個人檔案嵌入、`theme`、高度 0 的原因與重試方式）還沒有重跑評測。
+- 官方文件在 2026-11-14 重新同步，changelog 最新一筆仍是 2026-08-18。Meta 也會改文件卻不記進 changelog，之後的變動請以[官方 changelog](https://developers.facebook.com/documentation/threads/changelog) 和各頁文件為準。
 - 不涵蓋 Threads 廣告（屬於 Marketing API）。
 
 ## 參與貢獻

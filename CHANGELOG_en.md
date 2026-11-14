@@ -4,6 +4,44 @@
 
 Notable changes to this project are recorded here, following the format of [Keep a Changelog](https://keepachangelog.com/en/1.1.0/). Version numbers follow `metadata.version` in `threads-api/SKILL.md`, and the Agensi listing uses the same numbers; changes before 1.0 are grouped by date.
 
+## [1.6] - 2026-11-14
+
+### Changed
+
+- SKILL.md updated from the official docs as re-synced on 2026-11-14. The official changelog's newest entry is still 2026-08-18, but 47 of the 49 pages changed their content and 31 changed their titles (mostly to sentence case). None of the items below is recorded in the changelog:
+  - Sections 4.1–4.3: a new publishing parameter, `is_made_with_ai`. Setting it to `true` discloses that the post contains AI-generated content and shows the AI info label; it works for text, image, video and carousel posts, and defaults to `false`. It's set when creating the container, not when publishing; on a carousel it can only go on the parent, and setting it on an item returns an error. Leaving it off doesn't stop Threads from adding the AI label automatically. The ghost post row now also says not to count on the AI label.
+  - Section 11.1: oEmbed can also embed profiles (`https://www.threads.com/@{username}`), showing the name, profile picture, bio, follower count and a “Follow” button; profiles of private, inactive or age-restricted accounts, and of users who turned off embeds, aren't supported. A new `theme` parameter takes `light` (the default), `dark` or `auto`. On threads.com the embed dialog opens from a post's ⋯ menu or its share menu and offers Light, Dark or Auto, and “Copy” copies the code for the selected mode; [Threadkeep](https://github.com/Scorpio-meow/Threadkeep) observed that the dialog opens on Light.
+  - Section 4.2: the docs now describe `text_entities` offsets as “whole numbers such as 0 and 7”, matching the examples, so the note that the description says positive whole numbers while the examples start at 0 is dropped. The docs now consistently put `crossreshare_to_ig_status` for cross-sharing to Instagram Stories on the publish response, so there's no need to check both anymore.
+  - Section 5:
+    - The examples now wrap a post's `location` field in `{"data": [{…}]}`; the skill says to read `location.data[0]` and to handle the old flat shape too.
+    - The keyword search example responses now use `TEXT_POST`, so the note to accept both `TEXT` and `TEXT_POST` is dropped.
+    - The `since`/`until` format changed from “a date strtotime can parse” to “a Unix timestamp or a date such as `2026-01-01`”.
+    - The own-posts fields gain `allowlisted_country_codes`, listed on the geo-gating page.
+  - Section 7: `since`/`until` for account-level insights accept dates too; the lower bound is unchanged.
+  - Section 8.4: the long-lived token page rewrote its note on private profiles and now only says that refreshing doesn't extend a private profile's 90-day permission grant. The skill drops the line that private profiles' tokens still refresh, since the docs no longer state it.
+  - Section 13: Meta fixed most of the broken examples, and these are off the list:
+    - `curl -X GET -F`, a missing `?` or `/v1.0`, and unbalanced quotes.
+    - `access_tokens=` and `acceess_denied`.
+    - The three mistakes in the Share to Instagram Stories example, and the carousel item missing `media_type`.
+    
+    Three items remain: JSON parameters sent with plain `-d` and not encoded, the un-encoded URL in the oEmbed example, and `q`/`query` for location search. It also notes that code written from older copies of the docs may still use `-X GET -F`.
+- Section 11 of SKILL.md expanded from tests run on 2026-11-14:
+  - oEmbed's output now always carries `data-theme`, `light` by default. The fallback card's maximum width follows `maxwidth`, 658px by default (650px in October); the fallback card is white in all three themes. An invalid `theme` returns HTTP 500 and `code 100`, a validation error like an invalid `maxwidth`, so don't retry it; uppercase values are accepted too.
+  - Profile embeds use the same blockquote (`id="ig-tp-<username>"`) and go through the same embed.js flow as posts, with the height also reported as a bare number. An unknown username gets HTTP 400, `code 100`, subcode `2207047` from oEmbed, not `code 24`; the embed page shows “Cannot display profile” and reports about 194px. Profiles are matched by username.
+  - The cause of the embed page's 0 height reports is found: an embed that loads while it isn't being rendered reports 0. In testing, every embed placed 6,000px below the fold reported 0, and so did every embed on a page in a hidden browser pane or in a window that wasn't being painted. No new report comes when the embed later scrolls into view, and embed.js has already removed the fallback link, so the post just disappears. Re-inserting the blockquote while it's in view and calling `process()` gets a normal report. Sections 11.2 and 11.3 now say:
+    - Only process cards near the viewport.
+    - Retry an embed that reported 0 once it's in view, and count it as failed only if it reports 0 again while visible.
+    - Assume a rate limit only after several embeds in a row fail while in view.
+    - Don't process new embeds in a hidden tab. A window that isn't being painted can still have `document.hidden` as `false`, so go by the report.
+    
+    The retry steps are filled in too: if embed.js has already removed the blockquote, insert a new one.
+  - Section 12 (Troubleshooting): adds an “Embed shows "Cannot display profile", or profile oEmbed fails” row; the “Embed leaves an empty gap or disappears” row now gives the cause of the 0 height; the oEmbed HTTP 500 row adds `theme`.
+- `check()` in the reference client `scripts/threads_client.py` reports an error when a carousel item sets `is_made_with_ai`, and a warning when a ghost post sets it.
+- The note on the docs at the top of SKILL.md now reads “synced 2026-11-14; the changelog's newest entry is still 2026-08-18”, and warns that Meta changes the docs without recording it in the changelog. For new questions, check the relevant pages as well as the changelog: any docs URL plus `.md` returns the page as Markdown, and `llms.txt` lists every page. The description and the Embed job at the top now include profiles.
+- `metadata.version` in `threads-api/SKILL.md` raised to 1.6.
+- The introduction and the “Embedding”, “Documentation” and “Known limitations” sections of all four READMEs, plus the doc-sync date and the embedding text on the site and in `docs/llms.txt`, are updated to match.
+- The evals haven't been rerun for this version's changes.
+
 ## [1.5] - 2026-10-24
 
 ### Added
@@ -204,6 +242,7 @@ Notable changes to this project are recorded here, following the format of [Keep
 - Shortened the SKILL.md description to 196 characters.
 - Rewrote the README: installation for each tool, the one-line `skills add` command, configuration and permission tables, and contribution notes.
 
+[1.6]: https://github.com/Scorpio-meow/Threads-skill/compare/v1.5...v1.6
 [1.5]: https://github.com/Scorpio-meow/Threads-skill/compare/v1.4...v1.5
 [1.4]: https://github.com/Scorpio-meow/Threads-skill/compare/v1.3...v1.4
 [1.3]: https://github.com/Scorpio-meow/Threads-skill/compare/v1.2...v1.3

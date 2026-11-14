@@ -30,7 +30,7 @@ TEXT_ONLY = ("link_attachment", "poll_attachment", "gif_attachment",
 GHOST_BLOCKED = ("poll_attachment", "gif_attachment", "link_attachment", "text_attachment",
                  "quote_post_id", "reply_to_id", "enable_reply_approvals")
 GHOST_DOUBTFUL = ("topic_tag", "location_id", "allowlisted_country_codes",
-                  "crossreshare_to_ig", "crossreshare_to_ig_dark_mode")
+                  "crossreshare_to_ig", "crossreshare_to_ig_dark_mode", "is_made_with_ai")
 EMOJI_RANGES = ((0xA9, 0xA9), (0xAE, 0xAE), (0x200D, 0x200D), (0x203C, 0x203C), (0x2049, 0x2049),
                 (0x20E3, 0x20E3), (0x2122, 0x2122), (0x2139, 0x2139), (0x2190, 0x21FF),
                 (0x2300, 0x23FF), (0x24C2, 0x24C2), (0x25AA, 0x25FE), (0x2600, 0x27BF),
@@ -125,6 +125,8 @@ def check(spec, child=False):
         p.append(f"media_type must be one of {', '.join(allowed)}")
     if mt == "TEXT" and not text:
         p.append("TEXT posts need text")
+    if child and spec.get("is_made_with_ai"):
+        p.append("is_made_with_ai goes on the carousel parent, not on items")
     if text_len(text) > 500:
         p.append(f"text counts ~{text_len(text)} (limit 500; emojis count as UTF-8 bytes)")
     if len(links(spec)) > 5:

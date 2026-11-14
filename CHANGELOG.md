@@ -4,6 +4,44 @@
 
 本專案的重要變動都記在這裡，格式參考 [Keep a Changelog](https://keepachangelog.com/zh-TW/1.1.0/)。版本號跟著 `threads-api/SKILL.md` 的 `metadata.version` 走，Agensi 上的版本也用同一個號碼；1.0 之前的變動依日期記錄。
 
+## [1.6] - 2026-11-14
+
+### 變更
+
+- SKILL.md 依 2026-11-14 重新同步的官方文件更新。官方 changelog 最新一筆仍是 2026-08-18，但 49 頁裡有 47 頁改了內容、31 頁改了標題（多半改成只有句首大寫）。下面這幾項都沒有記在 changelog：
+  - 第 4.1–4.3 節：新增發文參數 `is_made_with_ai`。設成 `true` 會揭露貼文含 AI 生成內容，並顯示 AI 資訊標籤，適用文字、圖片、影片和輪播，預設 `false`。這個參數要在建立 container 時設定，不是在發佈時；輪播只能設在父容器，設在單一項目會回錯誤。不設也不會阻止 Threads 自動加上 AI 標籤。限時貼文那列也補上「不要指望 AI 標籤」。
+  - 第 11.1 節：oEmbed 也能嵌入個人檔案（`https://www.threads.com/@{username}`），嵌入內容是名稱、大頭貼、簡介、追蹤者人數和「追蹤」按鈕；私人、停用、年齡限制的帳號，以及關閉嵌入的使用者不支援。新增 `theme` 參數，可選 `light`（預設）、`dark`、`auto`。threads.com 的嵌入對話框可以從貼文的 ⋯ 選單或分享選單開啟，可選淺色、深色或自動，按「複製」就複製該模式的程式碼；對話框預設是淺色，這點是 [Threadkeep](https://github.com/Scorpio-meow/Threadkeep) 觀察到的。
+  - 第 4.2 節：`text_entities` 的 offset 說明改成「0 和 7 這類整數」，和範例一致，原本「說明寫正整數、範例從 0 開始」的提醒拿掉。IG 限時動態跨分享的 `crossreshare_to_ig_status`，文件現在一致寫在發佈的回應裡，不用兩邊都檢查了。
+  - 第 5 節：
+    - 貼文的 `location` 欄位，範例改成包在 `{"data": [{…}]}` 裡，技能提醒讀 `location.data[0]`，也要能處理舊的扁平格式。
+    - keyword search 的範例回應改用 `TEXT_POST`，「`TEXT` 和 `TEXT_POST` 都要接受」的提醒拿掉。
+    - `since`/`until` 的格式從「strtotime 能解析的日期」改成「Unix timestamp 或 `2026-01-01` 這類日期」。
+    - 自己貼文的欄位補上地理限制頁列出的 `allowlisted_country_codes`。
+  - 第 7 節：帳號層級數據的 `since`/`until` 也接受日期，下限不變。
+  - 第 8.4 節：長期 token 頁改寫了私人帳號的說明，只寫續期不會延長私人帳號的 90 天授權。技能拿掉「私人帳號的 token 仍可續期」這句，因為文件已經不再明寫。
+  - 第 13 節：Meta 修好了大部分壞掉的範例，這些都從清單移除：
+    - `curl -X GET -F`、少了 `?` 或 `/v1.0`、引號沒閉合。
+    - `access_tokens=`、`acceess_denied`。
+    - IG 限時動態範例的三個錯誤、輪播項目少了 `media_type`。
+    
+    留下的有三項：JSON 參數只用 `-d` 送出、沒有編碼；oEmbed 範例的網址沒有編碼；地點搜尋的 `q`／`query`。另外提醒照舊版文件寫的程式可能還在用 `-X GET -F`。
+- SKILL.md 第 11 節依 2026-11-14 的實測補充：
+  - oEmbed 的輸出現在一定帶 `data-theme`，預設是 `light`。備援卡片的最大寬度跟著 `maxwidth`，預設 658px（10 月是 650px）；三種主題的備援卡片都是白底。`theme` 不合法時回 HTTP 500、`code 100`，和 `maxwidth` 一樣屬於參數錯誤，不要重試；大寫的值也接受。
+  - 個人檔案嵌入用同一種 blockquote（`id="ig-tp-<username>"`），embed.js 的流程也和貼文一樣，高度同樣以純數字回報。不存在的帳號在 oEmbed 回 HTTP 400、`code 100`、subcode `2207047`，不是 `code 24`；嵌入頁則顯示「無法顯示個人檔案」，回報約 194px。比對個人檔案時用使用者名稱當鍵。
+  - 找到嵌入頁回報高度 0 的原因：嵌入在沒被繪製的時候載入，就會回報 0。實測放在畫面下方 6,000px 的嵌入全部回報 0；在隱藏的瀏覽器面板，以及沒在繪製的視窗裡，整頁的嵌入也都回報 0。之後捲進畫面也不會再回報，embed.js 已經把備援連結移除，貼文就這樣消失。在畫面內重新插入 blockquote 並呼叫 `process()`，就會正常回報。第 11.2、11.3 節因此改成：
+    - 只處理畫面附近的卡片。
+    - 回報 0 的嵌入等進入畫面再重試，在畫面內又回報 0 才算失敗。
+    - 連續幾則在畫面內失敗，才當成被限流。
+    - 隱藏的分頁裡不處理新的嵌入。沒在繪製的視窗 `document.hidden` 仍可能是 `false`，所以以回報為準。
+    
+    重試的做法也補上：blockquote 已經被 embed.js 移除時，要插入新的。
+  - 第 12 節新增「無法顯示個人檔案」一列；「留下空白或貼文消失」那列寫上高度 0 的原因；oEmbed HTTP 500 那列加上 `theme`。
+- 參考用戶端 `scripts/threads_client.py` 的 `check()`：輪播項目設了 `is_made_with_ai` 時回報錯誤，限時貼文設了 `is_made_with_ai` 時提出警告。
+- SKILL.md 開頭改成「2026-11-14 同步；changelog 最新一筆仍是 2026-08-18」，並提醒 Meta 會改文件卻不記進 changelog。遇到新問題時，除了 changelog 也要看相關頁面：文件網址加上 `.md` 可以取得 Markdown，`llms.txt` 列出所有頁面。description 和開頭的 Embed 用途加上個人檔案。
+- `threads-api/SKILL.md` 的 `metadata.version` 調高為 1.6。
+- README 四語版的簡介、「嵌入貼文」「文件」「已知限制」，以及介紹網站和 `docs/llms.txt` 的文件同步日期與嵌入說明一併更新。
+- 這一版的修改還沒有重跑評測。
+
 ## [1.5] - 2026-10-24
 
 ### 新增
@@ -204,6 +242,7 @@
 - SKILL.md 的 description 縮短為 196 字元。
 - README 重寫：各工具的安裝方式、一行安裝的 `skills add` 指令、設定與權限對照表、參與貢獻說明。
 
+[1.6]: https://github.com/Scorpio-meow/Threads-skill/compare/v1.5...v1.6
 [1.5]: https://github.com/Scorpio-meow/Threads-skill/compare/v1.4...v1.5
 [1.4]: https://github.com/Scorpio-meow/Threads-skill/compare/v1.3...v1.4
 [1.3]: https://github.com/Scorpio-meow/Threads-skill/compare/v1.2...v1.3

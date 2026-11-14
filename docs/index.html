@@ -397,8 +397,8 @@ poll_attachment={"option_a": "淺焙", "option_b": "深焙"}</code></pre>
           </article>
           <article class="mode" data-step="2">
             <h3 data-i18n="m3.title">把貼文嵌入網站</h3>
-            <p data-i18n="m3.body">用 oEmbed 取得嵌入碼（2026 年 3 月起不需要 token），整頁只載入一次 embed.js，插入貼文後呼叫
-              <code>instgrm.Embeds.process()</code>。一頁放很多則時依序載入，失敗的換成連回原文的卡片。</p>
+            <p data-i18n="m3.body">用 oEmbed 取得貼文或個人檔案的嵌入碼（2026 年 3 月起不需要 token），整頁只載入一次 embed.js，插入貼文後呼叫
+              <code>instgrm.Embeds.process()</code>。一頁放很多則時只載入畫面附近的貼文，失敗的換成連回原文的卡片。</p>
             <p class="ask" data-i18n="m3.ask">「幫我做一面 60 則精選貼文的展示牆，並每週自動檢查哪些貼文已經被刪掉。」</p>
           </article>
         </div>
@@ -1019,7 +1019,7 @@ is_ghost_post=true</code></pre>
             data-reveal style="--i:1"><b data-i18n="r.read" style="font-weight:600">讀完整的 SKILL.md</b><span
               aria-hidden="true">→</span></a>
         </div>
-        <p class="rules-note" data-reveal style="--i:2" data-i18n="r.note">官方文件在 2026-10-23 同步，涵蓋到 2026-08-18 的 changelog。標成
+        <p class="rules-note" data-reveal style="--i:2" data-i18n="r.note">官方文件在 2026-11-14 同步，changelog 最新一筆仍是 2026-08-18。標成
           <i>practice</i> 的是工程建議，<i>observed</i> 是實測結果，其餘都出自 Meta 官方文件。下面挑出各節最常用到的數字。</p>
         <div class="rules-body">
           <div class="rules-tabs" role="tablist" aria-label="技能章節" data-i18n-aria="r.tabs" aria-orientation="vertical">
@@ -1467,9 +1467,9 @@ $env:THREADS_ACCESS_TOKEN="&lt;token&gt;"</code></pre>
           <details class="qa" name="faq" data-reveal style="--i:5">
             <summary><span data-i18n="f6.q">內容新到什麼時候？</span><i class="pm" aria-hidden="true"></i></summary>
             <div class="qa-body">
-              <p data-i18n="f6.a">整理自 Meta 官方文件（2026-10-23 同步，涵蓋到 2026-08-18 的 changelog）。嵌入貼文的部分另外參考 2026 年 10 月實際讀取的 embed.js
+              <p data-i18n="f6.a">整理自 Meta 官方文件（2026-11-14 同步；changelog 最新一筆仍是 2026-08-18，之後的文件修改官方沒有記進 changelog）。嵌入貼文的部分另外參考 2026 年 10–11 月實際讀取的 embed.js
                 程式碼、實測結果和兩個實際專案的經驗。之後的變動以<a href="https://developers.facebook.com/documentation/threads/changelog">官方
-                  changelog</a> 為準。</p>
+                  changelog</a> 和各頁文件為準。</p>
               <p data-i18n="f6.b">文件互相矛盾或沒寫清楚的地方，例如地點搜尋要用 <code>q</code> 還是 <code>query</code>、限時貼文加上不支援的功能時 API
                 會報錯還是直接忽略，技能會照實說明，不會自行假設。</p>
             </div>

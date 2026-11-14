@@ -1,6 +1,6 @@
 # Threads API Skill
 
-> An Agent Skill that teaches AI assistants Meta's Threads API: writing and debugging integration code, acting on the user's own account (post, reply, moderate, pull insights), and embedding Threads posts on websites. Distilled from Meta's official docs (synced 2026-10-23, covering the changelog through 2026-08-18). Not an official Meta project.
+> An Agent Skill that teaches AI assistants Meta's Threads API: writing and debugging integration code, acting on the user's own account (post, reply, moderate, pull insights), and embedding Threads posts and profiles on websites. Distilled from Meta's official docs (synced 2026-11-14; the changelog's newest entry is still 2026-08-18, although Meta has revised the pages since). Not an official Meta project.
 
 The skill is in the Agent Skills format: a `threads-api/` folder holding `SKILL.md` (English Markdown) and `scripts/threads_client.py` (the Python reference client). Statements come from Meta's docs unless tagged *(practice)* (engineering advice) or *(observed)* (live test results). Threads ads belong to the Marketing API and are out of scope.
 
@@ -8,7 +8,7 @@ Key concepts:
 
 - Build mode: write, review or debug code that calls the API, following the project's existing stack.
 - Operate mode: call the API on the user's account with the bundled Python client; anything public or destructive needs the user's explicit confirmation first.
-- Embedding: oEmbed (no token since March 2026), embed.js loading and its height reports, framing `/embed/` directly where scripts can't load, plus throttling and failure handling for pages with many posts.
+- Embedding: oEmbed for posts and profiles (no token since March 2026; `theme` light, dark or auto), embed.js loading and its height reports (embeds that load offscreen report 0), framing `/embed/` directly where scripts can't load, plus throttling and failure handling for pages with many posts.
 
 ## Skill
 

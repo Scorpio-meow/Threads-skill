@@ -2,10 +2,10 @@
 
 [繁體中文](README.md) | **English** | [日本語](README_ja.md) | [한국어](README_ko.md)
 
-A skill that teaches AI assistants the Meta Threads API: it helps you write, review, and debug integration code, can also use your token to post, reply, and pull insights directly, and helps you embed Threads posts on your website.
+A skill that teaches AI assistants the Meta Threads API: it helps you write, review, and debug integration code, can also use your token to post, reply, and pull insights directly, and helps you embed Threads posts and profiles on your website.
 
 - Built in the [Agent Skills](https://agentskills.io) format (one folder plus a `SKILL.md`), so it installs in more than a dozen tools, including Claude Code, the Claude apps, ChatGPT, OpenAI Codex, GitHub Copilot, Cursor, Gemini CLI, Devin Desktop (formerly Windsurf) and OpenCode.
-- Distilled from Meta's official documentation (synced 2026-10-23, covering the changelog through 2026-08-18). The embedding section also draws on the live embed.js code and tests run in October 2026, and on experience from two real projects.
+- Distilled from Meta's official documentation (synced 2026-11-14; the changelog's newest entry is still 2026-08-18, and later changes to the docs aren't recorded in the official changelog). The embedding section also draws on the live embed.js code and tests run in October–November 2026, and on experience from two real projects.
 - The skill itself is written in English; the assistant replies in whatever language you use. The examples below use Claude.
 - Not an official Meta project.
 - Project site: <https://scorpio-meow.github.io/Threads-skill/>, where you can try “Check before you send” in your browser.
@@ -199,13 +199,13 @@ Operate mode needs Python 3.8 or later on your machine. By default, the code exe
 
 Claude will:
 
-- Get the embed code from oEmbed (no token needed since March 2026), or build the embed markup from a validated post URL (including the `id` that embed.js needs to remove the fallback link), instead of injecting stored HTML with innerHTML; match and deduplicate posts by their shortcode, not the raw URL.
+- Get the embed code from oEmbed (no token needed since March 2026; it embeds both posts and profiles, and `theme` can be light, dark or auto), or build the embed markup from a validated post URL (including the `id` that embed.js needs to remove the fallback link), instead of injecting stored HTML with innerHTML; match and deduplicate posts by their shortcode, not the raw URL.
 - Load embed.js once per page and call `window.instgrm.Embeds.process()` after adding posts; it also reminds you that your CSP must allow `https://www.threads.com` for scripts and iframes.
 - Where embed.js can't load (a strict CSP, Chrome extension pages), iframe `/embed/` directly, size the iframe from the height the embed page reports as a bare number, and add `?theme=dark` for the dark theme.
-- Paginate, or load posts one after another, when a page has many of them, so Threads doesn't rate-limit you; count an embed as loaded when its first height report is above 0, swap failed posts for a fallback card that links to the original, and pause for a while after repeated failures.
+- Paginate, or load posts one after another, when a page has many of them, and load only the posts near the viewport, so Threads doesn't rate-limit you and offscreen embeds don't report a height of 0 and vanish; count an embed as loaded when its first height report is above 0, retry posts that reported 0 once they come into view, swap failed posts for a fallback card that links to the original, and pause for a while after repeated failures.
 - Use oEmbed for periodic checks on whether posts still exist, removing a post only on `code 24` (Media Not Found) and treating every other error as temporary. A deleted post shows a "Cannot display thread" card on the page, which looks like a successful load, so only oEmbed can find it. Posts Threads shows only to logged-in users are the opposite case: oEmbed still returns their embed code, but visitors who aren't logged in to Threads or who block third-party cookies can't see them, and the skill explains how to tell them apart.
 
-How embed.js loads embeds and how the embed page reports its height aren't documented. This part comes from reading the live embed.js code in October 2026, from loading real embeds on a test page, and from experience with two real projects (a post gallery and a Chrome extension), so Meta may change it.
+How embed.js loads embeds and how the embed page reports its height aren't documented. This part comes from reading the live embed.js code in October–November 2026, from loading real embeds on a test page, and from experience with two real projects (a post gallery and a Chrome extension), so Meta may change it.
 
 ### What difference does the skill make
 
@@ -279,7 +279,7 @@ The skill itself is [`threads-api/SKILL.md`](threads-api/SKILL.md), organized in
 | 8 | Permissions, App Review, OAuth, token refresh |
 | 9 | Quotas and rate limits |
 | 10 | Webhooks |
-| 11 | Embedding posts: oEmbed, how embed.js loads embeds, the embed page's height reports, embedding `/embed/` directly, pacing and failure handling for many embeds; Web Intents |
+| 11 | Embedding posts and profiles: oEmbed (including themes), how embed.js loads embeds, the embed page's height reports, embedding `/embed/` directly, pacing and failure handling for many embeds; Web Intents |
 | 12 | Troubleshooting: causes and fixes for common errors |
 | 13 | Mistakes in the official examples that shouldn't be copied |
 | 14 | How to run the reference client [`scripts/threads_client.py`](threads-api/scripts/threads_client.py), with spec examples |
@@ -340,8 +340,9 @@ For each round's eval setup, time and token usage, and the reason behind every l
 - Tests have only been run on Claude. Other tools should work through the same flow, but this hasn't been verified.
 - The Claude apps can't reach the Threads API by default, so Operate mode has to run on your own machine. Operate mode also requires a tool that can run terminal commands.
 - The official docs contradict themselves or are unclear in a few places, such as whether location search uses `q` or `query`, whether the API errors out or silently ignores unsupported features on a ghost post, and whether webhooks require App Review. The skill says so plainly when these come up instead of guessing.
-- embed.js's loading behavior (at most 3 embeds at a time, `instgrm.Embeds.process()`, `data-theme`, the embed page's height reports, and so on) isn't documented; it was observed in October 2026, and Meta may change it at any time. The embed page occasionally reports a height of 0, and the cause hasn't been found yet.
-- The official docs were re-synced on 2026-10-23, and the changelog's newest entry is 2026-08-18; for later changes, defer to the [official changelog](https://developers.facebook.com/documentation/threads/changelog).
+- embed.js's loading behavior (at most 3 embeds at a time, `instgrm.Embeds.process()`, `data-theme`, the embed page's height reports, reporting 0 when loaded offscreen, and so on) isn't documented; it was observed in October–November 2026, and Meta may change it at any time.
+- The evals haven't been rerun with the 1.6 changes (`is_made_with_ai`, profile embeds, `theme`, and why embeds report a height of 0 and how to retry them).
+- The official docs were re-synced on 2026-11-14, and the changelog's newest entry is still 2026-08-18. Meta also changes the docs without recording it in the changelog, so for later changes, defer to the [official changelog](https://developers.facebook.com/documentation/threads/changelog) and the individual doc pages.
 - Threads ads (part of the Marketing API) are not covered.
 
 ## Contributing
