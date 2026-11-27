@@ -5,7 +5,7 @@
 A skill that teaches AI assistants the Meta Threads API: it helps you write, review, and debug integration code, can also use your token to post, reply, and pull insights directly, and helps you embed Threads posts and profiles on your website.
 
 - Built in the [Agent Skills](https://agentskills.io) format (one folder plus a `SKILL.md`), so it installs in more than a dozen tools, including Claude Code, the Claude apps, ChatGPT, OpenAI Codex, GitHub Copilot, Cursor, Gemini CLI, Devin Desktop (formerly Windsurf) and OpenCode.
-- Distilled from Meta's official documentation (synced 2026-11-14; the changelog's newest entry is still 2026-08-18, and later changes to the docs aren't recorded in the official changelog). The embedding section also draws on the live embed.js code and tests run in October–November 2026, and on experience from two real projects.
+- Distilled from Meta's official documentation (synced 2026-11-27; the changelog's newest entry is still 2026-08-18, and later changes to the docs aren't recorded in the official changelog). The embedding section also draws on the live embed.js code and tests run in October–November 2026, and on experience from two real projects.
 - The skill itself is written in English; the assistant replies in whatever language you use. The examples below use Claude.
 - Not an official Meta project.
 - Project site: <https://scorpio-meow.github.io/Threads-skill/>, where you can try “Check before you send” in your browser.
@@ -261,6 +261,7 @@ The token needs the matching permissions:
 | Location search and tagging | `threads_location_tagging` |
 | Public profile lookup | `threads_profile_discovery` |
 | Cross-posting to Instagram Stories | `threads_share_to_instagram` |
+| Trending topics | Not a permission: request the Threads Trending Topics feature for the app, and call it with the app token |
 
 Until App Review is approved, permissions only work on the app's tester accounts (add your own account as a tester too), and some features return limited results (for example, keyword search only finds your own posts).
 
@@ -273,7 +274,7 @@ The skill itself is [`threads-api/SKILL.md`](threads-api/SKILL.md), organized in
 | 1 | Core concepts: API base URL, two-step publishing, container ID vs. media ID, different enum values for writes and reads |
 | 2–3 | Build mode and Operate mode workflows |
 | 4 | Publishing: flows for each post type, parameter tables, feature compatibility, character and media limits, container status |
-| 5 | Reading and search: profiles, posts, mentions, public profiles, keyword and topic tag search, locations, pagination |
+| 5 | Reading and search: profiles, posts, mentions, public profiles, keyword and topic tag search, locations, trending topics, pagination |
 | 6 | Replies and moderation: reading, hiding, reply approvals |
 | 7 | Insights: per-post and account-level metrics |
 | 8 | Permissions, App Review, OAuth, token refresh |
@@ -341,8 +342,9 @@ For each round's eval setup, time and token usage, and the reason behind every l
 - The Claude apps can't reach the Threads API by default, so Operate mode has to run on your own machine. Operate mode also requires a tool that can run terminal commands.
 - The official docs contradict themselves or are unclear in a few places, such as whether location search uses `q` or `query`, whether the API errors out or silently ignores unsupported features on a ghost post, and whether webhooks require App Review. The skill says so plainly when these come up instead of guessing.
 - embed.js's loading behavior (at most 3 embeds at a time, `instgrm.Embeds.process()`, `data-theme`, the embed page's height reports, reporting 0 when loaded offscreen, and so on) isn't documented; it was observed in October–November 2026, and Meta may change it at any time.
-- The evals haven't been rerun with the 1.6 changes (`is_made_with_ai`, profile embeds, `theme`, and why embeds report a height of 0 and how to retry them).
-- The official docs were re-synced on 2026-11-14, and the changelog's newest entry is still 2026-08-18. Meta also changes the docs without recording it in the changelog, so for later changes, defer to the [official changelog](https://developers.facebook.com/documentation/threads/changelog) and the individual doc pages.
+- The evals haven't been rerun with the 1.6 and 1.7 changes (`is_made_with_ai`, profile embeds, `theme`, and why embeds report a height of 0 and how to retry them; the Trending Topics API and the image scaling rules), and the Trending Topics API hasn't been called live yet.
+- The official docs were re-synced on 2026-11-27, and the changelog's newest entry is still 2026-08-18. Meta also changes the docs without recording it in the changelog, so for later changes, defer to the [official changelog](https://developers.facebook.com/documentation/threads/changelog) and the individual doc pages.
+- The Threads MCP server pages added to the official docs had titles only on 2026-11-27; the skill only mentions that the server exists and doesn't cover its contents.
 - Threads ads (part of the Marketing API) are not covered.
 
 ## Contributing

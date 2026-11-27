@@ -4,6 +4,29 @@
 
 이 프로젝트의 주요 변경 사항을 여기에 기록합니다. 형식은 [Keep a Changelog](https://keepachangelog.com/ko/1.1.0/)를 참고했습니다. 버전 번호는 `threads-api/SKILL.md`의 `metadata.version`을 따르며, Agensi에서도 같은 번호를 씁니다. 1.0 이전 변경 사항은 날짜별로 정리합니다.
 
+## [1.7] - 2026-11-27
+
+### 추가
+
+- SKILL.md 5절에 Trending Topics API를 추가. 이 페이지는 2026-11-14 동기화 이후에 공식 `llms.txt`에 올라왔으며, 페이지에 표시된 갱신일은 2026-11-13이고 changelog에는 기록되지 않음.
+  - `GET /trending_topics?country_code=US|JP`는 트렌드 목록(`title`, `description`, `trend_id`)을 돌려줌. 미국과 일본의 트렌드만 제공되며, 일본 트렌드에는 `description`이 없음. 트렌드는 최대 1시간에 한 번 바뀜.
+  - `GET /{trend-id}/posts?trending_post_type=recent|top`은 트렌드와 관련된 게시물을 돌려줌. 값은 소문자로, 키워드 검색의 `TOP|RECENT`와 다름. 답글 관련 필드, `owner`, `children`, `insights` 등의 필드는 지원하지 않음.
+  - 앱 토큰을 써야 하며, 필요한 것은 `threads_*` 권한이 아니라 앱 단위의 "Threads Trending Topics" 기능임. 승인 전에는 기본 액세스로 `/trending_topics`만 호출할 수 있고, 게시물을 가져오려면 고급 액세스가 필요함. 데이터를 전송하거나 수정해서는 안 되며, 앱 사용자도 그렇게 하지 못하도록 제한해야 함.
+  - 응답 예시의 `paging.next` URL에는 `access_token`이 들어 있으며, 여기서는 app secret이 포함된 앱 토큰임. 스킬은 이 URL을 로그에 남기거나 표시하지 말고 `after`로 페이지를 넘기라고 안내함.
+  - 1, 8.1, 8.4, 9절에 앱 토큰과 권한 설명을 추가. 12절에 "Trending Topics 호출이 거부됨" 행을, 13절에 "엔드포인트 줄에는 `v1.0`이 빠져 있지만 예시에는 있음" 항목을 추가. 대행 모드에서는 앱 토큰을 `THREADS_ACCESS_TOKEN`으로 설정해 해당 명령에만 쓸 수 있음. 앱 토큰에는 사용자가 없어 `GET /me`로 하는 계정 확인은 반드시 실패하므로 이 확인은 건너뜀 *(practice)*.
+  - 이 부분은 문서만 보고 정리했으며, 아직 실제로 호출해 보지 않음.
+- SKILL.md 첫머리에 Threads MCP server 설명을 추가. 공식 문서에 MCP server 페이지(AI 어시스턴트를 Threads 계정에 연결하는 기능)가 8개 늘었지만, 2026-11-27 기준으로 모두 제목만 있음. 스킬은 이런 것이 있다는 점만 알리고, 사용자가 물으면 최신 페이지를 읽도록 하며 도구나 동작을 기억에 의존해 설명하지 않음.
+
+### 변경
+
+- 2026-11-27에 다시 동기화한 공식 문서에 맞춰 SKILL.md를 갱신. 공식 `llms.txt`는 49개 페이지에서 58개 페이지로 늘었고(Trending topics 1개, MCP server 8개), 기존 49개 페이지 중 47개 페이지는 바뀌지 않음. changelog의 최신 항목은 여전히 2026-08-18이며, 아래 항목도 changelog에 기록되지 않음.
+  - 4.4절: Overview와 Posts 두 페이지의 이미지 사양에서 "최대 너비 1440, 넘으면 축소"가 빠지고, 4096 x 4096을 넘는 이미지는 그 범위에 맞게 축소하며 가로세로 비율 2:1 이상인 이미지는 약 1,680만 픽셀로 축소한다는 내용으로 바뀜. 최소 너비 320은 그대로임. 이는 축소 규칙이지 이미지가 거부되는 상한이 아니므로, 참조 클라이언트의 `check()`는 바꿀 필요가 없음.
+- 참조 클라이언트 `scripts/threads_client.py`가 결과를 출력할 때 URL 안의 모든 `access_token=` 값을 `REDACTED`로 바꿈. `paging.next` 같은 URL이 토큰을 터미널이나 대화로 가져오지 않게 하기 위함이며, 14절에도 이를 적음.
+- SKILL.md 첫머리를 "2026-11-27 동기화; changelog 최신 항목은 여전히 2026-08-18"로 바꾸고, changelog에 기록되지 않은 변경의 예에 Trending Topics API와 이미지 사양을 추가. description에 trending topics를 추가.
+- `threads-api/SKILL.md`의 `metadata.version`을 1.7로 올림.
+- 4개 언어 README의 도입부, "토큰과 권한 받기", "문서", "알려진 제한 사항", 그리고 소개 사이트(권한 표, 문서 동기화 날짜, 알려진 제한 사항)와 `docs/llms.txt`도 함께 갱신.
+- 이번 버전의 변경 사항은 아직 평가를 다시 실행하지 않음.
+
 ## [1.6] - 2026-11-14
 
 ### 변경

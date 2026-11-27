@@ -40,6 +40,7 @@ EMOJI_RANGES = ((0xA9, 0xA9), (0xAE, 0xAE), (0x200D, 0x200D), (0x203C, 0x203C), 
 VS16 = chr(0xFE0F)  # emoji presentation selector
 URL = re.compile("(?:https?://|www[.])[-A-Za-z0-9._~:/?#@!$&'()*+,;=%]+", re.I)
 QUOTES = "'" + '"'
+TOKEN_IN_URL = re.compile(r"(access_token=)[^&\"\s]+")
 
 
 class ThreadsError(Exception):
@@ -248,7 +249,7 @@ def main(argv):
             out = publish(spec)
     else:
         out = call(cmd.upper(), target, dict(a.split("=", 1) for a in argv[2:]))
-    print(json.dumps(out, ensure_ascii=False, indent=2))
+    print(TOKEN_IN_URL.sub(r"\1REDACTED", json.dumps(out, ensure_ascii=False, indent=2)))
 
 
 if __name__ == "__main__":

@@ -1019,7 +1019,7 @@ is_ghost_post=true</code></pre>
             data-reveal style="--i:1"><b data-i18n="r.read" style="font-weight:600">讀完整的 SKILL.md</b><span
               aria-hidden="true">→</span></a>
         </div>
-        <p class="rules-note" data-reveal style="--i:2" data-i18n="r.note">官方文件在 2026-11-14 同步，changelog 最新一筆仍是 2026-08-18。標成
+        <p class="rules-note" data-reveal style="--i:2" data-i18n="r.note">官方文件在 2026-11-27 同步，changelog 最新一筆仍是 2026-08-18。標成
           <i>practice</i> 的是工程建議，<i>observed</i> 是實測結果，其餘都出自 Meta 官方文件。下面挑出各節最常用到的數字。</p>
         <div class="rules-body">
           <div class="rules-tabs" role="tablist" aria-label="技能章節" data-i18n-aria="r.tabs" aria-orientation="vertical">
@@ -1458,6 +1458,10 @@ $env:THREADS_ACCESS_TOKEN="&lt;token&gt;"</code></pre>
                       <th scope="row" data-i18n="f5.r11">同步分享到 Instagram 限時動態</th>
                       <td><code>threads_share_to_instagram</code></td>
                     </tr>
+                    <tr>
+                      <th scope="row" data-i18n="f5.r12">熱門趨勢（Trending Topics）</th>
+                      <td data-i18n="f5.v12">不是權限，要替 App 申請「Threads Trending Topics」功能，並用 App token 呼叫</td>
+                    </tr>
                   </tbody>
                 </table>
               </div>
@@ -1467,7 +1471,7 @@ $env:THREADS_ACCESS_TOKEN="&lt;token&gt;"</code></pre>
           <details class="qa" name="faq" data-reveal style="--i:5">
             <summary><span data-i18n="f6.q">內容新到什麼時候？</span><i class="pm" aria-hidden="true"></i></summary>
             <div class="qa-body">
-              <p data-i18n="f6.a">整理自 Meta 官方文件（2026-11-14 同步；changelog 最新一筆仍是 2026-08-18，之後的文件修改官方沒有記進 changelog）。嵌入貼文的部分另外參考 2026 年 10–11 月實際讀取的 embed.js
+              <p data-i18n="f6.a">整理自 Meta 官方文件（2026-11-27 同步；changelog 最新一筆仍是 2026-08-18，之後的文件修改官方沒有記進 changelog）。嵌入貼文的部分另外參考 2026 年 10–11 月實際讀取的 embed.js
                 程式碼、實測結果和兩個實際專案的經驗。之後的變動以<a href="https://developers.facebook.com/documentation/threads/changelog">官方
                   changelog</a> 和各頁文件為準。</p>
               <p data-i18n="f6.b">文件互相矛盾或沒寫清楚的地方，例如地點搜尋要用 <code>q</code> 還是 <code>query</code>、限時貼文加上不支援的功能時 API
@@ -1483,6 +1487,7 @@ $env:THREADS_ACCESS_TOKEN="&lt;token&gt;"</code></pre>
                 <li data-i18n="f7.3">代操作需要工具能執行終端機指令，電腦上要有 Python 3.8 以上。</li>
                 <li data-i18n="f7.4">embed.js 的載入行為官方沒有文件，是 2026 年 10 月觀察到的，Meta 可能隨時改變。</li>
                 <li data-i18n="f7.5">不涵蓋 Threads 廣告，那屬於 Marketing API。</li>
+                <li data-i18n="f7.6">Trending Topics API 只依文件整理，還沒有實際呼叫過；官方新增的 Threads MCP server 文件目前只有標題，技能沒有涵蓋。</li>
               </ul>
             </div>
           </details>

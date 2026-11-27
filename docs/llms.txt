@@ -1,6 +1,6 @@
 # Threads API Skill
 
-> An Agent Skill that teaches AI assistants Meta's Threads API: writing and debugging integration code, acting on the user's own account (post, reply, moderate, pull insights), and embedding Threads posts and profiles on websites. Distilled from Meta's official docs (synced 2026-11-14; the changelog's newest entry is still 2026-08-18, although Meta has revised the pages since). Not an official Meta project.
+> An Agent Skill that teaches AI assistants Meta's Threads API: writing and debugging integration code, acting on the user's own account (post, reply, moderate, pull insights), and embedding Threads posts and profiles on websites. Distilled from Meta's official docs (synced 2026-11-27; the changelog's newest entry is still 2026-08-18, although Meta has revised the pages since, adding the Trending Topics API among other changes). Not an official Meta project.
 
 The skill is in the Agent Skills format: a `threads-api/` folder holding `SKILL.md` (English Markdown) and `scripts/threads_client.py` (the Python reference client). Statements come from Meta's docs unless tagged *(practice)* (engineering advice) or *(observed)* (live test results). Threads ads belong to the Marketing API and are out of scope.
 
@@ -12,7 +12,7 @@ Key concepts:
 
 ## Skill
 
-- [SKILL.md](https://raw.githubusercontent.com/Scorpio-meow/Threads-skill/main/threads-api/SKILL.md): The skill itself, in 14 sections: core facts, build and operate workflows, publishing, reading and search, replies and moderation, insights, auth and permissions, quotas, webhooks, embedding, troubleshooting, doc examples not to copy, and how to run the reference client
+- [SKILL.md](https://raw.githubusercontent.com/Scorpio-meow/Threads-skill/main/threads-api/SKILL.md): The skill itself, in 14 sections: core facts, build and operate workflows, publishing, reading and search (including trending topics), replies and moderation, insights, auth and permissions, quotas, webhooks, embedding, troubleshooting, doc examples not to copy, and how to run the reference client
 - [threads_client.py](https://raw.githubusercontent.com/Scorpio-meow/Threads-skill/main/threads-api/scripts/threads_client.py): The reference client (Python 3.8+, standard library only) that operate mode runs and build mode ports: request helper, local `check()` validation, status polling and the publish flow
 
 ## Usage

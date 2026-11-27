@@ -1,29 +1,29 @@
 ---
 name: threads-api
-description: "Use for Meta's Threads API and embedding Threads posts or profiles: code that posts, reads, searches, moderates, pulls insights or handles tokens/webhooks, and posting, replying or pulling stats for the user."
+description: "Use for Meta's Threads API and embedding Threads posts or profiles: code that posts, reads, searches, fetches trending topics, moderates, pulls insights or handles tokens/webhooks, and posting, replying or pulling stats for the user."
 license: MIT
 compatibility: "Operate mode runs the bundled client scripts/threads_client.py (Python 3.8+, standard library only) and needs HTTPS access to graph.threads.net plus THREADS_ACCESS_TOKEN from the environment or a .env file in the working folder. Build and Embed don't run it and need no token."
 metadata:
   author: Scorpio-meow
-  version: "1.6"
+  version: "1.7"
 ---
 
 # Threads API
 
-Playbook for Meta's Threads API, distilled from the official docs (synced 2026-11-14; the changelog's newest entry is still **2026-08-18**, although the pages have changed since without changelog entries, e.g. `is_made_with_ai`, oEmbed's `theme` and profile embeds). It serves three jobs:
+Playbook for Meta's Threads API, distilled from the official docs (synced 2026-11-27; the changelog's newest entry is still **2026-08-18**, although the pages have changed since without changelog entries, e.g. `is_made_with_ai`, oEmbed's `theme`, profile embeds, the Trending Topics API and the image size rules). It serves three jobs:
 
 - **Build** — write, review or debug code that calls the API.
 - **Operate** — call the API on the user's own account: post, reply, delete, hide replies, read insights.
 - **Embed** — show Threads posts or profiles on a website with oEmbed and embed.js, or add "share to Threads" buttons with Web Intents.
 
-Statements are from the docs unless tagged *(practice)*, which marks engineering advice. If the API behaves differently from what's written here, or the user asks about something newer than the snapshot, check the live changelog (https://developers.facebook.com/documentation/threads/changelog) and the relevant page, since Meta also changes pages without a changelog entry: any docs URL plus `.md` returns the page as Markdown, and https://developers.facebook.com/documentation/threads/llms.txt lists the pages. The user's local copy of the docs works too, if one is available. Threads ads live in the Marketing API and are out of scope.
+Statements are from the docs unless tagged *(practice)*, which marks engineering advice. If the API behaves differently from what's written here, or the user asks about something newer than the snapshot, check the live changelog (https://developers.facebook.com/documentation/threads/changelog) and the relevant page, since Meta also changes pages without a changelog entry: any docs URL plus `.md` returns the page as Markdown, and https://developers.facebook.com/documentation/threads/llms.txt lists the pages. The user's local copy of the docs works too, if one is available. Threads ads live in the Marketing API and are out of scope. The docs also list a Threads MCP server for connecting AI assistants to a Threads account (https://developers.facebook.com/documentation/threads/mcp-server), but on 2026-11-27 its pages had titles only; if the user asks about it, read the live pages rather than describing its tools or behaviour from memory.
 
 Contents: 1 Core facts · 2 Build mode · 3 Operate mode · 4 Publishing · 5 Reading & search · 6 Replies & moderation · 7 Insights · 8 Auth & permissions · 9 Quotas · 10 Webhooks · 11 Embedding, oEmbed & Web Intents · 12 Troubleshooting · 13 Doc examples not to copy · 14 Reference client (`scripts/threads_client.py`)
 
 ## 1. Core facts (most bugs come from missing one of these)
 
 - **Base URL** `https://graph.threads.net/v1.0/` (`graph.threads.com` is equivalent). Include `v1.0` on every Graph call; only the token endpoints in §8 are documented without it. `me` can stand in for `{threads-user-id}`.
-- **Auth**: send `access_token` (query string for GET/DELETE, form body for POST). These are Threads user tokens from the Threads OAuth flow (§8), not Facebook or Instagram tokens. A Meta app has two ID/secret pairs; use the **Threads app ID / Threads app secret**.
+- **Auth**: send `access_token` (query string for GET/DELETE, form body for POST). These are Threads user tokens from the Threads OAuth flow (§8), not Facebook or Instagram tokens; the Trending Topics endpoints (§5) take the app token instead (§8.4). A Meta app has two ID/secret pairs; use the **Threads app ID / Threads app secret**.
 - **Media goes by URL.** There is no upload endpoint: `image_url` / `video_url` must be publicly downloadable when Meta fetches them. Local files must be hosted first *(practice: S3/GCS/R2/CDN; if signed, keep the URL valid until processing finishes)*.
 - **Publishing is two steps**: create a container (`POST /me/threads`), then publish it (`POST /me/threads_publish` with `creation_id`). Only text posts can skip step 2, via `auto_publish_text=true`. Containers not published within 24 h expire.
 - **Container ID ≠ media ID.** Step 1 returns a container ID (used only for status checks and publishing); step 2 returns the media ID used for everything afterwards (permalink, insights, replies, delete).
@@ -122,7 +122,7 @@ Publishing, replying, reposting, deleting and hiding replies change a real, publ
 
 - Text 500 chars, with emojis counted as their UTF-8 byte length (most emoji 4, ☕️ 6). Text attachment 10,000; alt text 1,000; topic tag 50; poll option 25.
 - Carousel 2–20 items. 250 published posts per profile per 24 h (a carousel counts once).
-- **Images**: JPEG or PNG, ≤ 8 MB, aspect ratio ≤ 10:1, width 320–1440 px (scaled into range), sRGB (others converted).
+- **Images**: JPEG or PNG, ≤ 8 MB, aspect ratio ≤ 10:1, width ≥ 320 px (narrower images are scaled up), sRGB (others converted). Large images are scaled down, not rejected: anything over 4096 × 4096 px is scaled to fit inside it, and images at 2:1 or wider are scaled down to about 16.8 megapixels. Earlier versions of the docs gave a 1440 px maximum width instead.
 - **Videos**: MOV or MP4 with no edit lists and the moov atom at the front; H.264 or HEVC, progressive, closed GOP, 4:2:0; 23–60 fps; ≤ 1920 px wide; aspect 0.01:1–10:1 (9:16 recommended); ≤ 100 Mbps VBR; AAC ≤ 48 kHz, mono or stereo, 128 kbps; > 0 and ≤ 300 s; ≤ 1 GB.
   *(practice)* Conform a file with `ffmpeg -i in.mov -vf "scale='min(1920,iw)':-2" -c:v libx264 -pix_fmt yuv420p -r 30 -c:a aac -ar 48000 -ac 2 -b:a 128k -movflags +faststart -use_editlist 0 out.mp4` (without `-use_editlist 0`, ffmpeg writes edit lists).
 
@@ -142,7 +142,14 @@ The docs put average processing at about 30 s and recommend polling about once a
 - **Public profiles** (`threads_profile_discovery`): `GET /profile_lookup?username=<exact, no @>` → `username, name, profile_picture_url, biography, follower_count, likes_count, quotes_count, reposts_count, views_count, is_verified` (`follower_count` is the current total; the likes, quotes, reposts and views counts cover the past 7 days); `GET /profile_posts?username=…&fields=…` takes the own-posts fields minus `owner`. Only public profiles with ≥ 100 followers. Each endpoint's page lists 1,000 requests per rolling 24 h without saying whether the two share one quota *(practice: budget as if they do)*. With standard access only some official Meta accounts can be reached, including @meta, @threads, @instagram and @facebook.
 - **Keyword / topic search** (`threads_keyword_search`): `GET /keyword_search?q=…` with optional `search_type=TOP|RECENT`, `search_mode=KEYWORD|TAG` (TAG = topic-tag search), `media_type=TEXT|IMAGE|VIDEO`, `author_username=<exact, no @>`, `since`, `until`, `limit`, `fields` (no `owner`). 2,200 queries per user per 24 h across all apps; queries with no results don't count; sensitive keywords return `[]`. Results use the read enums (`TEXT_POST`, …). Recent queries: `GET /me?fields=recently_searched_keywords`.
 - **Locations** (`threads_location_tagging`): `GET /location_search?q=…` or `?latitude=…&longitude=…` (both together; can combine with the query), `fields=id,name,address,city,country,latitude,longitude,postal_code`; not paginated; 500 searches/24 h. One location: `GET /{location-id}?fields=…`.
-- **Paging and filters**: `/threads`, `/replies`, `/mentions`, `/ghost_posts` and `/profile_posts` take `since`/`until` (Unix timestamp or a date such as `2026-01-01`; ≥ `1688540400`; `until` ≤ now), `limit` (default 25, max 100) and `before`/`after` cursors (never both). `/{media-id}/replies`, `/conversation` and `/pending_replies` take only `reverse` and `before`/`after` (plus `approval_status` on pending replies). `keyword_search` takes `since`/`until`/`limit` but documents no cursors. List responses carry `paging.cursors.before/after`, and the docs say they include no `next`/`previous` URLs, so build the next request yourself with `after=<cursor>` and stop when there's no `after` or `data` comes back empty *(practice: if a `paging.next` URL does show up, following it is fine, but code that depends on it stops after the first page)*.
+- **Trending topics** (app token, §8.4; the **Threads Trending Topics** feature, not a `threads_*` scope, §8.1) *(docs only, not yet called live)*:
+  - `GET /trending_topics?country_code=US|JP` → `{"trends": [{title, description, trend_id}]}`. Only trends shown in the US and Japan are available, and JP trends have no `description`. Topics change at most once an hour *(practice: cache them for up to an hour instead of polling)*.
+  - `GET /{trend-id}/posts?trending_post_type=recent|top&fields=…` → `data[]` of posts plus `paging`. The values are lowercase, unlike keyword search's `TOP|RECENT`. Common fields are `id, username, text, timestamp, media_type, media_url, gif_url, permalink`, and other media fields work too, except the reply fields (`conversation, has_replies, hide_status, is_reply, is_reply_owned_by_me, replied_to, replies, reply_approval_status, reply_approvals_enabled, reply_audience, root_post`) and `owner, allowlisted_country_codes, ghost_post_status, ghost_post_expiration_timestamp, children, poll_attachment, text_attachment, text_entities, deleted_at, insights, location_id`.
+  - Without approval for the feature, the app gets basic access, which covers `/trending_topics` only. `/{trend-id}/posts` needs advanced access.
+  - The data may only be read: the app may not transfer or modify it and must stop its users from doing so. Standard rate limits apply (§9).
+  - The example's `paging.next` URL carries `access_token`, which here is the app token with the app secret inside. Never log, print or pass that URL to a browser; page with `after=<cursor>` instead.
+  - *(practice)* In operate mode, run the reference client with the app token as `THREADS_ACCESS_TOKEN` for that command only (`get trending_topics country_code=JP`, `get <trend-id>/posts trending_post_type=top fields=id,username,text,permalink`), and skip §3 step 2: an app token has no user, so `GET /me` fails with it, which doesn't mean the token expired. The client masks `access_token=` values inside URLs in what it prints (§14).
+- **Paging and filters**: `/threads`, `/replies`, `/mentions`, `/ghost_posts` and `/profile_posts` take `since`/`until` (Unix timestamp or a date such as `2026-01-01`; ≥ `1688540400`; `until` ≤ now), `limit` (default 25, max 100) and `before`/`after` cursors (never both). `/{media-id}/replies`, `/conversation` and `/pending_replies` take only `reverse` and `before`/`after` (plus `approval_status` on pending replies). `keyword_search` takes `since`/`until`/`limit` but documents no cursors. List responses carry `paging.cursors.before/after`, and the docs say they include no `next`/`previous` URLs (the trending posts example does show `paging.next`), so build the next request yourself with `after=<cursor>` and stop when there's no `after` or `data` comes back empty *(practice: if a `paging.next` URL does show up, following it is fine in code, but code that depends on it stops after the first page; the reference client prints it with the token masked, so page with `after` there)*.
 
 ## 6. Replies and moderation
 
@@ -186,6 +193,8 @@ Here `since`/`until` take a Unix timestamp or a date such as `2026-01-01`, on or
 | `threads_profile_discovery` | `profile_lookup`, `profile_posts` |
 | `threads_share_to_instagram` | `crossreshare_to_ig*` |
 
+The Trending Topics API (§5) isn't on this list: it needs the app-level **Threads Trending Topics** feature, which grants basic access (`/trending_topics` only) until it's approved and advanced access (`/{trend-id}/posts` too) once it is, and it's called with the app token, not a user token.
+
 ### 8.2 Before App Review
 
 - Create the app with the **Access the Threads API** use case; add permissions under Use cases → Customize. Settings holds the Threads app ID/secret, valid OAuth redirect URIs, and the deauthorize and data-deletion callback URLs.
@@ -206,11 +215,11 @@ Here `since`/`until` take a Unix timestamp or a date such as `2026-01-01`, on or
 - *(practice)* Refresh on a schedule well before expiry (e.g. when < 10 days remain, or weekly), store the new token and its expiry (from `expires_in`) atomically, and alert a human when a refresh fails.
 - Permission grants last 90 days. Refreshing a long-lived token extends the grant another 90 days only for public profiles; for private profiles it doesn't, so those users must authorize again every 90 days. Read `data_access_expires_at` from `debug_token` and prompt re-authorization before it passes.
 - Inspect a token: `GET /v1.0/debug_token?access_token=<app token, or a Threads tester's user token>&input_token=<token>` → `data{type, application, is_valid, issued_at, expires_at, data_access_expires_at, scopes[], user_id}`. The app token (`TH|<APP_ID>|<APP_SECRET>`, next item) is accepted since 2026-08-18, so a server can inspect its users' tokens without a tester. Either way, `access_token` must come from the same app as `input_token` (the users can differ); a token issued by another app fails with "The App_id in the input_token did not match the Viewing App". `scopes` lists what the user granted, not whether App Review approved those permissions; check approval in the App Dashboard.
-- App token (server-side, for app-level calls): `GET https://graph.threads.net/oauth/access_token?client_id=…&client_secret=…&grant_type=client_credentials` → `{"access_token": "TH|<APP_ID>|<APP_SECRET>", "token_type": "bearer"}`, or pass that same string directly as `access_token`. It contains the app secret, so keep it out of logs, client code and app binaries.
+- App token (server-side, for app-level calls such as `debug_token` and the Trending Topics API): `GET https://graph.threads.net/oauth/access_token?client_id=…&client_secret=…&grant_type=client_credentials` → `{"access_token": "TH|<APP_ID>|<APP_SECRET>", "token_type": "bearer"}`, or pass that same string directly as `access_token`. It contains the app secret, so keep it out of logs, client code and app binaries.
 
 ## 9. Quotas and rate limits
 
-Per profile, rolling 24 h: **250 posts** (enforced at `threads_publish`), **1,000 replies**, **100 deletes**, **500 location searches**; keyword search 2,200 queries; `profile_lookup` and `profile_posts` 1,000 requests each per their pages (whether shared isn't stated). oEmbed: 1,000 requests/hour (loading embeds on a page has no documented limit; see §11.3).
+Per profile, rolling 24 h: **250 posts** (enforced at `threads_publish`), **1,000 replies**, **100 deletes**, **500 location searches**; keyword search 2,200 queries; `profile_lookup` and `profile_posts` 1,000 requests each per their pages (whether shared isn't stated). oEmbed: 1,000 requests/hour (loading embeds on a page has no documented limit; see §11.3). The Trending Topics API has no quota of its own beyond the standard limits, and its topics change at most once an hour.
 
 `GET /me/threads_publishing_limit?fields=quota_usage,config,reply_quota_usage,reply_config,delete_quota_usage,delete_config,location_search_quota_usage,location_search_config` → `data[0]` holds each `*_usage` plus a `{quota_total, quota_duration: 86400}` config. Permissions depend on the fields: post fields need `threads_basic` + `threads_content_publish`; reply fields add `threads_manage_replies`; delete fields need `threads_basic` + `threads_delete`; location-search fields need `threads_basic` + `threads_location_tagging`.
 
@@ -305,6 +314,7 @@ These are *(practice)* items from a production gallery of hundreds of posts and 
 | `THREADS_API__FEATURE_NOT_AVAILABLE` | The account lacks the feature (e.g. geo-gating) |
 | `THREADS_API__GEO_GATING_INVALID_COUNTRY_CODES` | Unsupported country code → ISO 3166-1 alpha-2 |
 | Keyword search finds only own posts / location search only "Menlo Park" | Permission not approved yet (§8.2) |
+| Trending Topics calls refused | *(practice: likely causes, inferred from the docs' requirements; the docs list no errors)* User token sent instead of the app token, `country_code` other than `US`/`JP`, or `/{trend-id}/posts` called with only basic access to the Threads Trending Topics feature (§5, §8.1) |
 | `profile_lookup` fails | Private account, < 100 followers, inexact username, or standard access only |
 | A post's insights are empty | It's a repost (`REPOST_FACADE`) |
 | `follower_demographics` errors | Missing or multiple `breakdown`, `since`/`until` sent, or < 100 followers |
@@ -325,6 +335,7 @@ Meta fixed most broken examples in its 2026-11 revision. These still need care:
 - JSON params (`poll_attachment`, `text_entities`, `gif_attachment`) go out with plain `-d`, and the poll example leaves `text` unencoded in the URL. That works for the sample values, but `&`, `+`, `%` or `#` in real values break the request. JSON-encode the value (`json.dumps`, `JSON.stringify`), then form-encode it (`urlencode`, `URLSearchParams`) or use `curl --data-urlencode`.
 - oEmbed: the examples put the post URL in the query unencoded, which only works for a bare permalink; use `curl -G --data-urlencode "url=<post or profile URL>" https://graph.threads.net/v1.0/oembed`.
 - Location search: the guide uses `q`, the reference lists `query`. Send `q`; if results ignore the query, try `query`.
+- Trending Topics: the endpoint lines leave out `v1.0` (`graph.threads.com/trending_topics`), while the example requests include it; call `/v1.0/trending_topics` and `/v1.0/{trend-id}/posts`.
 - Older copies of the docs (and code written from them) may still use `curl -X GET -F` on GET endpoints, which sends a multipart body; use `curl -G --data-urlencode`.
 
 ## 14. Reference client (Python 3.8+, standard library only)
@@ -345,7 +356,7 @@ python3 scripts/threads_client.py delete <media-id>
 
 If this skill's files aren't on disk (some hosts serve them on request and don't allow saving them), get `scripts/threads_client.py` from wherever you loaded this skill and feed it to Python on stdin instead of saving it: `python3 - check spec.json`, with the script as stdin (a heredoc in bash). The arguments are the same.
 
-Results print as JSON on stdout. Failures exit with status 1 and print the reason on stderr; for API errors that's `ERROR: HTTP <status> code=<code> <type>: <message> (fbtrace_id=…)`. `spec.json` holds container params; for a carousel, put the item params in `"children"` (a list of dicts) and the client creates the item containers first. `publish` logs every container ID to stderr; if it stops midway, follow §3 step 6 before retrying.
+Results print as JSON on stdout, with every `access_token=` value inside a URL (for example in `paging.next`) replaced by `REDACTED`. Failures exit with status 1 and print the reason on stderr; for API errors that's `ERROR: HTTP <status> code=<code> <type>: <message> (fbtrace_id=…)`. `spec.json` holds container params; for a carousel, put the item params in `"children"` (a list of dicts) and the client creates the item containers first. `publish` logs every container ID to stderr; if it stops midway, follow §3 step 6 before retrying.
 
 Spec examples for `check` / `publish`:
 

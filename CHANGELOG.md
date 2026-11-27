@@ -4,6 +4,29 @@
 
 本專案的重要變動都記在這裡，格式參考 [Keep a Changelog](https://keepachangelog.com/zh-TW/1.1.0/)。版本號跟著 `threads-api/SKILL.md` 的 `metadata.version` 走，Agensi 上的版本也用同一個號碼；1.0 之前的變動依日期記錄。
 
+## [1.7] - 2026-11-27
+
+### 新增
+
+- SKILL.md 第 5 節新增 Trending Topics API。這一頁在 2026-11-14 同步之後才列進官方的 `llms.txt`，頁面標示的更新日期是 2026-11-13，changelog 沒有記錄：
+  - `GET /trending_topics?country_code=US|JP` 回傳趨勢清單（`title`、`description`、`trend_id`）。只有美國和日本的趨勢，日本的沒有 `description`；趨勢最多每小時變一次。
+  - `GET /{trend-id}/posts?trending_post_type=recent|top` 回傳趨勢相關的貼文。這裡的值是小寫，和 keyword search 的 `TOP|RECENT` 不同；回覆類欄位、`owner`、`children`、`insights` 等欄位不支援。
+  - 要用 App token，需要的也不是 `threads_*` 權限，而是 App 層級的「Threads Trending Topics」功能：核准前只有基本存取，只能呼叫 `/trending_topics`；要拿貼文得有進階存取。資料不能轉傳或修改，App 也要限制使用者這麼做。
+  - 範例回應的 `paging.next` 網址帶著 `access_token`，在這裡是含 app secret 的 App token。技能提醒不要記錄或顯示這個網址，改用 `after` 翻頁。
+  - 第 1、8.1、8.4、9 節補上 App token 和權限的說明；第 12 節新增「Trending Topics 呼叫被拒」一列；第 13 節新增一項：端點那一行少了 `v1.0`，範例卻有。代操作時可以把 App token 設成 `THREADS_ACCESS_TOKEN`，只用在這一個指令，並跳過 `GET /me` 的帳號確認，因為 App token 沒有對應的使用者，這一步一定失敗 *(practice)*。
+  - 這部分只依文件整理，還沒有實際呼叫過。
+- SKILL.md 開頭新增 Threads MCP server 的說明。官方文件多了 8 頁 MCP server（讓 AI 助理連上 Threads 帳號），但 2026-11-27 時這幾頁都只有標題。技能只提醒有這個東西，使用者問到時要讀最新的頁面，不要憑印象描述它的工具和行為。
+
+### 變更
+
+- SKILL.md 依 2026-11-27 重新同步的官方文件更新。官方 `llms.txt` 從 49 頁增為 58 頁（新增 Trending topics 1 頁和 MCP server 8 頁），原有的 49 頁有 47 頁沒有改；changelog 最新一筆仍是 2026-08-18，下面這項也沒有記在 changelog：
+  - 第 4.4 節：Overview 和 Posts 兩頁的圖片規格拿掉「最大寬度 1440，超過會縮小」，改成超過 4096 x 4096 的圖片會縮到這個範圍內，長寬比 2:1 以上的圖片會縮到約 1,680 萬像素；最小寬度 320 不變。這是縮圖規則，不是會被拒絕的上限，所以參考用戶端的 `check()` 不用改。
+- 參考用戶端 `scripts/threads_client.py` 印出結果時，會把網址裡所有 `access_token=` 的值換成 `REDACTED`，避免 `paging.next` 這類網址把 token 帶進終端機或對話。第 14 節一併說明。
+- SKILL.md 開頭改成「2026-11-27 同步；changelog 最新一筆仍是 2026-08-18」，沒有記進 changelog 的例子加上 Trending Topics API 和圖片規格；description 加上 trending topics。
+- `threads-api/SKILL.md` 的 `metadata.version` 調高為 1.7。
+- README 四語版的簡介、「取得 token 與權限」「文件」「已知限制」，以及介紹網站（權限表、文件同步日期、已知限制）和 `docs/llms.txt` 一併更新。
+- 這一版的修改還沒有重跑評測。
+
 ## [1.6] - 2026-11-14
 
 ### 變更

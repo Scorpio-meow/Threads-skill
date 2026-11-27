@@ -4,6 +4,29 @@
 
 Notable changes to this project are recorded here, following the format of [Keep a Changelog](https://keepachangelog.com/en/1.1.0/). Version numbers follow `metadata.version` in `threads-api/SKILL.md`, and the Agensi listing uses the same numbers; changes before 1.0 are grouped by date.
 
+## [1.7] - 2026-11-27
+
+### Added
+
+- Section 5 of SKILL.md adds the Trending Topics API. Its page joined the official `llms.txt` after the 2026-11-14 sync; the page itself says it was updated on 2026-11-13, and the changelog doesn't record it:
+  - `GET /trending_topics?country_code=US|JP` returns a list of trends (`title`, `description`, `trend_id`). Only trends in the US and Japan are available, and Japanese ones have no `description`; trends change at most once an hour.
+  - `GET /{trend-id}/posts?trending_post_type=recent|top` returns posts for a trend. The values are lowercase, unlike keyword search's `TOP|RECENT`; reply fields, `owner`, `children`, `insights` and a few other fields aren't supported.
+  - It takes the app token, and what it needs isn't a `threads_*` permission but the app-level Threads Trending Topics feature: until that's approved the app has basic access and can only call `/trending_topics`, and fetching posts needs advanced access. The data may not be transferred or modified, and the app must stop its users from doing so.
+  - The example response's `paging.next` URL carries `access_token`, which here is the app token with the app secret inside. The skill says never to log or display that URL and to page with `after` instead.
+  - Sections 1, 8.1, 8.4 and 9 add notes on the app token and the permission; section 12 adds a “Trending Topics calls refused” row; section 13 adds an item: the endpoint lines leave out `v1.0`, while the examples include it. In Operate mode, the app token can be set as `THREADS_ACCESS_TOKEN` for that one command, skipping the `GET /me` account check, which always fails with an app token since it has no user *(practice)*.
+  - This part comes from the docs only and hasn't been called live yet.
+- The top of SKILL.md adds a note on the Threads MCP server. The official docs gained eight MCP server pages (for connecting AI assistants to a Threads account), but on 2026-11-27 they had titles only. The skill just mentions that it exists and, if the user asks, reads the live pages instead of describing its tools or behavior from memory.
+
+### Changed
+
+- SKILL.md updated from the official docs as re-synced on 2026-11-27. The official `llms.txt` grew from 49 to 58 pages (one Trending topics page and eight MCP server pages), and 47 of the original 49 pages are unchanged; the changelog's newest entry is still 2026-08-18, and the item below isn't recorded in it either:
+  - Section 4.4: the image specs on the Overview and Posts pages drop “maximum width 1440, scaled down if larger” and now say that images over 4096 x 4096 are scaled down to fit and images at 2:1 or wider are scaled down to about 16.8 megapixels; the 320 minimum width is unchanged. These are scaling rules, not limits that get an image rejected, so the reference client's `check()` needs no change.
+- The reference client `scripts/threads_client.py` replaces every `access_token=` value inside a URL in what it prints with `REDACTED`, so URLs such as `paging.next` can't carry a token into the terminal or the chat. Section 14 says so.
+- The note on the docs at the top of SKILL.md now reads “synced 2026-11-27; the changelog's newest entry is still 2026-08-18”, and its examples of changes missing from the changelog add the Trending Topics API and the image rules; the description adds trending topics.
+- `metadata.version` in `threads-api/SKILL.md` raised to 1.7.
+- The introduction and the “Getting a token and permissions”, “Documentation” and “Known limitations” sections of all four READMEs, plus the site (permissions table, doc-sync date, known limits) and `docs/llms.txt`, are updated to match.
+- The evals haven't been rerun for this version's changes.
+
 ## [1.6] - 2026-11-14
 
 ### Changed

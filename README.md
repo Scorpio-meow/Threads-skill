@@ -5,7 +5,7 @@
 讓 AI 助理熟悉 Meta Threads API 的技能（skill）：幫你寫、檢查、除錯串接程式，也能用你的 token 直接發文、回覆、查數據，或把 Threads 貼文、個人檔案嵌入你的網站。
 
 - 採用 [Agent Skills](https://agentskills.io) 格式（一個資料夾加一份 `SKILL.md`），Claude Code、Claude 應用程式、ChatGPT、OpenAI Codex、GitHub Copilot、Cursor、Gemini CLI、Devin Desktop（原 Windsurf）、OpenCode 等十多種工具都能安裝。
-- 內容整理自 Meta 官方文件（2026-11-14 同步；changelog 最新一筆仍是 2026-08-18，之後的文件修改官方沒有記進 changelog）。嵌入貼文的部分另外參考 2026 年 10–11 月實際讀取的 embed.js 程式碼、實測結果，以及兩個實際專案的經驗。
+- 內容整理自 Meta 官方文件（2026-11-27 同步；changelog 最新一筆仍是 2026-08-18，之後的文件修改官方沒有記進 changelog）。嵌入貼文的部分另外參考 2026 年 10–11 月實際讀取的 embed.js 程式碼、實測結果，以及兩個實際專案的經驗。
 - 技能本身用英文撰寫，AI 助理會用你使用的語言回覆。下文以 Claude 為例說明。
 - 非 Meta 官方專案。
 - 介紹網站：<https://scorpio-meow.github.io/Threads-skill/>，可以直接在瀏覽器試用「送出前先檢查」。
@@ -261,6 +261,7 @@ token 要有對應的權限：
 | 地點搜尋與標記 | `threads_location_tagging` |
 | 查詢公開帳號 | `threads_profile_discovery` |
 | 同步分享到 Instagram 限時動態 | `threads_share_to_instagram` |
+| 熱門趨勢（Trending Topics） | 不是權限，要替 App 申請「Threads Trending Topics」功能，並用 App token 呼叫 |
 
 權限在 App Review 通過前只能用在 App 的測試人員帳號（自己的帳號也要加成測試人員），部分功能的結果也會受限（例如關鍵字搜尋只找得到自己的貼文）。
 
@@ -273,7 +274,7 @@ token 要有對應的權限：
 | 1 | 核心觀念：API 位址、兩步驟發文、container ID 和 media ID 的差別、寫入與讀取用的列舉值不同 |
 | 2–3 | 開發模式、代操作模式的工作流程 |
 | 4 | 發文：各類貼文的流程、參數表、功能相容性、字數與媒體規格、container 狀態 |
-| 5 | 讀取與搜尋：個人檔案、貼文、提及、公開帳號、關鍵字與主題標籤搜尋、地點、翻頁 |
+| 5 | 讀取與搜尋：個人檔案、貼文、提及、公開帳號、關鍵字與主題標籤搜尋、地點、熱門趨勢、翻頁 |
 | 6 | 回覆與留言管理：讀取、隱藏、回覆審核 |
 | 7 | 數據（Insights）：單篇貼文與帳號層級指標 |
 | 8 | 權限、App Review、OAuth、token 續期 |
@@ -341,8 +342,9 @@ python3 threads-api/scripts/threads_client.py delete <media-id>           # 刪�
 - Claude 應用程式預設連不到 Threads API，代操作要在自己的電腦上執行。代操作也需要工具能執行終端機指令。
 - 官方文件有幾處互相矛盾或沒說清楚，例如地點搜尋要用 `q` 還是 `query`、限時貼文加上不支援的功能時 API 會報錯還是直接忽略、webhook 需不需要 App Review。技能遇到時會照實說明，不會自行假設。
 - embed.js 的載入行為（一次最多載入 3 則、`instgrm.Embeds.process()`、`data-theme`、嵌入頁的高度回報、在畫面外載入時回報 0 等）官方沒有文件，是 2026 年 10–11 月觀察到的，Meta 可能隨時改變。
-- 1.6 版的修改（`is_made_with_ai`、個人檔案嵌入、`theme`、高度 0 的原因與重試方式）還沒有重跑評測。
-- 官方文件在 2026-11-14 重新同步，changelog 最新一筆仍是 2026-08-18。Meta 也會改文件卻不記進 changelog，之後的變動請以[官方 changelog](https://developers.facebook.com/documentation/threads/changelog) 和各頁文件為準。
+- 1.6、1.7 版的修改（`is_made_with_ai`、個人檔案嵌入、`theme`、高度 0 的原因與重試方式；Trending Topics API、圖片的縮放規則）還沒有重跑評測，Trending Topics API 也還沒有實際呼叫過。
+- 官方文件在 2026-11-27 重新同步，changelog 最新一筆仍是 2026-08-18。Meta 也會改文件卻不記進 changelog，之後的變動請以[官方 changelog](https://developers.facebook.com/documentation/threads/changelog) 和各頁文件為準。
+- 官方文件新增的 Threads MCP server 各頁在 2026-11-27 只有標題，技能只提醒它存在，沒有整理內容。
 - 不涵蓋 Threads 廣告（屬於 Marketing API）。
 
 ## 參與貢獻
