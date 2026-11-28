@@ -4,7 +4,7 @@
 
 ## 支援的版本
 
-本專案沒有發布版本號，只維護 `main` 分支的最新內容，修正會直接合併到 `main`。用 `skills` 指令安裝的話，執行 `bunx skills update` 就能取得修正；手動安裝的話，重新複製一次 `threads-api` 資料夾。
+只修正最新版，也就是 `main` 分支。用舊版的話請先更新（更新方式見 [安裝指南](https://github.com/Scorpio-meow/Threads-skill/blob/HEAD/INSTALL.md#更新與移除)）。
 
 ## 回報漏洞
 
@@ -56,3 +56,10 @@
 - Meta 或 Threads API 本身的漏洞：請回報到 [Meta Bug Bounty](https://bugbounty.meta.com/)。
 - AI 工具（Claude Code、Codex 等）本身的漏洞：請回報給該工具的開發者。
 - 你自己的 token 或 App secret 已經外洩：這不是本專案的漏洞，請立即撤銷該 token 的授權並重新產生；App secret 外洩的話，到 Meta 的應用程式後台重設。
+
+## 使用時保護自己的 token
+
+- token 和 App secret 放在環境變數或專案資料夾的 `.env`，不要寫進指令參數（會留在 shell 歷史與程序列表）。
+- 確認 `.env` 有列在 `.gitignore`。
+- 代操作在發文、回覆、刪文、隱藏留言前會列出帳號、完整內容和每個參數，確認無誤後再同意。
+- 安裝前可以先看過 `SKILL.md` 和 `scripts/threads_client.py`，代操作會在你的電腦或 AI 工具的執行環境裡執行這個檔案。

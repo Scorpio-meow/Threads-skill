@@ -4,11 +4,12 @@
 
 AI アシスタントが Meta Threads API を使いこなせるようにするスキルです。連携コードの作成・レビュー・デバッグを手伝うほか、あなたのトークンを使って投稿、リプライ、インサイトの取得を直接行うこともできます。Threads の投稿やプロフィールを自分のサイトに埋め込む作業も手伝います。
 
-- [Agent Skills](https://agentskills.io) 形式（フォルダ 1 つと `SKILL.md` 1 ファイル）なので、Claude Code、Claude アプリ、ChatGPT、OpenAI Codex、GitHub Copilot、Cursor、Gemini CLI、Devin Desktop（旧 Windsurf）、OpenCode など 10 種類以上のツールにインストールできます。
-- 内容は Meta の公式ドキュメント（2026-11-27 に同期。changelog の最新の項目は引き続き 2026-08-18 のもので、それ以降のドキュメントの変更は公式の changelog に記載されていません）をもとにまとめたものです。投稿の埋め込みについては、2026 年 10–11 月に実際の embed.js のコードを読んで確かめた内容、実測結果、2 つの実際のプロジェクトでの経験も取り入れています。
-- スキル本体は英語で書かれていますが、AI アシスタントはあなたが使っている言語で返答します。以下では Claude を例に説明します。
-- Meta 公式のプロジェクトではありません。
-- 紹介サイト：<https://scorpio-meow.github.io/Threads-skill/>。「送信する前にチェック」をブラウザでそのまま試せます。
+- **形式**：[Agent Skills](https://agentskills.io) オープン形式（フォルダ 1 つと `SKILL.md` 1 ファイル）なので、Claude Code、Claude アプリ、ChatGPT、OpenAI Codex、GitHub Copilot、Cursor、Gemini CLI、Devin Desktop（旧 Windsurf）、OpenCode など 10 種類以上のツールにインストールできます。
+- **内容の出典**：Meta の公式ドキュメント（2026-11-27 に同期。changelog の最新の項目は引き続き 2026-08-18 のもので、それ以降のドキュメントの変更は公式の changelog に記載されていません）をもとにまとめたものです。投稿の埋め込みについては、2026 年 10–11 月に実際の embed.js のコードを読んで確かめた内容、実測結果、2 つの実際のプロジェクトでの経験も取り入れています。
+- **言語**：スキル本体は英語で書かれていますが、AI アシスタントはあなたが使っている言語で返答します。以下では Claude を例に説明します。
+- **紹介サイト**：<https://scorpio-meow.github.io/Threads-skill/>。「送信する前にチェック」をブラウザでそのまま試せます。
+
+> Meta 公式のプロジェクトではありません。
 
 ## クイックスタート
 
@@ -19,152 +20,20 @@ bunx skills add Scorpio-meow/Threads-skill --skill threads-api -g
 ```
 
 - `-g` を付けるとユーザーディレクトリにインストールされ、すべてのプロジェクトで使えます。`-g` を外すと現在のプロジェクトにだけインストールされます。
-- 特定のツールにだけインストールしたい場合は `-a` を付けます（例：`-a claude-code -a codex`）。各ツールの値は[次の節の表](#各ツールのスキルフォルダ)を参照してください。
+- 特定のツールにだけインストールしたい場合は `-a` を付けます（例：`-a claude-code -a codex`）。各ツールの値は[インストールガイドの表](INSTALL_ja.md#各ツールのスキルフォルダ)を参照してください。
 - [Bun](https://bun.sh) がなければ、`bunx` を `npx` に置き換えても動きます。
 
 インストール後、Threads API に関する質問をすると自動で有効になります。たとえば次のような質問です。
 
 > keyword_search で自分の投稿しかヒットしないんだけど、どこが間違ってる？
 
-手動インストールとそのほかのインストール方法は次の節を参照してください。
-
 ## インストール
 
-### 各ツールのスキルフォルダ
-
-手動でインストールするには、`threads-api` フォルダをツールが読み込むスキルフォルダにコピーし、`SKILL.md` が `<スキルフォルダ>/threads-api/SKILL.md` に置かれるようにします。ユーザーフォルダはその PC 上のすべてのプロジェクトで使われます。プロジェクトフォルダはプロジェクトのルートに置くもので、commit すればチームで共有できます。
-
-| ツール | `-a` の値 | ユーザーフォルダ | プロジェクトフォルダ | 手動呼び出し |
-|---|---|---|---|---|
-| Claude Code | `claude-code` | `~/.claude/skills/` | `.claude/skills/` | `/threads-api` |
-| OpenAI Codex（CLI、IDE 拡張機能、ChatGPT デスクトップ版） | `codex` | `~/.agents/skills/` | `.agents/skills/` | `/skills` または `$threads-api` |
-| GitHub Copilot（VS Code、Copilot CLI、JetBrains） | `github-copilot` | `~/.copilot/skills/` | `.github/skills/` | `/threads-api` |
-| Cursor | `cursor` | `~/.cursor/skills/` | `.cursor/skills/` | Agent のチャットで `/` を入力して選択 |
-| Gemini CLI | `gemini-cli` | `~/.gemini/skills/` | `.gemini/skills/` | `/skills list` で読み込まれているか確認できます |
-| Google Antigravity | `antigravity` | `~/.gemini/config/skills/` | `.agents/skills/` | — |
-| Devin Desktop（旧 Windsurf） | `devin` | `~/.config/devin/skills/` | `.devin/skills/` | `@threads-api` |
-| OpenCode | `opencode` | `~/.config/opencode/skills/` | `.opencode/skills/` | — |
-| Cline | `cline` | `~/.cline/skills/` | `.cline/skills/` | `/threads-api` |
-| Kiro | `kiro-cli` | `~/.kiro/skills/` | `.kiro/skills/` | `/` を入力して選択 |
-| JetBrains Junie | `junie` | `~/.junie/skills/` | `.junie/skills/` | `/threads-api` または `$threads-api` |
-| Roo Code | `roo` | `~/.roo/skills/` | `.roo/skills/` | — |
-
-Windows では `~` はユーザーフォルダ（`%USERPROFILE%`）を指します。どのツールも会話の内容に関係があればスキルを自動で使います。「手動呼び出し」列は、明示的に使いたいときの方法です。
-
-- Codex、Copilot、Cursor、Gemini CLI、OpenCode、Devin Desktop、Junie、Roo Code は `~/.agents/skills/` も読み込むので、複数のツールを併用している場合はここに 1 つ置くだけで共有できます。Claude Code が読み込むのは `~/.claude/skills/` だけです。
-- `bunx skills` は共有の `.agents/skills/`（`-g` のときは `~/.agents/skills/`）に 1 つ置き、ほかのツールにはリンクを作ります。インストール後にツールがスキルを認識しない場合は、下の手動インストールで表のフォルダに置いてください。
-- 表にないツール（Amp、Goose、Kilo Code、Trae、Qwen Code など）も `bunx skills` でインストールできます。`-a` の値は [skills の README](https://github.com/vercel-labs/skills) を参照してください。
-- Devin Desktop は Windsurf 時代の `~/.codeium/windsurf/skills/` と `.windsurf/skills/` も引き続き読み込みます。
-
-以下は `~/.agents/skills/` にコピーする例です。ほかのツールで使う場合は、`TARGET` を上の表のパスに置き換えてください。
-
-macOS／Linux：
-
-```bash
-git clone --depth 1 https://github.com/Scorpio-meow/Threads-skill.git
-TARGET=~/.agents/skills
-mkdir -p "$TARGET"
-cp -r Threads-skill/threads-api "$TARGET/"
-```
-
-Windows PowerShell：
-
-```powershell
-git clone --depth 1 https://github.com/Scorpio-meow/Threads-skill.git
-$TARGET = "$HOME\.agents\skills"
-New-Item -ItemType Directory -Force $TARGET | Out-Null
-Copy-Item -Recurse -Force Threads-skill\threads-api "$TARGET\"
-```
-
-ツールが新しいスキルを認識しない場合は、一度再起動すれば反映されます。
-
-### そのほかのインストール方法
-
-独自のインストールコマンドを持つツールもあります。
-
-- **GitHub CLI**（2.90 以降。`gh skill` は現在 public preview）：`--agent` の値は表の `-a` と同じです。
-
-  ```bash
-  gh skill install Scorpio-meow/Threads-skill threads-api --agent claude-code --scope user
-  ```
-
-- **OpenAI Codex**：Codex で次のように入力します。
-
-  ```text
-  $skill-installer install https://github.com/Scorpio-meow/Threads-skill/tree/main/threads-api
-  ```
-
-  インストーラは `~/.codex/skills/threads-api`（`CODEX_HOME` を設定している場合は `$CODEX_HOME/skills/`）に置きます。表の `~/.agents/skills/` ではありません。Codex はどちらも読み込みますが、公式ドキュメントに載っている個人フォルダは `~/.agents/skills/` だけで、Codex のソースコードでは `~/.codex/skills/` は互換性のために残された非推奨の場所とされています。`~/.agents/skills/` に置きたい場合は、`bunx skills` か手動コピーでインストールしてください。両方に置かないでください。Codex は同じ名前のスキルをまとめず、どちらもスキルの選択肢に表示されます。
-
-  Codex はデフォルトでサンドボックス内でコマンドを実行し、ネットワークを使いません。代行操作で Threads API に接続するときは事前に承認を求められます。常に許可したい場合は `~/.codex/config.toml` に次を追加します。
-
-  ```toml
-  [sandbox_workspace_write]
-  network_access = true
-  ```
-
-- **GitHub Copilot CLI**：clone したあと `copilot skill add Threads-skill/threads-api` を実行します。セッションの途中で追加した場合は `/skills reload` で読み込みます。フォルダを追加すると、コピーではなく場所として登録されるため、clone したフォルダは残しておいてください。リポジトリの `.github/skills/` に置いて commit すれば、クラウドの Copilot cloud agent でも使われます。
-- **Gemini CLI**：デフォルトではユーザー単位でインストールされます。`--scope workspace` を付けると現在のプロジェクトにだけインストールされます。
-
-  ```bash
-  gemini skills install https://github.com/Scorpio-meow/Threads-skill.git --path threads-api
-  ```
-
-- **Kiro**：Kiro パネルの **Agent Steering & Skills** → **+** → **Import a skill** → **GitHub** を選び、スキルのサブフォルダを指す URL を貼り付けます：`https://github.com/Scorpio-meow/Threads-skill/tree/main/threads-api`。Kiro のドキュメントにはインポート時にサブフォルダも取り込まれるかどうかが書かれていないため、インポート後にスキルフォルダに `scripts/threads_client.py` があるか確認してください。ない場合は `threads-api` フォルダごと手動でコピーしてください。
-- **Devin Desktop**：Cascade パネル右上の **⋯** → **Skills** でスキルを管理できます。
-- **Cline**：新しいスキルはデフォルトで有効です。Cline パネル下部の **Skills** タブで切り替えられます。
-
-### Claude アプリ（Web 版／デスクトップ版）
-
-1. コード実行を有効にします。Pro、Max プランでは **Settings > Capabilities** で「Code execution and file creation」をオンにします。Team、Enterprise プランでは、組織のオーナーが組織設定で「Code execution and file creation」と「Skills」をオンにする必要があります。
-2. `threads-api` フォルダ**だけ**を ZIP に圧縮します。ZIP の最上位は `threads-api/` フォルダにしてください。GitHub の「Download ZIP」でダウンロードされるのはリポジトリ全体（最上位が `Threads-skill-main/`）なので、そのままではアップロードできません。
-   - macOS／Linux：`Threads-skill` フォルダで `zip -r ../threads-api.zip threads-api -x '*.DS_Store'` を実行します。
-   - Windows：エクスプローラーで `threads-api` フォルダを右クリック →「ZIP ファイルに圧縮する」（Windows 10 では「送る → 圧縮 (zip 形式) フォルダー」）。
-3. **Customize > Skills** で **+** → **Create skill** → **Upload a skill** の順に進み、ZIP をアップロードします。画面が **Settings > Capabilities** の場合は、Skills セクションの **Upload skill** を押します。
-
-アップロードしたスキルは自分のアカウントでしか使えません。組織全体で使うには、組織のオーナーが配布する必要があります。アプリのコード実行環境はデフォルトでは Threads API に接続できないため、代行操作は自分の PC で実行してください。画面が変わっている場合は[公式ヘルプ](https://support.claude.com/en/articles/12512180-using-skills-in-claude)を参照してください。
-
-### ChatGPT
-
-[公式ヘルプ](https://help.openai.com/en/articles/20001066-skills-in-chatgpt)によると、ChatGPT のスキルは現在、Business、Enterprise、Healthcare、Edu プランの対象ユーザーが利用でき、アップロードできるかどうかはワークスペースの設定で決まります。
-
-1. 前の節の手順で `threads-api` フォルダを ZIP に圧縮します。
-2. サイドバーの **Plugins** → **Skills** タブ → **Create** → **Upload from your computer** の順に進み、ZIP をアップロードします。
-3. チャットで `@` を入力して `threads-api` を選ぶか、ChatGPT の判断に任せます。
-
-ChatGPT と Codex のスキルはまだ同期されないため、Codex には別途インストールしてください。
-
-### Agensi
-
-このスキルは [Agensi](https://agensi.io/skills/threads-api) でも無料で公開しています。スキルのページで「Copy prompt to install」を押し、コピーしたプロンプトを AI アシスタントに貼り付けると、Agensi に接続してスキルをインストールします。Agensi コネクタに接続済みのアシスタントは、使うたびに Agensi から最新版を読み込みます。
-
-Agensi はスキルを PC に保存せず、ライセンスでも保存は認められていません。そのため代行操作で実行する `scripts/threads_client.py` はローカルにありません。この場合、スキルの指示に従って AI アシスタントが Agensi からこのファイルを取得し、保存せずに標準入力（stdin）で Python に渡して実行します。代行操作を確実に使いたい場合は、上のいずれかの方法でインストールしてください。
-
-このリポジトリの更新は Agensi の審査を通ってから Agensi に反映されるため、最新の内容はこのリポジトリを基準にしてください。
-
-### 更新と削除
-
-| インストール方法 | 更新 | 削除 |
-|---|---|---|
-| `bunx skills` | `bunx skills update threads-api` | `bunx skills remove threads-api` |
-| `gh skill` | `gh skill update` | `threads-api` フォルダを削除 |
-| Codex（`$skill-installer`） | `~/.codex/skills/threads-api` フォルダを削除してからもう一度インストール（フォルダがすでにあるとインストーラは中止します） | `~/.codex/skills/threads-api` フォルダを削除 |
-| Copilot CLI（`copilot skill add`） | `Threads-skill` フォルダで `git pull` を実行。セッション中なら `/skills reload` も実行 | `copilot skill remove` に `threads-api` フォルダのパスを指定（登録を解除するだけで、ファイルは残ります） |
-| Gemini CLI | 削除してからもう一度インストール | `gemini skills uninstall threads-api` |
-| Kiro | スキルフォルダの `threads-api` を削除してからもう一度インポート | スキルフォルダの `threads-api` を削除 |
-| 手動コピー | `Threads-skill` フォルダで `git pull` を実行してからもう一度コピー | `threads-api` フォルダを削除 |
-| Claude アプリ、ChatGPT | 古いものを削除して新しい ZIP をアップロード | Skills ページで削除 |
-| Agensi | 不要。使うたびに Agensi から最新版を読み込みます | PC に保存されないため不要 |
-
-Kiro のドキュメントには更新と削除の方法が書かれていません。インポートしたスキルはスキルフォルダ（`~/.kiro/skills/` または `.kiro/skills/`）にコピーされるため、表ではそのフォルダを削除する方法にしています。
-
-### 各ツールの公式ドキュメント
-
-パスや画面が変わっている場合は、公式ドキュメントを優先してください：[Claude Code](https://code.claude.com/docs/en/skills)・[Claude アプリ](https://support.claude.com/en/articles/12512180-using-skills-in-claude)・[ChatGPT](https://help.openai.com/en/articles/20001066-skills-in-chatgpt)・[OpenAI Codex](https://learn.chatgpt.com/docs/build-skills)・[GitHub Copilot](https://docs.github.com/en/copilot/how-tos/copilot-cli/customize-copilot/add-skills)・[VS Code](https://code.visualstudio.com/docs/agent-customization/agent-skills)・[Cursor](https://cursor.com/docs/skills)・[Gemini CLI](https://geminicli.com/docs/cli/skills/)・[Google Antigravity](https://antigravity.google/docs/skills)・[Devin Desktop](https://docs.devin.ai/desktop/cascade/skills)・[OpenCode](https://opencode.ai/docs/skills)・[Cline](https://docs.cline.bot/customization/skills)・[Kiro](https://kiro.dev/docs/skills/)・[JetBrains Junie](https://junie.jetbrains.com/docs/agent-skills.html)・[Roo Code](https://roocodeinc.github.io/Roo-Code/features/skills/)・[skills](https://github.com/vercel-labs/skills)・[gh skill](https://cli.github.com/manual/gh_skill_install)
+ほかのツール、手動インストール、Claude アプリ、ChatGPT、Agensi でのインストール方法と、更新・削除の方法は[インストールガイド](INSTALL_ja.md)を参照してください。
 
 ## 機能
 
-### 開発モード：コードを書く・問題を調べる
+### 開発モード
 
 - 「TypeScript で、Threads の投稿データを毎日取得するスケジュール処理を書いて。トークンは自動で延長されるようにしたい。」
 - 「投稿についた広告キーワードを含むリプライを、10 分ごとに非表示にする Python スクリプトを書いて。」
@@ -176,7 +45,7 @@ Claude はプロジェクトで使われている言語や書き方（Node.js/Ty
 - 送信前にローカルで文字数、リンク数、機能の競合をチェックし、API のクォータを無駄にしません。
 - ページングには cursor を使います。4xx エラーはむやみにリトライせず、レート制限にかかったら時間をおいて再試行します。
 
-### 代行操作モード：あなたのアカウントを直接操作する
+### 代行操作モード
 
 - 「Threads に投稿して：『週末限定！新しいコーヒー豆が 10% オフ』。浅煎りと深煎りどっちが好きか聞くアンケートも付けて。」
 - 「最近の投稿 5 件の閲覧数といいね数をそれぞれ教えて。」
@@ -192,7 +61,7 @@ Claude は次の順に進めます。
 
 代行操作には、PC に Python 3.8 以上が必要です。Claude アプリのコード実行環境は、デフォルトではパッケージの取得元にしか接続できず、Threads API には接続できません。そのため、アプリで代行操作を頼んだ場合は、Claude がコマンドとパラメータを用意し、あなた自身の PC で実行してもらう形になります。
 
-### 投稿の埋め込み：Threads の投稿をサイトに載せる
+### 投稿の埋め込み
 
 - 「innerHTML で Threads の埋め込みコードを入れているのに、どの投稿も『Threads で見る』のリンク枠しか表示されない。どう直せばいい？」
 - 「厳選した投稿 60 件を並べるページを作って、削除された投稿がないか毎週自動でチェックしたい。」
@@ -265,7 +134,7 @@ Claude はもともと Threads API の基本的な使い方を知っています
 
 App Review を通過するまでは、権限は App のテスターのアカウントにしか使えず（自分のアカウントもテスターとして追加する必要があります）、一部の機能は結果も制限されます（たとえばキーワード検索では自分の投稿しか見つかりません）。
 
-## ドキュメント
+## スキルの内容
 
 スキル本体は [`threads-api/SKILL.md`](threads-api/SKILL.md) で、全 14 節あります。
 
@@ -287,9 +156,9 @@ App Review を通過するまでは、権限は App のテスターのアカウ�
 
 *(practice)* と付いたエンジニアリング上の推奨事項と、*(observed)* と付いた実測結果を除き、内容はすべて公式ドキュメントに基づいています。
 
-変更履歴は [CHANGELOG_ja.md](CHANGELOG_ja.md) にあります。
+変更履歴は [CHANGELOG.md](CHANGELOG.md)（繁体字中国語）にあります。
 
-### リファレンスクライアント
+## リファレンスクライアント
 
 リファレンスクライアントは [`threads-api/scripts/threads_client.py`](threads-api/scripts/threads_client.py) です。Python の標準ライブラリ（3.8 以上）だけで動くためパッケージのインストールは不要で、使い方は SKILL.md 第 14 節に書いてあります。代行操作では Claude がこれを直接実行して API を呼び出し、開発モードではそのロジックを読んで、プロジェクトの言語で書き直します。自分で使いたい場合は、このファイルをそのまま実行してください。トークンは `THREADS_ACCESS_TOKEN` か、カレントフォルダの `.env` から読み込みます。下の例はリポジトリのルートで実行する場合で、スキルフォルダにインストールした場合はそこのパスに置き換えます（Windows では `python3` を `python` に置き換えます）。
 
@@ -308,32 +177,18 @@ python3 threads-api/scripts/threads_client.py delete <media-id>           # 投�
 
 ## テスト結果
 
-同じモデルで「スキルあり」と「スキルなし」を比較しました。各問題を両方の設定で 1 回ずつ実行し、回答に関わっていない採点者が、あらかじめ用意したチェック項目に沿って 1 項目ずつ判定しています。ラウンドの合間に採点者の指摘をもとにスキルを修正し、計 10 ラウンド実施しました。ラウンド 4 は、スキルに投稿の埋め込みの内容を加えたあと、新しく追加した問題 6 だけを、ラウンド 5 は新しく追加した問題 7–10 だけを実行しています。ラウンド 6 では、webhook の重複排除と `debug_token` の修正を検証するため、問題 2、4、7、8 を再実行しました。ラウンド 7 では、リファレンスクライアントを `scripts/threads_client.py` に移したあとに全 10 問を再実行しています。ラウンド 8 は投稿の埋め込みの節を書き直したあとに問題 6 と新しく追加した問題 11、12 を実行し、ラウンド 9 はバージョン 1.5 でこの 3 問を再実行しました。ラウンド 10 はログインしたユーザーにだけ公開されている投稿を検証するため、新しく追加した問題 13 を実行し、問題 12 を再実行しました。問題とチェック項目は [`evals/evals.json`](evals/evals.json) にあります。
+同じモデルで「スキルあり」と「スキルなし」を比較しました。各問題を両方の設定で 1 回ずつ実行し、回答に関わっていない採点者が [`evals/evals.json`](evals/evals.json) のチェック項目に沿って 1 項目ずつ判定しています。計 10 ラウンド・13 問で、ラウンドの合間に採点者の指摘をもとにスキルを修正しました。
 
-各セルは合格したチェック項目の数で、「スキルあり vs スキルなし」の形式です。
+| 項目 | スキルあり | スキルなし |
+|---|---|---|
+| ラウンドごとの平均合格率 | 全ラウンドで 100% | 25%–87% |
+| ラウンド 7：Web なしで全 10 問を再実行 | 77 項目すべて合格 | 平均 77% |
+| ラウンド 8・9：公式ドキュメントに書かれていない埋め込みの挙動 | すべて合格 | 4 割ほど |
 
-| 問題 | ラウンド 1 | ラウンド 2 | ラウンド 3 | ラウンド 4 | ラウンド 5 | ラウンド 6 | ラウンド 7 | ラウンド 8 | ラウンド 9 | ラウンド 10 |
-|---|---|---|---|---|---|---|---|---|---|---|
-| 1. Python でカルーセル投稿（画像 2 枚＋動画 1 本） | 8/8 vs 8/8 | — | — | — | — | — | 8/8 vs 8/8 | — | — | — |
-| 2. TypeScript で毎日のインサイト取得スケジュールとトークン延長 | 9/9 vs 7/9 | 9/9 vs 7/9 | 9/9 vs 9/9 | — | — | 9/9 vs 8/9 | 9/9 vs 7/9 | — | — | — |
-| 3. アンケート付きゴースト投稿の代行 | 6/6 vs 3/6 | 7/7 vs 4/7 | 7/7 vs 5/7 | — | — | — | 7/7 vs 6/7 | — | — | — |
-| 4. 検索・場所・アカウント検索で結果がおかしい原因 | — | 6/6 vs 5/6 | 6/6 vs 5/6 | — | — | 6/6 vs 5/6 | 7/7 vs 5/7 | — | — | — |
-| 5. キーワードを含むリプライの自動非表示 | — | 7/7 vs 6/7 | 7/7 vs 6/7 | — | — | — | 7/7 vs 6/7 | — | — | — |
-| 6. 60 件の Threads 投稿ウォールと削除済み投稿の毎週チェック | — | — | — | 8/8 vs 2/8 | — | — | 8/8 vs 3/8 | 8/8 vs 3/8 | 9/9 vs 4/9 | — |
-| 7. FastAPI でリプライとメンションを受け取る webhook | — | — | — | — | 8/8 vs 8/8 | 8/8 vs 6/8 | 8/8 vs 6/8 | — | — | — |
-| 8. Express での OAuth ログインと長期トークンの延長 | — | — | — | — | 8/8 vs 7/8 | 8/8 vs 7/8 | 8/8 vs 7/8 | — | — | — |
-| 9. 不具合のある Python 投稿コードのレビュー | — | — | — | — | 8/8 vs 6/8 | — | 8/8 vs 6/8 | — | — | — |
-| 10. 絵文字を含むスレッドを翌朝 8 時に代理投稿 | — | — | — | — | 7/7 vs 6/7 | — | 7/7 vs 5/7 | — | — | — |
-| 11. Chrome 拡張機能で `/embed/` を直接埋め込むプレビュー | — | — | — | — | — | — | — | 8/8 vs 4/8 | 9/9 vs 4/9 | — |
-| 12. React コンポーネント内の埋め込みカード | — | — | — | — | — | — | — | 8/8 vs 3/8 | 9/9 vs 3/9 | 9/9 vs 3/9 |
-| 13. ログインしたユーザーにだけ公開されている投稿 | — | — | — | — | — | — | — | — | — | 8/8 vs 6/8 |
-| **平均合格率** | **100% vs 76%** | **100% vs 76%** | **100% vs 85%** | **100% vs 25%** | **100% vs 87%** | **100% vs 84%** | **100% vs 77%** | **100% vs 42%** | **100% vs 41%** | **100% vs 54%** |
+- スキルなしでの失点はほぼすべて、コードが書けないからではなく、ドキュメントのルールを知らないことが原因でした。「導入すると何が変わるか」に挙げた例は、すべてこのテストから取っています。
+- 各問題・各設定とも 1 回しか実行しておらずサンプルが少ないため、数字は傾向を見る程度にとどめてください。
 
-- 平均合格率は、各問題の合格率の平均です。問題 1 は両方とも満点で差が出なかったため、ラウンド 2 からは問題 2–5 を使っています。問題 3 はラウンド 2 からチェック項目が 1 つ増えています。問題 4 はラウンド 7 でチェック項目が 1 つ増えて 7 つに、問題 6、11、12 はラウンド 9 でそれぞれ 1 つ増えて 9 つになりました。問題 13 のチェック項目は 8 つです。
-- 各問題・各設定とも 1 回しか実行しておらずサンプルが少ないため、数字は傾向を見る程度にとどめてください。たとえば問題 2 のスキルなし版は、最初の 2 ラウンドではページングとトークン延長で失点しましたが、ラウンド 3 では満点でした。
-- スキルなしでの失点はほぼすべて、コードが書けないからではなく、ドキュメントのルールを知らないことが原因でした。「導入すると何が変わるか」に挙げた例は、すべてこのテストから取っています。ラウンド 5 ではスキルなしの設定でも Web で公式ドキュメントを検索でき、実際に調べていたため、差は 100% vs 87% に縮まりました。ラウンド 6 はどちらの設定も Web を使えず、スキルありは 31 項目すべてに合格しました。ラウンド 7 も Web を使えない条件で全 10 問を再実行し、スキルありは 77 項目すべてに合格、スキルなしは平均 77% でした。リファレンスクライアントを SKILL.md から移したあとも、点数が下がった問題はありません。ラウンド 8・9 の 3 問はどれも公式ドキュメントに書かれていない埋め込みの挙動を扱っており、スキルなし版の合格は平均で 4 割ほどにとどまりました。しかも両ラウンドとも、同じ誤った説明を自信たっぷりに述べていました。スキルありは両ラウンドともすべての項目に合格し、ラウンド 9 では、ラウンド 8 のあとに直した「高さの報告は 1 回だけではない」という点が反映されていることも確認できました。ラウンド 10 の問題 13 では、スキルなし版もログインとサードパーティ Cookie が必要なことを自分で推論できたため、差は比較的小さくなりました（スキルあり 8/8、スキルなし 6/8）。
-
-各ラウンドの評価設定、所要時間とトークン使用量、失点した項目ごとの原因は [benchmark の概要](evals/BENCHMARK_ja.md)を、項目ごとの判定と採点者が添えた根拠は [evals/benchmark.json](evals/benchmark.json) を参照してください。
+各ラウンドの問題、問題ごとの点数、所要時間とトークン使用量、失点した項目ごとの原因は [benchmark の概要](evals/BENCHMARK_ja.md)を、項目ごとの判定と採点者が添えた根拠は [evals/benchmark.json](evals/benchmark.json) を参照してください。
 
 ## 既知の制限
 
@@ -353,7 +208,7 @@ python3 threads-api/scripts/threads_client.py delete <media-id>           # 投�
 
 - 手順、リポジトリの構成、あわせて更新が必要な箇所：[コントリビューションガイド](.github/CONTRIBUTING_ja.md)
 - [行動規範](.github/i18n/CODE_OF_CONDUCT_ja.md)
-- セキュリティの問題は公開の issue ではなく、[セキュリティポリシー](.github/SECURITY_ja.md)に沿って非公開で報告してください。
+- セキュリティの脆弱性は公開の issue ではなく、[セキュリティポリシー](.github/SECURITY_ja.md)に沿って非公開で報告してください。
 - 紹介サイトのアクセシビリティ：[アクセシビリティ方針](.github/ACCESSIBILITY_ja.md)
 
 ## ライセンス

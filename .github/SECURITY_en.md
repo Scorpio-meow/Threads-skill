@@ -4,7 +4,7 @@
 
 ## Supported versions
 
-This project has no version numbers. Only the latest state of the `main` branch is maintained, and fixes are merged straight into `main`. If you installed with the `skills` command, run `bunx skills update` to get fixes; if you installed manually, copy the `threads-api` folder again.
+Only the latest version, the `main` branch, gets fixes. If you're on an older version, please update first (see the [installation guide](https://github.com/Scorpio-meow/Threads-skill/blob/HEAD/INSTALL_en.md#updating-and-removing) for how).
 
 ## Reporting a vulnerability
 
@@ -36,7 +36,7 @@ This project is maintained by one person and has no bug bounty, but it commits t
 1. **Acknowledge**: confirm receipt and share an initial assessment; later progress is posted in the same report.
 2. **Assess**: confirm whether it is a vulnerability, its impact, and its severity, and ask you for details if needed; if it is not a vulnerability, explain why.
 3. **Fix**: discuss the fix with you in a private GitHub security advisory, where you can also submit a fix on a private fork.
-4. **Release**: merge the fix into `main`, publish the security advisory, request a CVE ID through GitHub when applicable, and record the fix in [CHANGELOG_en.md](https://github.com/Scorpio-meow/Threads-skill/blob/HEAD/CHANGELOG_en.md).
+4. **Release**: merge the fix into `main`, publish the security advisory, request a CVE ID through GitHub when applicable, and record the fix in [CHANGELOG.md](https://github.com/Scorpio-meow/Threads-skill/blob/HEAD/CHANGELOG.md).
 5. **Credit**: credit you in the advisory if you wish.
 
 Please do not disclose details until the fix is released. If a fix cannot be ready within 90 days, the maintainer will explain why before the deadline and agree on a new disclosure date with you.
@@ -56,3 +56,10 @@ Please do not disclose details until the fix is released. If a fix cannot be rea
 - Vulnerabilities in Meta or the Threads API itself: report them to [Meta Bug Bounty](https://bugbounty.meta.com/).
 - Vulnerabilities in the AI tools themselves (Claude Code, Codex and so on): report them to that tool's developer.
 - Your own token or app secret has leaked: this isn't a vulnerability in this project. Revoke the token's authorization and generate a new one right away; if the app secret leaked, reset it in Meta's app dashboard.
+
+## Protecting your own tokens
+
+- Keep tokens and the App secret in environment variables or a `.env` in the project folder; don't pass them as command arguments (they stay in your shell history and the process list).
+- Make sure `.env` is listed in `.gitignore`.
+- Before posting, replying, deleting or hiding a reply, Operate mode lists the account, the full content and every parameter; check them before you agree.
+- You can read `SKILL.md` and `scripts/threads_client.py` before installing; Operate mode runs that file on your machine or in the AI tool's execution environment.

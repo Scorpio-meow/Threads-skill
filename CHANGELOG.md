@@ -1,12 +1,27 @@
 # 變更記錄
 
-**繁體中文** | [English](CHANGELOG_en.md) | [日本語](CHANGELOG_ja.md) | [한국어](CHANGELOG_ko.md)
-
 本專案的重要變動都記在這裡，格式參考 [Keep a Changelog](https://keepachangelog.com/zh-TW/1.1.0/)。版本號跟著 `threads-api/SKILL.md` 的 `metadata.version` 走，Agensi 上的版本也用同一個號碼；1.0 之前的變動依日期記錄。
+
+## [Unreleased]
+
+### Added
+
+- `.github/SUPPORT.md`（四語）：問題該去哪裡問、哪裡回報。
+- `.gitattributes`：文字檔一律用 LF，圖片和影片標成 binary。
+
+### Changed
+
+- 安裝說明從 README 搬到新的 `INSTALL.md`（四語），README 只留快速開始和連結。
+- README 的測試結果改成摘要，逐輪分數見 benchmark 摘要。
+- 韓文版「업데이트와 삭제」改成「업데이트와 제거」，和 LINE-skill 一致。
+- 變更記錄只保留繁中版，刪除英、日、韓文版。
+- 安裝指南開頭補上代操作的需求（Python 3.8 以上、能連 `graph.threads.net`），Agensi 一段附上使用條款連結。
+- 「資安問題」統一改成「資安漏洞」，和 LINE-skill 一致。
+- 安全政策加上「使用時保護自己的 token」；PR 範本加上「測試方式」一節，和 LINE-skill 對齊。
 
 ## [1.7] - 2026-11-27
 
-### 新增
+### Added
 
 - SKILL.md 第 5 節新增 Trending Topics API。這一頁在 2026-11-14 同步之後才列進官方的 `llms.txt`，頁面標示的更新日期是 2026-11-13，changelog 沒有記錄：
   - `GET /trending_topics?country_code=US|JP` 回傳趨勢清單（`title`、`description`、`trend_id`）。只有美國和日本的趨勢，日本的沒有 `description`；趨勢最多每小時變一次。
@@ -17,7 +32,7 @@
   - 這部分只依文件整理，還沒有實際呼叫過。
 - SKILL.md 開頭新增 Threads MCP server 的說明。官方文件多了 8 頁 MCP server（讓 AI 助理連上 Threads 帳號），但 2026-11-27 時這幾頁都只有標題。技能只提醒有這個東西，使用者問到時要讀最新的頁面，不要憑印象描述它的工具和行為。
 
-### 變更
+### Changed
 
 - SKILL.md 依 2026-11-27 重新同步的官方文件更新。官方 `llms.txt` 從 49 頁增為 58 頁（新增 Trending topics 1 頁和 MCP server 8 頁），原有的 49 頁有 47 頁沒有改；changelog 最新一筆仍是 2026-08-18，下面這項也沒有記在 changelog：
   - 第 4.4 節：Overview 和 Posts 兩頁的圖片規格拿掉「最大寬度 1440，超過會縮小」，改成超過 4096 x 4096 的圖片會縮到這個範圍內，長寬比 2:1 以上的圖片會縮到約 1,680 萬像素；最小寬度 320 不變。這是縮圖規則，不是會被拒絕的上限，所以參考用戶端的 `check()` 不用改。
@@ -29,7 +44,7 @@
 
 ## [1.6] - 2026-11-14
 
-### 變更
+### Changed
 
 - SKILL.md 依 2026-11-14 重新同步的官方文件更新。官方 changelog 最新一筆仍是 2026-08-18，但 49 頁裡有 47 頁改了內容、31 頁改了標題（多半改成只有句首大寫）。下面這幾項都沒有記在 changelog：
   - 第 4.1–4.3 節：新增發文參數 `is_made_with_ai`。設成 `true` 會揭露貼文含 AI 生成內容，並顯示 AI 資訊標籤，適用文字、圖片、影片和輪播，預設 `false`。這個參數要在建立 container 時設定，不是在發佈時；輪播只能設在父容器，設在單一項目會回錯誤。不設也不會阻止 Threads 自動加上 AI 標籤。限時貼文那列也補上「不要指望 AI 標籤」。
@@ -67,7 +82,7 @@
 
 ## [1.5] - 2026-10-24
 
-### 新增
+### Added
 
 - `evals/evals.json` 新增第 11、12 題，各 8 個檢查項目。第 11 題是 Chrome 擴充功能（Manifest V3）在自己的頁面用 iframe 直接嵌 `/embed/` 的預覽，涵蓋高度回報、深色模式、網址去重和被刪的貼文；第 12 題是 React 18 元件裡的嵌入卡片，涵蓋殘留的備援連結、`min-height` 造成的空白、重試與 removeChild 錯誤、主題切換，以及怎麼判斷載入成敗。
 - 第 8 輪評測：用改寫第 11 節後的技能跑第 6、11、12 題，兩種設定都不能上網。有技能 24 項全部通過，沒技能通過 10 項（各題平均 42%）；第 6 題和第 7 輪一樣是 8/8 對 3/8，沒有退步。
@@ -92,7 +107,7 @@
   - 第 12 題有技能 9/9，備援卡片不再把「貼文被刪」列為原因，改列限流、阻擋器、網路問題和只限登入者觀看的貼文；沒技能 3/9，錯誤說法和第 8、9 輪相同。
   - 結果記在四語版 benchmark 摘要和 `evals/benchmark.json`。
 
-### 變更
+### Changed
 
 - SKILL.md 第 11 節依兩個實際專案的經驗和 2026-10-23 的實測改寫。兩個專案是精選貼文牆 [Threadfolio](https://github.com/Scorpio-meow/Threadfolio)（原名 Threads-Featured-Posts），以及儲存嵌入碼的 Chrome 擴充功能 [Threadkeep](https://github.com/Scorpio-meow/Threadkeep)（原名 Threads-embedded-code）；實測是在本機測試頁載入真的嵌入、讀當天線上的 embed.js 原始碼，並呼叫 oEmbed。
   - 第 11.1 節：比對和去重改用短碼；記下 oEmbed 回傳的 permalink 是 `/t/<短碼>?utm_source=th_embed…`；從分享選單「取得內嵌程式碼」複製的嵌入碼和 oEmbed 的輸出是同一份標記，比照同樣的使用限制 *(practice)*；oEmbed 的回應（包括錯誤）都帶 `Access-Control-Allow-Origin: *`，網頁或擴充功能頁面可以直接呼叫，也讀得到錯誤內容。
@@ -128,7 +143,7 @@
 
 ## [1.4] - 2026-10-19
 
-### 新增
+### Added
 
 - 第 6 輪評測：用 1.3 版的技能重跑第 2、4、7、8 題，驗證 1.2 和 1.3 兩項還沒評測過的變更；這一輪兩種設定都不能上網。有技能 31 項全部通過，沒技能通過 26 項（各題平均 84%），有技能的分數沒有任何一題比前幾輪低。結果記在四語版 benchmark 摘要和 `evals/benchmark.json`，README 四語版的「測試結果」、介紹網站的評測數字和 `docs/llms.txt` 一併更新。
   - 第 10 節 webhook 去重的規則（1.2）：第 7 題有技能的版本改以 `(field, media_id)` 為唯一鍵。
@@ -147,7 +162,7 @@
   - 第 2 題第 8 項、第 5 題第 5 項、第 9 題第 6 項：寫明要用 `paging.cursors.after` 自己組下一頁，只靠 `paging.next` 翻頁的迴圈不通過（第 6、7 輪已照這個標準判定，但只寫在評分說明裡）。
   - 第 10 題：第 7 項改成要讓使用者看到會發到哪個帳號，並在開始等待或排程前停下來等使用者確認；新增第 8 項：發文前用 `GET /me/threads_publishing_limit` 檢查發文配額，配額用完就不發。API 沒有排程功能，SKILL.md 要求排程發文前由程式自己檢查配額。
 
-### 變更
+### Changed
 
 - SKILL.md 第 14 節的 Python 參考用戶端（256 行）原樣搬到 `threads-api/scripts/threads_client.py`，SKILL.md 因此少了 245 行（1.3 版是 579 行），回到 [Agent Skills 規範](https://agentskills.io/specification)建議的 500 行以內。第 14 節保留用途、指令用法和 spec 範例，改為指向這個檔案，並補上輸出格式。開頭的目錄、前置資料的 `compatibility`、第 2 節第 3 步（開發模式先讀這個檔案，再移植它的邏輯）、第 3 節第 5 步（代操作在工作資料夾用完整路徑執行它，不再存成暫存檔）和第 7 步（連不到 API 時，連同用戶端的路徑或檔案一起交給使用者）一併改寫。搬移後模型要另外讀取這個檔案，載入技能內容的方式跟著改變；結構調整後的評測已在第 7 輪重跑（見「新增」）。
 - SKILL.md 第 8.2 節（Before App Review）新增一條：要確認使用者授權了哪些權限，用 App token（`TH|<APP_ID>|<APP_SECRET>`）當 `access_token` 呼叫 `debug_token`，同一個 App 的使用者不論是不是測試人員都能查；`scopes` 只代表使用者的授權，不代表通過 App Review。第 12 節「權限錯誤或結果意外為空」那列補上同樣的確認方法，「keyword search 只找到自己的貼文」那列加上指向第 8.2 節的參照。這是第 6 輪第 4 題有技能的回覆漏掉的地方；第 7 輪第 4 題有技能的版本已改用 App token，新增的第 7 個檢查項目通過。
@@ -159,7 +174,7 @@
 
 ## [1.3] - 2026-10-19
 
-### 變更
+### Changed
 
 - SKILL.md 第 8 節的 `debug_token` 說明同步 Meta changelog 2026-08-18 的條目：`access_token` 除了 Threads 測試人員的 token，也可以用 App token（`TH|<APP_ID>|<APP_SECRET>`），不論哪一種都必須和 `input_token` 來自同一個 App；也補上 token 來自其他 App 時的錯誤訊息。第 12 節 `code 190` 那列加上指向第 8 節的參照，文件快照日期改為 2026-08-18（SKILL.md、README 四語版、`docs/llms.txt`、介紹網站）。`evals/benchmark.json` 裡，第 1–3 輪第 2 題有技能的版本都提到帳號不是測試人員時，會略過用 `debug_token` 檢查 90 天權限授權的步驟；加入後還沒重跑評測。
 - `threads-api/SKILL.md` 的 `metadata.version` 調高為 1.3。
@@ -171,23 +186,23 @@
 
 ## [1.2] - 2026-10-18
 
-### 新增
+### Added
 
 - 第 7–10 題（FastAPI 接收留言與提及的 webhook、Express 的 OAuth 登入與長期 token 續期、審查一段出錯的 Python 發文程式、隔天早上 8 點代發含 emoji 的串文）與第 5 輪評測結果，記在四語版 benchmark 摘要和 `evals/benchmark.json`。
 
-### 變更
+### Changed
 
 - SKILL.md 第 10 節新增一條 *(practice)*：同一個 webhook 事件可能送達不只一次，處理要做到冪等，以 `values.field` 加上 media ID 為鍵，不要用原始 body 的雜湊。加入後還沒重跑評測。
 - `threads-api/SKILL.md` 的 `metadata.version` 調高為 1.2。
 
-### 修正
+### Fixed
 
 - GitHub 首頁的 Contributing 等分頁會從 repo 根目錄解析社群檔案裡的相對連結，點了會 404；改用以 `/` 開頭、從 repo 根目錄算起的路徑。
 - GitHub 首頁的 Code of conduct 分頁顯示的是英文版：行為準則的英、日、韓文版移到 `.github/i18n/`，分頁改為顯示繁中版。
 
 ## [1.1] - 2026-10-18
 
-### 新增
+### Added
 
 - `threads-api/SKILL.md` 的前置資料加上 `license`、`compatibility`（代操作需要 Python 3.8 以上、能連到 graph.threads.net，並從環境變數或 `.env` 讀取 token）和 `metadata.version`。
 - README 四語版新增「Agensi」安裝方式，`docs/llms.txt` 加上 Agensi 頁面的連結。
@@ -203,7 +218,7 @@
   - PR 範本：預設為繁中，英、日、韓文版放在 `PULL_REQUEST_TEMPLATE/`。
 - 介紹網站的「外觀」按鈕：可以在跟隨系統、淺色、深色之間切換，選擇會被記住，並在頁面繪製前套用。
 
-### 變更
+### Changed
 
 - `threads-api/SKILL.md` 開頭列出的用途從兩種改成三種，補上「Embed」（嵌入貼文和 Web Intents）；條列不再附章節編號，在 Agensi 等商店頁面上也讀得懂。
 - 貢獻指南四語版加上規則：改了技能內容就調高 SKILL.md 的 `metadata.version`，Agensi 也用同一個版本號。
@@ -211,7 +226,7 @@
 - 介紹網站改用系統字型，不再從 Fontshare 和 Google Fonts 載入 Switzer 和 Noto Sans，訪客的 IP 位址不會再傳給第三方。原本 500 的字重改為 600，因為 Segoe UI、微軟正黑體等系統字型沒有 500，會顯示成一般粗細。
 - 語言和外觀選單共用 `TAS.menu()`（`docs/assets/js/core.js`）。
 
-### 修正
+### Fixed
 
 - README 四語版與介紹網站的常見問題，授權從「尚未指定」改為 MIT。
 - benchmark 摘要日文版把第 3 題的失分輪次寫成「全部輪次」，改為「三輪都有」，和其他語言一致。
@@ -230,13 +245,13 @@
 
 ## [1.0] - 2026-10-18
 
-### 新增
+### Added
 
 - 技能以 1.0 版免費上架到 [Agensi](https://agensi.io/skills/threads-api)，內容和 2026-10-14 的 `threads-api/SKILL.md` 相同。
 
 ## 2026-10-16
 
-### 新增
+### Added
 
 - 介紹與展示網站 `docs/`，從 main 的 `/docs` 發佈到 GitHub Pages：
   - 首屏節錄第 3 輪評測第 3 題的真實回覆，可切換有技能／沒技能，並列出評分者的 7 個檢查項目。
@@ -246,20 +261,20 @@
 - 網站 LOGO、favicon 與分享預覽圖。
 - MIT 授權（`LICENSE`）。
 
-### 變更
+### Changed
 
 - 網站的樣式與腳本從 `docs/index.html` 拆到 `docs/assets/css/`、`docs/assets/js/`，圖檔移到 `docs/assets/img/`。
 
 ## 2026-10-14
 
-### 新增
+### Added
 
 - `threads-api` 技能（`threads-api/SKILL.md`），整理自 Meta 官方文件，涵蓋到 2026-08-12 的 changelog。
 - 評測題組 `evals/evals.json`、benchmark 摘要 `evals/BENCHMARK.md` 與評分資料 `evals/benchmark.json`。
 - 第 6 題（60 則貼文牆與每週檢查被刪貼文）與第 4 輪評測結果。
 - README 與 benchmark 摘要的英文、日文、韓文版。
 
-### 變更
+### Changed
 
 - SKILL.md 第 11 節從「oEmbed and Web Intents」擴充為嵌入貼文：oEmbed 不需要 token 與錯誤碼、embed.js 的載入行為、大量嵌入時的節流與失敗處理。
 - SKILL.md 的 description 縮短為 196 字元。

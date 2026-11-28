@@ -19,8 +19,8 @@ Issues, pull requests, Discussions, commit and code review comments in this repo
 
 - **If it needs confidentiality or involves harassment**: email [yao921024@gmail.com](mailto:yao921024@gmail.com). Only the maintainer reads it. Please include links or screenshots of what happened.
 - **If it can be public**: mention @Scorpio-meow in the related issue, PR or Discussion, or open an issue describing the problem.
-- **You can also hand it to GitHub**: choose **Report content** from the “⋯” menu at the top right of a comment, or click **Block or Report** on the person's profile, and the report goes to GitHub Support. See [GitHub's docs](https://docs.github.com/en/communities/maintaining-your-safety-on-github/reporting-abuse-or-spam) for the full steps.
-- **Security issues**: report them privately as described in the [Security Policy](/.github/SECURITY_en.md).
+- **Hand it to GitHub**: choose **Report content** from the “⋯” menu at the top right of a comment, or click **Block or Report** on the person's profile, and the report goes to GitHub Support. See [GitHub's docs](https://docs.github.com/en/communities/maintaining-your-safety-on-github/reporting-abuse-or-spam) for the full steps.
+- **Security vulnerabilities**: report them privately as described in the [Security Policy](/.github/SECURITY_en.md).
 
 ## Enforcement
 

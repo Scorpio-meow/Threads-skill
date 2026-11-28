@@ -20,6 +20,10 @@ English: add &template=en.md to the end of the compare page URL (the URL needs ?
 
 <!-- 改技能內容時，附上官方文件或 changelog 的連結；實測結果附上請求與回應，並移除 token。 -->
 
+## 測試方式
+
+<!-- 跑了哪些指令；改了技能內容的話，附上評測前後的通過數。 -->
+
 ## 檢查清單
 
 <!-- 不適用的項目請刪掉或寫明原因。 -->
@@ -28,6 +32,6 @@ English: add &template=en.md to the end of the compare page URL (the URL needs ?
 - [ ] 改了技能內容：已照 `evals/evals.json` 重跑「有技能 vs 沒技能」的比較，並更新 `evals/BENCHMARK*.md` 和 `evals/benchmark.json`
 - [ ] 改了 `check()`：已同步修改 `docs/assets/js/client.js`，兩邊對同一組 spec 的結果一致
 - [ ] 四種語言版本都已更新，或在上方註明需要協助翻譯的部分
-- [ ] 已在四語版 `CHANGELOG*.md` 的「未發布」區塊記錄
+- [ ] 已在 `CHANGELOG.md` 的 `[Unreleased]` 區塊記錄
 - [ ] 新增或搬移文件時，已更新 `docs/llms.txt`
 - [ ] 沒有附上 token、App secret 或其他私人資料

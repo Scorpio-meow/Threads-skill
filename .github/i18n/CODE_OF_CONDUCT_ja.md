@@ -19,8 +19,8 @@
 
 - **秘密にする必要がある場合や嫌がらせの場合**：[yao921024@gmail.com](mailto:yao921024@gmail.com) にメールしてください。メンテナーだけが読みます。関連するリンクやスクリーンショットを添えてください。
 - **公開してよい場合**：関連する issue、PR、Discussion で @Scorpio-meow をメンションするか、issue を作成して説明してください。
-- **GitHub に任せることもできます**：コメント右上の「⋯」メニューから **Report content** を選ぶか、相手のプロフィールページで **Block or Report** をクリックすると、GitHub Support に報告が届きます。手順の詳細は [GitHub のドキュメント](https://docs.github.com/ja/communities/maintaining-your-safety-on-github/reporting-abuse-or-spam)をご覧ください。
-- **セキュリティの問題**：[セキュリティポリシー](/.github/SECURITY_ja.md)に沿って非公開で報告してください。
+- **GitHub に任せる**：コメント右上の「⋯」メニューから **Report content** を選ぶか、相手のプロフィールページで **Block or Report** をクリックすると、GitHub Support に報告が届きます。手順の詳細は [GitHub のドキュメント](https://docs.github.com/ja/communities/maintaining-your-safety-on-github/reporting-abuse-or-spam)をご覧ください。
+- **セキュリティの脆弱性**：[セキュリティポリシー](/.github/SECURITY_ja.md)に沿って非公開で報告してください。
 
 ## 対応
 

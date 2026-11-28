@@ -19,8 +19,8 @@
 
 - **需要保密，或涉及騷擾**：寄信到 [yao921024@gmail.com](mailto:yao921024@gmail.com)，只有維護者會看到。請附上相關的連結或截圖。
 - **可以公開的情況**：在相關的 issue、PR 或 Discussion 標記 @Scorpio-meow，或開一則 issue 說明。
-- **也可以交給 GitHub 處理**：在留言右上角的「⋯」選單點選 **Report content**，或到對方的個人頁面點選 **Block or Report**，通報會送到 GitHub Support。詳細步驟見 [GitHub 文件](https://docs.github.com/en/communities/maintaining-your-safety-on-github/reporting-abuse-or-spam)。
-- **資安問題**：照[安全政策](/.github/SECURITY.md)私下通報。
+- **交給 GitHub 處理**：在留言右上角的「⋯」選單點選 **Report content**，或到對方的個人頁面點選 **Block or Report**，通報會送到 GitHub Support。詳細步驟見 [GitHub 文件](https://docs.github.com/en/communities/maintaining-your-safety-on-github/reporting-abuse-or-spam)。
+- **資安漏洞**：照[安全政策](/.github/SECURITY.md)私下回報。
 
 ## 處理方式
 

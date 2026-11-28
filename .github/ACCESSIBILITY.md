@@ -1,6 +1,6 @@
 # 無障礙聲明
 
-**繁體中文** | [English](ACCESSIBILITY_en.md) | [日本語](ACCESSIBILITY_ja.md) | [한국어](ACCESSIBILITY_ko.md)
+**繁體中文** | [English](/.github/ACCESSIBILITY_en.md) | [日本語](/.github/ACCESSIBILITY_ja.md) | [한국어](/.github/ACCESSIBILITY_ko.md)
 
 我們希望不論用什麼裝置、輸入方式或輔助科技，都能讀到[介紹網站](https://scorpio-meow.github.io/Threads-skill/)的內容，並操作上面的工具。網站以 WCAG 2.2 AA 為參考標準；還沒解決的問題都列在下方。
 
@@ -44,4 +44,6 @@
 - [開 issue](https://github.com/Scorpio-meow/Threads-skill/issues/new/choose)，選「網站問題」，問題類型選「無障礙問題」，寫上瀏覽器、裝置和使用的輔助科技。
 - 不方便用 issue 表單的話，也可以在 [Discussions](https://github.com/Scorpio-meow/Threads-skill/discussions) 發文。
 
-本專案由個人維護，會盡快回覆。修正後會更新這份聲明，並記錄在 [CHANGELOG.md](../CHANGELOG.md)。
+本專案由個人維護，會盡快回覆。修正後會更新這份聲明，並記錄在 [CHANGELOG.md](/CHANGELOG.md)。
+
+最後更新：2026-10-22

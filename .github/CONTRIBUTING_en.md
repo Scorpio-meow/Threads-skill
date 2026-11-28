@@ -1,22 +1,22 @@
-# Contributing
+# Contributing Guide
 
 [繁體中文](/.github/CONTRIBUTING.md) | **English** | [日本語](/.github/CONTRIBUTING_ja.md) | [한국어](/.github/CONTRIBUTING_ko.md)
 
-Thanks for helping out. This project has three parts: the skill for AI assistants (`threads-api/SKILL.md`), the evaluation data, and the project site. Please read the [Code of Conduct](/.github/i18n/CODE_OF_CONDUCT_en.md) before you take part.
+Thanks for helping out! This project has three parts: the skill for AI assistants (`threads-api/SKILL.md`), the evaluation data, and the project site. Please read the [Code of Conduct](/.github/i18n/CODE_OF_CONDUCT_en.md) before you take part.
 
 ## Ways to help
 
-| What you want to do | Where to go |
+| What you want to do | How |
 |---|---|
 | The skill disagrees with Meta's official docs or the API's actual behavior, or a rule is missing | Open an issue with “Wrong, outdated or missing rule” |
 | Installation failed, the skill didn't activate, or the assistant still gets things wrong with the skill installed | Open an issue with “Problem using the skill”; reports like these often become new eval tasks |
 | Typos, translations, layout or accessibility problems on the project site | Open an issue with “Project site issue” |
 | Usage questions and feature ideas | [Discussions](https://github.com/Scorpio-meow/Threads-skill/discussions) |
-| Security issues | Don't post them publicly; report them privately as described in the [Security Policy](/.github/SECURITY_en.md) |
+| Security vulnerabilities | Don't post them publicly; report them privately as described in the [Security Policy](/.github/SECURITY_en.md) |
 
 You can write issues and PRs in Traditional Chinese, English, Japanese or Korean. Wherever you post, never include access tokens, app secrets or any personal data, including your own.
 
-## Repository layout
+## Project structure
 
 | Path | Contents |
 |---|---|
@@ -26,8 +26,9 @@ You can write issues and PRs in Traditional Chinese, English, Japanese or Korean
 | `evals/BENCHMARK*.md`, [`evals/benchmark.json`](/evals/benchmark.json) | Benchmark summary (four languages) and per-check verdicts |
 | [`docs/`](/docs/) | Project site, published to GitHub Pages from `/docs` on `main` |
 | `README*.md` | Project overview (four languages) |
-| [`CHANGELOG*.md`](/CHANGELOG_en.md) | Change history (four languages) |
-| [`.github/`](/.github/) | Community files (this guide, the Code of Conduct, the Security Policy and the Accessibility Statement, each in four languages), issue forms and PR templates. The English, Japanese and Korean Code of Conduct live in `i18n/`, because GitHub doesn't always show the Traditional Chinese one when `.github/` holds more than one Code of Conduct |
+| `INSTALL*.md` | Installation guide (four languages) |
+| [`CHANGELOG.md`](/CHANGELOG.md) | Change history (Traditional Chinese only) |
+| [`.github/`](/.github/) | Community files (contributing guide, the Code of Conduct, the Security Policy, the Accessibility Statement and the support page, each in four languages), issue forms and PR templates. The English, Japanese and Korean Code of Conduct live in `i18n/`, because GitHub doesn't always show the Traditional Chinese one when `.github/` holds more than one Code of Conduct |
 
 ## Changing the skill
 
@@ -53,11 +54,11 @@ You can write issues and PRs in Traditional Chinese, English, Japanese or Korean
 
 ## Docs and translations
 
-- The README, benchmark summary, changelog, this guide, the Code of Conduct, the Security Policy, the Accessibility Statement, the issue forms and the PR templates each exist in Traditional Chinese, English, Japanese and Korean; please update every version. If you can't write one of the languages, say so in the PR and the maintainer will help with the translation.
-- Record your changes under “Unreleased” in [CHANGELOG_en.md](/CHANGELOG_en.md) and the other three language versions.
+- The README, installation guide, benchmark summary, this guide, the Code of Conduct, the Security Policy, the Accessibility Statement, the support page, the issue forms and the PR templates each exist in Traditional Chinese, English, Japanese and Korean; please update every version. If you can't write one of the languages, say so in the PR and the maintainer will help with the translation.
+- Record your changes under `[Unreleased]` in [CHANGELOG.md](/CHANGELOG.md), in Traditional Chinese only.
 - When you add or move documents, update the links in [`docs/llms.txt`](/docs/llms.txt).
 
-## Opening a pull request
+## Submitting a PR
 
 1. Fork the repository and create a branch from `main`.
 2. Keep each PR to one change. When you change the skill's content, link the official docs or changelog in the PR; for live test results, include the request and response with the token removed.

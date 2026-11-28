@@ -4,11 +4,12 @@
 
 A skill that teaches AI assistants the Meta Threads API: it helps you write, review, and debug integration code, can also use your token to post, reply, and pull insights directly, and helps you embed Threads posts and profiles on your website.
 
-- Built in the [Agent Skills](https://agentskills.io) format (one folder plus a `SKILL.md`), so it installs in more than a dozen tools, including Claude Code, the Claude apps, ChatGPT, OpenAI Codex, GitHub Copilot, Cursor, Gemini CLI, Devin Desktop (formerly Windsurf) and OpenCode.
-- Distilled from Meta's official documentation (synced 2026-11-27; the changelog's newest entry is still 2026-08-18, and later changes to the docs aren't recorded in the official changelog). The embedding section also draws on the live embed.js code and tests run in October–November 2026, and on experience from two real projects.
-- The skill itself is written in English; the assistant replies in whatever language you use. The examples below use Claude.
-- Not an official Meta project.
-- Project site: <https://scorpio-meow.github.io/Threads-skill/>, where you can try “Check before you send” in your browser.
+- **Format**: built in the [Agent Skills](https://agentskills.io) open format (one folder plus a `SKILL.md`), so it installs in more than a dozen tools, including Claude Code, the Claude apps, ChatGPT, OpenAI Codex, GitHub Copilot, Cursor, Gemini CLI, Devin Desktop (formerly Windsurf) and OpenCode.
+- **Content sources**: distilled from Meta's official documentation (synced 2026-11-27; the changelog's newest entry is still 2026-08-18, and later changes to the docs aren't recorded in the official changelog). The embedding section also draws on the live embed.js code and tests run in October–November 2026, and on experience from two real projects.
+- **Language**: the skill itself is written in English; the assistant replies in whatever language you use. The examples below use Claude.
+- **Website**: <https://scorpio-meow.github.io/Threads-skill/>, where you can try “Check before you send” in your browser.
+
+> This project is not an official Meta project.
 
 ## Quick start
 
@@ -19,152 +20,20 @@ bunx skills add Scorpio-meow/Threads-skill --skill threads-api -g
 ```
 
 - `-g` installs to your user directory (available in every project); drop `-g` to install into the current project only.
-- To install for specific tools only, add `-a`, e.g. `-a claude-code -a codex`; the value for each tool is in the [table in the next section](#skill-folders-by-tool).
+- To install for specific tools only, add `-a`, e.g. `-a claude-code -a codex`; the value for each tool is in the [table in the installation guide](INSTALL_en.md#skill-folders-by-tool).
 - No [Bun](https://bun.sh)? Swap `bunx` for `npx`.
 
 Once installed, the skill kicks in automatically when you ask anything about the Threads API, for example:
 
 > My keyword_search only returns my own posts. What am I doing wrong?
 
-Manual installation and the other ways to install are covered in the next section.
-
 ## Installation
 
-### Skill folders by tool
-
-Manual installation means copying the `threads-api` folder into the skill folder your tool reads, so that `SKILL.md` ends up at `<skill folder>/threads-api/SKILL.md`. The user folder applies to every project on this machine; the project folder lives under the project root and can be committed so your team shares it.
-
-| Tool | `-a` value | User folder | Project folder | Invoke manually |
-|---|---|---|---|---|
-| Claude Code | `claude-code` | `~/.claude/skills/` | `.claude/skills/` | `/threads-api` |
-| OpenAI Codex (CLI, IDE extension, ChatGPT desktop app) | `codex` | `~/.agents/skills/` | `.agents/skills/` | `/skills` or `$threads-api` |
-| GitHub Copilot (VS Code, Copilot CLI, JetBrains) | `github-copilot` | `~/.copilot/skills/` | `.github/skills/` | `/threads-api` |
-| Cursor | `cursor` | `~/.cursor/skills/` | `.cursor/skills/` | Type `/` in Agent chat and pick it |
-| Gemini CLI | `gemini-cli` | `~/.gemini/skills/` | `.gemini/skills/` | `/skills list` to check it loaded |
-| Google Antigravity | `antigravity` | `~/.gemini/config/skills/` | `.agents/skills/` | — |
-| Devin Desktop (formerly Windsurf) | `devin` | `~/.config/devin/skills/` | `.devin/skills/` | `@threads-api` |
-| OpenCode | `opencode` | `~/.config/opencode/skills/` | `.opencode/skills/` | — |
-| Cline | `cline` | `~/.cline/skills/` | `.cline/skills/` | `/threads-api` |
-| Kiro | `kiro-cli` | `~/.kiro/skills/` | `.kiro/skills/` | Type `/` and pick it |
-| JetBrains Junie | `junie` | `~/.junie/skills/` | `.junie/skills/` | `/threads-api` or `$threads-api` |
-| Roo Code | `roo` | `~/.roo/skills/` | `.roo/skills/` | — |
-
-On Windows, `~` is your user folder (`%USERPROFILE%`). Every tool uses the skill automatically when the conversation calls for it; the "Invoke manually" column just shows how to request it explicitly.
-
-- Codex, Copilot, Cursor, Gemini CLI, OpenCode, Devin Desktop, Junie and Roo Code also read `~/.agents/skills/`, so if you use several of them, one copy there serves them all. Claude Code reads only `~/.claude/skills/`.
-- `bunx skills` keeps one copy in the shared `.agents/skills/` folder (`~/.agents/skills/` with `-g`) and links it for the other tools. If a tool doesn't see the skill afterwards, install it by hand into the folder from the table.
-- Tools not in the table (Amp, Goose, Kilo Code, Trae, Qwen Code and more) can use `bunx skills` too; see the [skills README](https://github.com/vercel-labs/skills) for their `-a` values.
-- Devin Desktop still reads the Windsurf-era `~/.codeium/windsurf/skills/` and `.windsurf/skills/`.
-
-The example below copies to `~/.agents/skills/`. For other tools, set `TARGET` to the path from the table above.
-
-macOS/Linux:
-
-```bash
-git clone --depth 1 https://github.com/Scorpio-meow/Threads-skill.git
-TARGET=~/.agents/skills
-mkdir -p "$TARGET"
-cp -r Threads-skill/threads-api "$TARGET/"
-```
-
-Windows PowerShell:
-
-```powershell
-git clone --depth 1 https://github.com/Scorpio-meow/Threads-skill.git
-$TARGET = "$HOME\.agents\skills"
-New-Item -ItemType Directory -Force $TARGET | Out-Null
-Copy-Item -Recurse -Force Threads-skill\threads-api "$TARGET\"
-```
-
-If your tool doesn't pick up the new skill, restart it.
-
-### Other ways to install
-
-Some tools have their own install commands:
-
-- **GitHub CLI** (2.90 or later; `gh skill` is in public preview). `--agent` takes the same values as `-a` in the table.
-
-  ```bash
-  gh skill install Scorpio-meow/Threads-skill threads-api --agent claude-code --scope user
-  ```
-
-- **OpenAI Codex**: in Codex, enter
-
-  ```text
-  $skill-installer install https://github.com/Scorpio-meow/Threads-skill/tree/main/threads-api
-  ```
-
-  The installer puts it in `~/.codex/skills/threads-api` (`$CODEX_HOME/skills/` if you set `CODEX_HOME`), not in `~/.agents/skills/` from the table. Codex reads both, but its docs list only `~/.agents/skills/` as the personal folder, and its source code marks `~/.codex/skills/` as deprecated and kept for backward compatibility; to use `~/.agents/skills/`, install with `bunx skills` or copy by hand instead. Don't keep a copy in both: Codex doesn't merge skills with the same name, so both show up in the skill selectors.
-
-  Codex runs commands in a sandbox with network access off by default, so it asks before operate mode reaches the Threads API. To always allow it, add this to `~/.codex/config.toml`:
-
-  ```toml
-  [sandbox_workspace_write]
-  network_access = true
-  ```
-
-- **GitHub Copilot CLI**: after cloning, run `copilot skill add Threads-skill/threads-api`; if you add it mid-session, load it with `/skills reload`. Adding a folder registers its location rather than copying it, so keep the cloned folder. Put it in a repository's `.github/skills/` and commit it, and the Copilot cloud agent uses it too.
-- **Gemini CLI**: installs for your user by default; add `--scope workspace` to install into the current project only.
-
-  ```bash
-  gemini skills install https://github.com/Scorpio-meow/Threads-skill.git --path threads-api
-  ```
-
-- **Kiro**: in the Kiro panel, open **Agent Steering & Skills** → **+** → **Import a skill** → **GitHub**, and paste a URL that points to the skill's subfolder: `https://github.com/Scorpio-meow/Threads-skill/tree/main/threads-api`. Kiro's docs don't say whether importing brings along subfolders, so after importing, check that the skill folder contains `scripts/threads_client.py`; if it doesn't, copy the whole `threads-api` folder by hand instead.
-- **Devin Desktop**: manage skills from **⋯** → **Skills** at the top right of the Cascade panel.
-- **Cline**: new skills are on by default; toggle them in the **Skills** tab at the bottom of the Cline panel.
-
-### Claude apps (web/desktop)
-
-1. Turn on code execution: on Pro and Max plans, enable "Code execution and file creation" under **Settings > Capabilities**; on Team and Enterprise plans, an organization owner must enable "Code execution and file creation" and "Skills" in the organization settings.
-2. Zip the `threads-api` folder **on its own**, so the top level of the ZIP is the `threads-api/` folder. GitHub's "Download ZIP" gives you the whole repo (with `Threads-skill-main/` at the top level), which can't be uploaded as is.
-   - macOS/Linux: in the `Threads-skill` folder, run `zip -r ../threads-api.zip threads-api -x '*.DS_Store'`.
-   - Windows: in File Explorer, right-click the `threads-api` folder → **Compress to ZIP file** (on Windows 10, **Send to → Compressed (zipped) folder**).
-3. Go to **Customize > Skills**, click **+** → **Create skill** → **Upload a skill**, and upload the ZIP. If your UI shows **Settings > Capabilities** instead, click **Upload skill** in its Skills section.
-
-Uploaded skills are private to your account; to share one with your whole organization, an owner has to provision it. The apps' code environment can't reach the Threads API by default, so run operate mode on your own machine. If the UI has changed, follow the [official guide](https://support.claude.com/en/articles/12512180-using-skills-in-claude).
-
-### ChatGPT
-
-According to the [official help article](https://help.openai.com/en/articles/20001066-skills-in-chatgpt), skills in ChatGPT are available to eligible Business, Enterprise, Healthcare and Edu users, and your workspace settings decide whether you can upload one.
-
-1. Zip the `threads-api` folder as described in the previous section.
-2. In the sidebar, open **Plugins** → the **Skills** tab → **Create** → **Upload from your computer**, and upload the ZIP.
-3. Type `@` in a chat to pick `threads-api`, or let ChatGPT decide when to use it.
-
-Skills don't sync between ChatGPT and Codex yet, so install it in Codex separately.
-
-### Agensi
-
-The skill is also listed for free on [Agensi](https://agensi.io/skills/threads-api). On the skill page, click "Copy prompt to install" and paste the copied prompt into your AI assistant; it connects to Agensi and installs the skill. Assistants already connected to the Agensi connector load the latest version from Agensi each time they use it.
-
-Agensi doesn't store the skill on your computer, and its license doesn't allow saving any part of it, so the `scripts/threads_client.py` that Operate mode runs isn't on your machine. In that case the skill tells the AI assistant to fetch the file from Agensi and pass it to Python on standard input (stdin) instead of saving it. If you rely on Operate mode, install with one of the methods above instead.
-
-Updates to this repository reach Agensi only after Agensi approves them, so this repository always has the latest content.
-
-### Updating and removing
-
-| Installed with | Update | Remove |
-|---|---|---|
-| `bunx skills` | `bunx skills update threads-api` | `bunx skills remove threads-api` |
-| `gh skill` | `gh skill update` | Delete the `threads-api` folder |
-| Codex (`$skill-installer`) | Delete the `~/.codex/skills/threads-api` folder, then install again (the installer stops if the folder already exists) | Delete the `~/.codex/skills/threads-api` folder |
-| Copilot CLI (`copilot skill add`) | Run `git pull` in the `Threads-skill` folder; in a running session, also run `/skills reload` | `copilot skill remove` with the path of the `threads-api` folder (this only unregisters it; the files stay) |
-| Gemini CLI | Uninstall, then install again | `gemini skills uninstall threads-api` |
-| Kiro | Delete `threads-api` from the skills folder, then import again | Delete `threads-api` from the skills folder |
-| Manual copy | Run `git pull` in the `Threads-skill` folder, then copy again | Delete the `threads-api` folder |
-| Claude apps, ChatGPT | Delete the old one, then upload the new ZIP | Delete it on the Skills page |
-| Agensi | Nothing to do: it loads the latest version from Agensi each time | Nothing is stored on your computer, so there's nothing to remove |
-
-Kiro's docs don't cover updating or removing; imported skills are copied into the skills folder (`~/.kiro/skills/` or `.kiro/skills/`), so the table deletes that folder.
-
-### Official docs for each tool
-
-If paths or UIs have changed, defer to the official docs: [Claude Code](https://code.claude.com/docs/en/skills)・[Claude apps](https://support.claude.com/en/articles/12512180-using-skills-in-claude)・[ChatGPT](https://help.openai.com/en/articles/20001066-skills-in-chatgpt)・[OpenAI Codex](https://learn.chatgpt.com/docs/build-skills)・[GitHub Copilot](https://docs.github.com/en/copilot/how-tos/copilot-cli/customize-copilot/add-skills)・[VS Code](https://code.visualstudio.com/docs/agent-customization/agent-skills)・[Cursor](https://cursor.com/docs/skills)・[Gemini CLI](https://geminicli.com/docs/cli/skills/)・[Google Antigravity](https://antigravity.google/docs/skills)・[Devin Desktop](https://docs.devin.ai/desktop/cascade/skills)・[OpenCode](https://opencode.ai/docs/skills)・[Cline](https://docs.cline.bot/customization/skills)・[Kiro](https://kiro.dev/docs/skills/)・[JetBrains Junie](https://junie.jetbrains.com/docs/agent-skills.html)・[Roo Code](https://roocodeinc.github.io/Roo-Code/features/skills/)・[skills](https://github.com/vercel-labs/skills)・[gh skill](https://cli.github.com/manual/gh_skill_install)
+For other tools, manual installation, the Claude apps, ChatGPT, Agensi, and updating or removing, see the [installation guide](INSTALL_en.md).
 
 ## Features
 
-### Build mode: write code, debug issues
+### Build mode
 
 - "Write me a TypeScript job that pulls my Threads post insights every day, with automatic token refresh."
 - "Write a Python script that hides replies containing spam keywords under my posts every 10 minutes."
@@ -176,7 +45,7 @@ Claude follows your project's existing language and conventions (Node.js/TypeScr
 - Character counts, link counts, and feature conflicts are checked locally before anything is sent, so no API quota is wasted.
 - Pagination uses cursors; 4xx errors aren't retried blindly, and rate limits trigger a backoff.
 
-### Operate mode: act on your account directly
+### Operate mode
 
 - "Post this to Threads: 'Weekend only! 10% off our new coffee beans', with a poll asking whether people prefer light or dark roast."
 - "What are the views and likes on my last 5 posts?"
@@ -192,7 +61,7 @@ Claude works through these steps:
 
 Operate mode needs Python 3.8 or later on your machine. By default, the code execution environment in the Claude apps can only reach package registries, not the Threads API, so when you use Operate mode in the app, Claude prepares the commands and parameters for you to run on your own machine.
 
-### Embedding: put Threads posts on your website
+### Embedding
 
 - "I insert the Threads embed code with innerHTML, but every post only shows a 'View on Threads' link box. How do I fix it?"
 - "Build me a wall of 60 featured posts, and check every week which ones have been deleted."
@@ -265,7 +134,7 @@ The token needs the matching permissions:
 
 Until App Review is approved, permissions only work on the app's tester accounts (add your own account as a tester too), and some features return limited results (for example, keyword search only finds your own posts).
 
-## Documentation
+## What the skill covers
 
 The skill itself is [`threads-api/SKILL.md`](threads-api/SKILL.md), organized into 14 sections:
 
@@ -287,9 +156,9 @@ The skill itself is [`threads-api/SKILL.md`](threads-api/SKILL.md), organized in
 
 Apart from the engineering advice marked *(practice)* and the live test results marked *(observed)*, everything comes from the official documentation.
 
-The change history is in [CHANGELOG_en.md](CHANGELOG_en.md).
+The change history is in [CHANGELOG.md](CHANGELOG.md) (Traditional Chinese).
 
-### Reference client
+## Reference client
 
 The reference client is [`threads-api/scripts/threads_client.py`](threads-api/scripts/threads_client.py). It uses only the Python standard library (3.8 or later), so there's nothing to install, and section 14 of SKILL.md explains how to run it. In Operate mode, Claude runs it to call the API; in Build mode, Claude reads its logic and ports it to your project's language. To use it yourself, run the file directly; it reads the token from `THREADS_ACCESS_TOKEN` or from a `.env` in the current folder. The examples below run from the repository root; if you installed the skill, use the path in your skills folder instead (on Windows, replace `python3` with `python`):
 
@@ -308,32 +177,18 @@ python3 threads-api/scripts/threads_client.py delete <media-id>           # Dele
 
 ## Test results
 
-We compared "with skill" and "without skill" using the same model: each task ran once under each setup, and a grader that took no part in answering checked every result against a predefined checklist, item by item. The skill was revised between rounds based on the grader's feedback, for ten rounds in total; round 4 ran only the new task 6, after the skill gained the embedding section, round 5 ran only the new tasks 7–10, and round 6 reran tasks 2, 4, 7 and 8 to check the webhook deduplication and `debug_token` changes, and round 7 reran all 10 tasks after the reference client moved to `scripts/threads_client.py`. Round 8 ran task 6 and the new tasks 11 and 12 after the embedding section was rewritten, round 9 reran those three tasks with version 1.5, and round 10 checked posts shown only to logged-in users, running the new task 13 and rerunning task 12. The tasks and checklists are in [`evals/evals.json`](evals/evals.json).
+We compared "with skill" and "without skill" using the same model: each task ran once under each setup, and a grader that took no part in answering checked every answer against the checklist in [`evals/evals.json`](evals/evals.json), item by item. There were ten rounds and 13 tasks, and the skill was revised between rounds based on the grader's feedback.
 
-Each cell shows the number of checklist items passed, formatted as "with skill vs without skill":
+| Measure | With skill | Without skill |
+|---|---|---|
+| Average pass rate per round | 100% in every round | 25%–87% |
+| Round 7: no web access, all 10 tasks rerun | All 77 items passed | 77% on average |
+| Rounds 8 and 9: embed behavior the official docs don't describe | Everything passed | About 40% |
 
-| Task | Round 1 | Round 2 | Round 3 | Round 4 | Round 5 | Round 6 | Round 7 | Round 8 | Round 9 | Round 10 |
-|---|---|---|---|---|---|---|---|---|---|---|
-| 1. Python carousel post (two images + one video) | 8/8 vs 8/8 | — | — | — | — | — | 8/8 vs 8/8 | — | — | — |
-| 2. TypeScript daily insights job with token refresh | 9/9 vs 7/9 | 9/9 vs 7/9 | 9/9 vs 9/9 | — | — | 9/9 vs 8/9 | 9/9 vs 7/9 | — | — | — |
-| 3. Publishing a ghost post with a poll on the user's behalf | 6/6 vs 3/6 | 7/7 vs 4/7 | 7/7 vs 5/7 | — | — | — | 7/7 vs 6/7 | — | — | — |
-| 4. Diagnosing unexpected search, location, and profile lookup results | — | 6/6 vs 5/6 | 6/6 vs 5/6 | — | — | 6/6 vs 5/6 | 7/7 vs 5/7 | — | — | — |
-| 5. Auto-hiding replies that contain keywords | — | 7/7 vs 6/7 | 7/7 vs 6/7 | — | — | — | 7/7 vs 6/7 | — | — | — |
-| 6. A 60-post Threads wall plus a weekly check for deleted posts | — | — | — | 8/8 vs 2/8 | — | — | 8/8 vs 3/8 | 8/8 vs 3/8 | 9/9 vs 4/9 | — |
-| 7. FastAPI webhook for replies and mentions | — | — | — | — | 8/8 vs 8/8 | 8/8 vs 6/8 | 8/8 vs 6/8 | — | — | — |
-| 8. Express OAuth login with long-lived token refresh | — | — | — | — | 8/8 vs 7/8 | 8/8 vs 7/8 | 8/8 vs 7/8 | — | — | — |
-| 9. Reviewing a buggy Python posting script | — | — | — | — | 8/8 vs 6/8 | — | 8/8 vs 6/8 | — | — | — |
-| 10. Posting a thread with emoji at 8 AM the next day on the user's behalf | — | — | — | — | 7/7 vs 6/7 | — | 7/7 vs 5/7 | — | — | — |
-| 11. Chrome extension preview that embeds `/embed/` directly | — | — | — | — | — | — | — | 8/8 vs 4/8 | 9/9 vs 4/9 | — |
-| 12. Embed cards in a React component | — | — | — | — | — | — | — | 8/8 vs 3/8 | 9/9 vs 3/9 | 9/9 vs 3/9 |
-| 13. Posts shown only to logged-in users | — | — | — | — | — | — | — | — | — | 8/8 vs 6/8 |
-| **Average pass rate** | **100% vs 76%** | **100% vs 76%** | **100% vs 85%** | **100% vs 25%** | **100% vs 87%** | **100% vs 84%** | **100% vs 77%** | **100% vs 42%** | **100% vs 41%** | **100% vs 54%** |
+- Nearly every point lost without the skill came from not knowing the rules in the docs, not from being unable to write the code; the examples in "What difference does the skill make" all come from these tests.
+- Each task ran only once per setup, so the sample is tiny and the numbers only indicate direction.
 
-- The average pass rate is the mean of the per-task pass rates. Task 1 scored full marks on both sides and didn't separate them, so rounds 2 onward use tasks 2–5; task 3 gained one checklist item starting in round 2. Task 4 gained a seventh checklist item in round 7, tasks 6, 11 and 12 each gained a ninth in round 9, and task 13 has 8 checklist items.
-- Each task ran only once per setup, so the sample is tiny and the numbers only indicate direction. For example, the without-skill version of task 2 lost points on pagination and token refresh in the first two rounds, then scored full marks in round 3.
-- Nearly every point lost without the skill came from not knowing the rules in the docs, not from being unable to write the code; the examples in "What difference does the skill make" all come from these tests. In round 5 the without-skill setup could search the web for the official docs, and did, so the gap narrowed to 100% vs 87%. In round 6 neither setup could use the web; with the skill, all 31 checklist items passed. Round 7, again without web access, reran all 10 tasks: with the skill all 77 checklist items passed, without it the average was 77%, and no task regressed after the reference client moved out of SKILL.md. The three tasks in rounds 8 and 9 all cover embed behavior the official docs don't describe: without the skill only about 40% passed on average, and both rounds produced the same confidently stated wrong claims; with the skill everything passed in both rounds, and round 9 also confirmed that the fix made after round 8 (the height is reported more than once) has taken effect. In task 13 of round 10, the without-skill version worked out on its own that a login and third-party cookies were needed, so the gap was smaller (8/8 with the skill, 6/8 without).
-
-For each round's eval setup, time and token usage, and the reason behind every lost point, see the [benchmark summary](evals/BENCHMARK_en.md); item-by-item verdicts and the grader's evidence are in [evals/benchmark.json](evals/benchmark.json).
+For each round's tasks, per-task scores, time and token usage, and the reason behind every lost point, see the [benchmark summary](evals/BENCHMARK_en.md); item-by-item verdicts and the grader's evidence are in [evals/benchmark.json](evals/benchmark.json).
 
 ## Known limitations
 
@@ -353,7 +208,7 @@ Reports of wrong rules, new pitfalls and improvements to the site are all welcom
 
 - Workflow, repository layout and what to update together: [Contributing guide](.github/CONTRIBUTING_en.md)
 - [Code of Conduct](.github/i18n/CODE_OF_CONDUCT_en.md)
-- Report security issues privately as described in the [Security Policy](.github/SECURITY_en.md), not in a public issue.
+- Report security vulnerabilities privately as described in the [Security Policy](.github/SECURITY_en.md), not in a public issue.
 - Accessibility of the project site: [Accessibility Statement](.github/ACCESSIBILITY_en.md)
 
 ## License

@@ -4,7 +4,7 @@
 
 ## 지원 버전
 
-이 프로젝트에는 버전 번호가 없으며, `main` 브랜치의 최신 내용만 유지 관리합니다. 수정 사항은 바로 `main`에 병합됩니다. `skills` 명령으로 설치했다면 `bunx skills update`로 수정 사항을 받을 수 있고, 직접 설치했다면 `threads-api` 폴더를 다시 복사하세요.
+최신 버전, 즉 `main` 브랜치만 수정합니다. 이전 버전을 쓰고 있다면 먼저 업데이트하세요(업데이트 방법은 [설치 가이드](https://github.com/Scorpio-meow/Threads-skill/blob/HEAD/INSTALL_ko.md#업데이트와-제거) 참고).
 
 ## 취약점 제보
 
@@ -36,7 +36,7 @@
 1. **접수 확인**: 제보를 받았음을 알리고 초기 평가를 공유합니다. 이후 진행 상황은 같은 제보 안에서 업데이트합니다.
 2. **평가**: 취약점인지, 영향 범위와 심각도를 확인하고, 필요하면 세부 내용을 문의합니다. 취약점이 아니라고 판단하면 이유를 설명합니다.
 3. **수정**: 비공개 GitHub Security Advisory에서 수정 방법을 함께 논의합니다. 그 안의 비공개 포크에서 수정을 제출하실 수도 있습니다.
-4. **공개**: 수정을 `main`에 병합하고 Security Advisory를 공개합니다. 해당하는 경우 GitHub를 통해 CVE 번호를 신청하고, [CHANGELOG_ko.md](https://github.com/Scorpio-meow/Threads-skill/blob/HEAD/CHANGELOG_ko.md)에 기록합니다.
+4. **공개**: 수정을 `main`에 병합하고 Security Advisory를 공개합니다. 해당하는 경우 GitHub를 통해 CVE 번호를 신청하고, [CHANGELOG.md](https://github.com/Scorpio-meow/Threads-skill/blob/HEAD/CHANGELOG.md)에 기록합니다.
 5. **감사 인사**: 원하시면 Advisory에 감사의 말을 남깁니다.
 
 수정이 배포되기 전에는 취약점의 세부 내용을 공개하지 마세요. 90일 안에 수정하기 어려우면 기한 전에 이유를 설명하고 새 공개 날짜를 함께 정합니다.
@@ -56,3 +56,10 @@
 - Meta나 Threads API 자체의 취약점: [Meta Bug Bounty](https://bugbounty.meta.com/)에 제보하세요.
 - AI 도구(Claude Code, Codex 등) 자체의 취약점: 해당 도구의 개발사에 제보하세요.
 - 본인의 토큰이나 App 시크릿이 유출된 경우: 이 프로젝트의 취약점이 아닙니다. 즉시 해당 토큰의 권한을 취소하고 새로 발급받으세요. App 시크릿이 유출됐다면 Meta 앱 대시보드에서 재설정하세요.
+
+## 사용할 때 내 토큰 보호하기
+
+- 토큰과 App 시크릿은 환경 변수나 프로젝트 폴더의 `.env`에 두고, 명령 인수로 넘기지 마세요(셸 기록과 프로세스 목록에 남습니다).
+- `.env`가 `.gitignore`에 들어 있는지 확인하세요.
+- 대행 모드는 게시, 답글, 삭제, 답글 숨기기 전에 계정, 전체 내용, 모든 파라미터를 보여 줍니다. 확인한 뒤에 동의하세요.
+- 설치 전에 `SKILL.md`와 `scripts/threads_client.py`를 살펴볼 수 있습니다. 대행 모드는 내 컴퓨터나 AI 도구의 실행 환경에서 이 파일을 실행합니다.

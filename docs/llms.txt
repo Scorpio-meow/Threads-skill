@@ -17,7 +17,8 @@ Key concepts:
 
 ## Usage
 
-- [README](https://raw.githubusercontent.com/Scorpio-meow/Threads-skill/main/README_en.md): Installation with `bunx skills`, each tool's own installer or by hand for Claude Code, the Claude apps, ChatGPT, OpenAI Codex, GitHub Copilot, Cursor, Gemini CLI, Google Antigravity, Devin Desktop (formerly Windsurf), OpenCode, Cline, Kiro, JetBrains Junie and Roo Code, plus updating and removing; environment variables, token permissions and known limitations
+- [README](https://raw.githubusercontent.com/Scorpio-meow/Threads-skill/main/README_en.md): Quick start with `bunx skills`; environment variables, token permissions and known limitations
+- [Installation guide](https://raw.githubusercontent.com/Scorpio-meow/Threads-skill/main/INSTALL_en.md): Installation with each tool's own installer or by hand for Claude Code, the Claude apps, ChatGPT, OpenAI Codex, GitHub Copilot, Cursor, Gemini CLI, Google Antigravity, Devin Desktop (formerly Windsurf), OpenCode, Cline, Kiro, JetBrains Junie and Roo Code, plus updating and removing
 - [Agensi listing](https://agensi.io/skills/threads-api): The same skill on the Agensi marketplace, free; updates appear there after Agensi approves them
 
 ## Evaluation
@@ -30,7 +31,7 @@ Key concepts:
 - [Grading data](https://raw.githubusercontent.com/Scorpio-meow/Threads-skill/main/evals/benchmark.json): Per-check verdicts with the grader's evidence for every run
 - [Contributing guide](https://raw.githubusercontent.com/Scorpio-meow/Threads-skill/main/.github/CONTRIBUTING_en.md): How to fix rules, rerun the evals, update the site and keep the four language versions in sync
 - [Security policy](https://raw.githubusercontent.com/Scorpio-meow/Threads-skill/main/.github/SECURITY_en.md): What counts as a vulnerability and how to report it privately
-- [Changelog](https://raw.githubusercontent.com/Scorpio-meow/Threads-skill/main/CHANGELOG_en.md): Change history
+- [Changelog](https://raw.githubusercontent.com/Scorpio-meow/Threads-skill/main/CHANGELOG.md): Change history (Traditional Chinese)
 - [README in Traditional Chinese](https://raw.githubusercontent.com/Scorpio-meow/Threads-skill/main/README.md)
 - [README in Japanese](https://raw.githubusercontent.com/Scorpio-meow/Threads-skill/main/README_ja.md)
 - [README in Korean](https://raw.githubusercontent.com/Scorpio-meow/Threads-skill/main/README_ko.md)

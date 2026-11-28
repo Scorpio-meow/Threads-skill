@@ -13,6 +13,10 @@
 
 <!-- When you change the skill's content, link the official docs or changelog; for live test results, include the request and response with the token removed. -->
 
+## How was this tested
+
+<!-- Commands you ran; if you changed the skill's content, the eval pass counts before and after. -->
+
 ## Checklist
 
 <!-- Delete items that don't apply, or explain why. -->
@@ -21,6 +25,6 @@
 - [ ] Skill content changed: reran the with-skill vs without-skill comparison against `evals/evals.json` and updated `evals/BENCHMARK*.md` and `evals/benchmark.json`
 - [ ] `check()` changed: updated `docs/assets/js/client.js` to match, and both give the same results for the same specs
 - [ ] All four language versions are updated, or I noted above which parts need help with translation
-- [ ] Recorded the change under “Unreleased” in all four `CHANGELOG*.md` files
+- [ ] Recorded the change under `[Unreleased]` in `CHANGELOG.md`
 - [ ] Added or moved documents: updated `docs/llms.txt`
 - [ ] No tokens, app secrets or other personal data are included
