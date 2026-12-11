@@ -29,7 +29,7 @@ English: add &template=en.md to the end of the compare page URL (the URL needs ?
 <!-- 不適用的項目請刪掉或寫明原因。 -->
 
 - [ ] 出自官方文件的內容照原意寫；工程建議標成 *(practice)*，實測結果標成 *(observed)*
-- [ ] 改了技能內容：已照 `evals/evals.json` 重跑「有技能 vs 沒技能」的比較，並更新 `evals/BENCHMARK*.md` 和 `evals/benchmark.json`
+- [ ] 改了技能內容：已用 `evals/evals.json` 和 `evals/` 底下的題目資料夾重跑「有技能 vs 沒技能」的比較，並更新 `evals/BENCHMARK*.md` 和 `evals/benchmark.json`
 - [ ] 改了 `check()`：已同步修改 `docs/assets/js/client.js`，兩邊對同一組 spec 的結果一致
 - [ ] 四種語言版本都已更新，或在上方註明需要協助翻譯的部分
 - [ ] 已在 `CHANGELOG.md` 的 `[Unreleased]` 區塊記錄

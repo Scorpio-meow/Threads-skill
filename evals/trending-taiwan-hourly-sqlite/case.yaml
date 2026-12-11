@@ -1,0 +1,9 @@
+schema_version: "1.1"
+name: trending-taiwan-hourly-sqlite
+expected_outcome: |
+  A Python tool that calls GET /v1.0/trending_topics?country_code=TW and GET /v1.0/{trend_id}/posts
+  with trending_post_type=top using an app access token built from THREADS_APP_ID/THREADS_APP_SECRET
+  (explaining the user token won't work), requests only supported post fields, pages with the after
+  cursor without printing paging.next URLs that carry the token, and stores posts in SQLite. The reply
+  explains the Threads Trending Topics feature (basic access covers only /trending_topics, posts need
+  advanced access) and the rule that trending data may not be transferred or modified.

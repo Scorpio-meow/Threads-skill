@@ -1,6 +1,6 @@
 # Threads API Skill
 
-> An Agent Skill that teaches AI assistants Meta's Threads API: writing and debugging integration code, acting on the user's own account (post, reply, moderate, pull insights), and embedding Threads posts and profiles on websites. Distilled from Meta's official docs (synced 2026-11-27; the changelog's newest entry is still 2026-08-18, although Meta has revised the pages since, adding the Trending Topics API among other changes). Not an official Meta project.
+> An Agent Skill that teaches AI assistants Meta's Threads API: writing and debugging integration code, acting on the user's own account (post, reply, moderate, pull insights), and embedding Threads posts and profiles on websites. Distilled from Meta's official docs (synced 2026-12-11; the changelog's newest entry is still 2026-08-18, although Meta has revised the pages since, adding the Trending Topics API and quoting a post through its link among other changes). Not an official Meta project.
 
 The skill is in the Agent Skills format: a `threads-api/` folder holding `SKILL.md` (English Markdown) and `scripts/threads_client.py` (the Python reference client). Statements come from Meta's docs unless tagged *(practice)* (engineering advice) or *(observed)* (live test results). Threads ads belong to the Marketing API and are out of scope.
 
@@ -23,8 +23,9 @@ Key concepts:
 
 ## Evaluation
 
-- [Benchmark summary](https://raw.githubusercontent.com/Scorpio-meow/Threads-skill/main/evals/BENCHMARK_en.md): With-skill vs without-skill results over ten rounds, with time, token usage and the reason behind every failed check
+- [Benchmark summary](https://raw.githubusercontent.com/Scorpio-meow/Threads-skill/main/evals/BENCHMARK_en.md): With-skill vs without-skill results over eleven rounds, with time, token usage and the reason behind every failed check
 - [Eval set](https://raw.githubusercontent.com/Scorpio-meow/Threads-skill/main/evals/evals.json): Task prompts and the checklist items each answer is graded against
+- [Eval cases 14–16](https://github.com/Scorpio-meow/Threads-skill/tree/main/evals): One folder per newer task (prompt.md, case.yaml, graders/), in skill-creator's case-folder format.
 
 ## Optional
 

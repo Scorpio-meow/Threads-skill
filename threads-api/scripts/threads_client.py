@@ -12,8 +12,9 @@ Token: THREADS_ACCESS_TOKEN env var, or a .env file in the current folder.
 spec.json holds container params; for a carousel put the item params in "children"
 (a list of dicts) and the client creates the item containers first.
 publish logs every container ID to stderr. If it stops midway, inspect the container with
-`get <container-id> fields=status,error_message` before retrying: PUBLISHED means it already
-went out; FINISHED means `post me/threads_publish creation_id=<container-id>`.
+`get <container-id> fields=status,error_message` before retrying. For FINISHED or PUBLISHED,
+run `post me/threads_publish creation_id=<container-id>`: it publishes a FINISHED container
+and returns the existing media ID of a PUBLISHED one without posting it again.
 """
 import json
 import os
@@ -41,6 +42,7 @@ VS16 = chr(0xFE0F)  # emoji presentation selector
 URL = re.compile("(?:https?://|www[.])[-A-Za-z0-9._~:/?#@!$&'()*+,;=%]+", re.I)
 QUOTES = "'" + '"'
 TOKEN_IN_URL = re.compile(r"(access_token=)[^&\"\s]+")
+THREADS_POST = re.compile(r"(?:https?://)?(?:www[.])?threads[.](?:com|net)/(?:@[^/?#]+/post/|t/|share/)", re.I)
 
 
 class ThreadsError(Exception):
@@ -109,8 +111,12 @@ def text_len(s):
                for i, c in enumerate(s))
 
 
+def text_urls(text):
+    return [u.rstrip(".,!?;:)}" + QUOTES) for u in URL.findall(text or "")]
+
+
 def links(spec):
-    found = {u.rstrip(".,!?;:)}" + QUOTES) for u in URL.findall(spec.get("text") or "")}
+    found = set(text_urls(spec.get("text")))
     for extra in (spec.get("link_attachment"),
                   (spec.get("text_attachment") or {}).get("link_attachment_url")):
         if extra:
@@ -160,6 +166,17 @@ def check(spec, child=False):
             p.append("text_attachment.plaintext is limited to 10,000 chars")
         if att.get("link_attachment_url") and spec.get("link_attachment"):
             p.append("no text_attachment.link_attachment_url when the post has link_attachment")
+    if spec.get("crossreshare_to_ig_dark_mode") and not spec.get("crossreshare_to_ig"):
+        p.append("crossreshare_to_ig_dark_mode only picks the Story's theme; "
+                 "set crossreshare_to_ig=true to share to Instagram Stories")
+    if mt == "TEXT":
+        att = spec.get("link_attachment")
+        where, card = ("link_attachment", att) if att else ("the first link", (text_urls(text) or [""])[0])
+        if THREADS_POST.match(card):
+            w.append(f"{where} {card} is ignored: quote_post_id is quoted instead"
+                     if spec.get("quote_post_id") else
+                     f"{where} {card} is a Threads post: it is quoted instead of shown "
+                     "as a link card, and the request fails if the post is missing or private")
     if spec.get("is_ghost_post"):
         bad = [k for k in GHOST_BLOCKED if spec.get(k)]
         if bad:

@@ -2,11 +2,11 @@
 
 [繁體中文](INSTALL.md) | [English](INSTALL_en.md) | [日本語](INSTALL_ja.md) | **한국어**
 
-대행 모드에는 **Python 3.8 이상**이 필요하며(참조 클라이언트는 표준 라이브러리만 쓰므로 따로 설치할 패키지가 없음), `graph.threads.net`에 연결할 수 있어야 합니다.
+대행 모드에는 **Python 3.8 이상**이 필요하며(참조 클라이언트는 표준 라이브러리만 쓰므로 따로 설치할 패키지가 없음), `graph.threads.net`에도 연결할 수 있어야 합니다.
 
 ## 도구별 스킬 폴더
 
-수동 설치는 `threads-api` 폴더를 도구가 읽는 스킬 폴더에 복사해서 `SKILL.md`가 `<스킬 폴더>/threads-api/SKILL.md` 위치에 오도록 하면 됩니다. 개인 폴더는 이 컴퓨터의 모든 프로젝트에서 쓰이고, 프로젝트 폴더는 프로젝트 루트 아래에 두므로 commit해서 팀과 함께 쓸 수 있습니다.
+`threads-api` 폴더를 도구가 읽는 스킬 폴더에 넣어 `SKILL.md`가 `<스킬 폴더>/threads-api/SKILL.md` 위치에 오도록 하세요. 개인 폴더는 이 컴퓨터의 모든 프로젝트에서 쓰이고, 프로젝트 폴더는 프로젝트 루트에 두며 commit해서 팀과 함께 쓸 수 있습니다.
 
 | 도구 | `-a` 값 | 개인 폴더 | 프로젝트 폴더 | 수동 호출 |
 |---|---|---|---|---|
@@ -23,10 +23,10 @@
 | JetBrains Junie | `junie` | `~/.junie/skills/` | `.junie/skills/` | `/threads-api` 또는 `$threads-api` |
 | Roo Code | `roo` | `~/.roo/skills/` | `.roo/skills/` | — |
 
-Windows에서 `~`는 사용자 폴더(`%USERPROFILE%`)입니다. 모든 도구는 대화 내용과 관련이 있으면 스킬을 자동으로 사용하며, '수동 호출' 열은 명시적으로 지정해서 쓰는 방법일 뿐입니다.
+Windows에서 `~`는 사용자 폴더(`%USERPROFILE%`)입니다. 모든 도구는 대화 내용과 관련이 있으면 스킬을 자동으로 사용하며, '수동 호출' 열은 명시적으로 지정해서 쓰는 방법입니다.
 
 - Codex, Copilot, Cursor, Gemini CLI, OpenCode, Devin Desktop, Junie, Roo Code는 `~/.agents/skills/`도 읽으므로, 여러 도구를 함께 쓴다면 여기에 하나만 두면 공유됩니다. Claude Code는 `~/.claude/skills/`만 읽습니다.
-- `bunx skills`는 공유 폴더인 `.agents/skills/`(`-g`를 붙이면 `~/.agents/skills/`)에 하나를 두고, 다른 도구에는 링크를 만듭니다. 설치 후 도구가 스킬을 인식하지 못하면 아래 수동 설치로 표의 폴더에 넣으세요.
+- `bunx skills`는 공유 폴더인 `.agents/skills/`(`-g`를 붙이면 `~/.agents/skills/`)에 하나를 두고, 다른 도구에는 링크를 만듭니다. 도구가 스킬을 인식하지 못하면 수동 설치로 표의 폴더에 넣으세요.
 - 표에 없는 도구(Amp, Goose, Kilo Code, Trae, Qwen Code 등)도 `bunx skills`로 설치할 수 있습니다. `-a` 값은 [skills README](https://github.com/vercel-labs/skills)를 참고하세요.
 - Devin Desktop은 Windsurf 시절의 `~/.codeium/windsurf/skills/`와 `.windsurf/skills/`도 계속 읽습니다.
 
@@ -68,23 +68,23 @@ Copy-Item -Recurse -Force Threads-skill\threads-api "$TARGET\"
   $skill-installer install https://github.com/Scorpio-meow/Threads-skill/tree/main/threads-api
   ```
 
-  설치 프로그램은 `~/.codex/skills/threads-api`(`CODEX_HOME`을 설정했다면 `$CODEX_HOME/skills/`)에 설치하며, 표의 `~/.agents/skills/`가 아닙니다. Codex는 두 위치를 모두 읽지만, 공식 문서에 나온 개인 폴더는 `~/.agents/skills/`뿐이고 Codex 소스 코드는 `~/.codex/skills/`를 호환성을 위해 남겨 둔 지원 중단 위치로 표시합니다. `~/.agents/skills/`에 두려면 `bunx skills`나 수동 복사로 설치하세요. 두 위치에 하나씩 두지 마세요. Codex는 이름이 같은 스킬을 합치지 않아 둘 다 스킬 선택 목록에 나타납니다.
+  설치 프로그램은 `~/.codex/skills/threads-api`(`CODEX_HOME`을 설정했다면 `$CODEX_HOME/skills/`)에 설치합니다. Codex는 두 위치를 모두 읽지만, 공식 문서에 나온 개인 폴더는 `~/.agents/skills/`이고, `~/.codex/skills/`는 소스 코드에서 호환성을 위해 남겨 둔 지원 중단 위치로 표시되어 있습니다. `~/.agents/skills/`에 두려면 `bunx skills`나 수동 복사로 설치하세요. 두 위치에 하나씩 두지 마세요. Codex는 이름이 같은 스킬을 합치지 않아 둘 다 스킬 선택 목록에 나타납니다.
 
-  Codex는 기본적으로 샌드박스에서 명령어를 실행하고 네트워크를 쓰지 않으므로, 대행 모드가 Threads API에 접속할 때 먼저 승인을 요청합니다. 항상 허용하려면 `~/.codex/config.toml`에 다음을 추가하세요.
+  Codex는 기본적으로 네트워크가 꺼진 샌드박스에서 명령어를 실행하므로, 대행 모드가 Threads API에 접속하기 전에 먼저 승인을 요청합니다. 항상 허용하려면 `~/.codex/config.toml`에 다음을 추가하세요.
 
   ```toml
   [sandbox_workspace_write]
   network_access = true
   ```
 
-- **GitHub Copilot CLI**: clone한 뒤 `copilot skill add Threads-skill/threads-api`를 실행합니다. 세션 중간에 추가했다면 `/skills reload`로 불러오세요. 폴더를 추가하면 복사하지 않고 위치만 등록하므로, clone한 폴더는 남겨 두세요. 저장소의 `.github/skills/`에 넣고 commit하면 클라우드의 Copilot cloud agent도 사용합니다.
+- **GitHub Copilot CLI**: clone한 뒤 `copilot skill add Threads-skill/threads-api`를 실행하고, 세션 중간에 추가했다면 `/skills reload`로 불러오세요. 이 명령어는 복사하지 않고 위치만 등록하므로, clone한 폴더는 남겨 두세요. 저장소의 `.github/skills/`에 넣고 commit하면 Copilot cloud agent도 사용합니다.
 - **Gemini CLI**: 기본적으로 개인 범위에 설치되며, `--scope workspace`를 붙이면 현재 프로젝트에만 설치됩니다.
 
   ```bash
   gemini skills install https://github.com/Scorpio-meow/Threads-skill.git --path threads-api
   ```
 
-- **Kiro**: Kiro 패널에서 **Agent Steering & Skills** → **+** → **Import a skill** → **GitHub**를 선택하고, 스킬이 있는 하위 폴더를 가리키는 URL을 붙여 넣습니다: `https://github.com/Scorpio-meow/Threads-skill/tree/main/threads-api`. Kiro 문서에는 가져올 때 하위 폴더도 함께 들어오는지 나와 있지 않으므로, 가져온 뒤 스킬 폴더에 `scripts/threads_client.py`가 있는지 확인하세요. 없다면 `threads-api` 폴더 전체를 직접 복사하세요.
+- **Kiro**: Kiro 패널에서 **Agent Steering & Skills** → **+** → **Import a skill** → **GitHub**를 선택하고, 스킬이 있는 하위 폴더를 가리키는 URL을 붙여 넣습니다: `https://github.com/Scorpio-meow/Threads-skill/tree/main/threads-api`. Kiro 문서에는 가져올 때 하위 폴더도 함께 들어오는지 나와 있지 않으므로, 가져온 뒤 스킬 폴더에 `scripts/threads_client.py`가 있는지 확인하세요. 없다면 직접 복사하세요.
 - **Devin Desktop**: Cascade 패널 오른쪽 위의 **⋯** → **Skills**에서 스킬을 관리할 수 있습니다.
 - **Cline**: 새 스킬은 기본으로 켜져 있으며, Cline 패널 아래쪽의 **Skills** 탭에서 켜고 끌 수 있습니다.
 
@@ -96,7 +96,7 @@ Copy-Item -Recurse -Force Threads-skill\threads-api "$TARGET\"
    - Windows: 파일 탐색기에서 `threads-api` 폴더를 마우스 오른쪽 버튼으로 클릭 → "ZIP 파일로 압축"(Windows 10은 "보내기 → 압축(ZIP) 폴더").
 3. **Customize > Skills**에서 **+** → **Create skill** → **Upload a skill**을 눌러 ZIP을 업로드합니다. 화면이 **Settings > Capabilities**라면 Skills 섹션에서 **Upload skill**을 누르세요.
 
-업로드한 스킬은 내 계정에서만 쓸 수 있으며, 조직 전체에서 쓰려면 조직 소유자가 배포해야 합니다. 앱의 코드 실행 환경은 기본적으로 Threads API에 접속할 수 없으므로, 대행 모드는 내 컴퓨터에서 실행하세요. UI가 바뀌었다면 [공식 안내](https://support.claude.com/en/articles/12512180-using-skills-in-claude)를 따르세요.
+업로드한 스킬은 내 계정에서만 쓸 수 있으며, 조직 전체에서 쓰려면 조직 소유자가 배포해야 합니다. 앱의 코드 실행 환경은 기본적으로 Threads API에 접속할 수 없으므로, 대행 모드는 내 컴퓨터에서 실행하세요.
 
 ## ChatGPT
 
@@ -110,11 +110,11 @@ ChatGPT와 Codex의 스킬은 아직 동기화되지 않으므로, Codex에는 �
 
 ## Agensi
 
-이 스킬은 [Agensi](https://agensi.io/skills/threads-api)에도 무료로 올라가 있습니다. 스킬 페이지에서 "Copy prompt to install"을 누르고 복사한 프롬프트를 AI 어시스턴트에 붙여 넣으면, Agensi에 연결해 스킬을 설치합니다. Agensi 커넥터에 이미 연결된 어시스턴트는 사용할 때마다 Agensi에서 최신 버전을 불러옵니다.
+이 스킬은 [Agensi](https://agensi.io/skills/threads-api)에도 무료로 올라가 있습니다. 스킬 페이지에서 "Copy prompt to install"을 누르고 프롬프트를 AI 어시스턴트에 붙여 넣으면, Agensi에 연결해 스킬을 설치합니다. Agensi 커넥터에 연결된 어시스턴트는 사용할 때마다 최신 버전을 불러옵니다.
 
-Agensi는 스킬을 컴퓨터에 저장하지 않으며, [이용 약관](https://agensi.io/terms)상 저장도 허용되지 않습니다. 그래서 대행 모드에서 실행하는 `scripts/threads_client.py`는 로컬에 없습니다. 이때는 스킬의 안내에 따라 AI 어시스턴트가 Agensi에서 이 파일을 가져와, 저장하지 않고 표준 입력(stdin)으로 Python에 넘겨 실행합니다. 대행 모드를 안정적으로 쓰려면 위의 다른 방법으로 설치하세요.
+Agensi는 스킬을 컴퓨터에 저장하지 않으며, [이용 약관](https://agensi.io/terms)상 저장도 허용되지 않습니다. 그래서 대행 모드에 쓰는 `scripts/threads_client.py`는 로컬에 없습니다. 이때는 스킬의 안내에 따라 AI 어시스턴트가 Agensi에서 이 파일을 가져와 표준 입력(stdin)으로 Python에 넘겨 실행합니다. 대행 모드를 안정적으로 쓰려면 위의 다른 방법으로 설치하세요.
 
-이 저장소의 업데이트는 Agensi 심사를 통과한 뒤에야 Agensi에 반영되므로, 최신 내용은 이 저장소를 기준으로 하세요.
+저장소의 업데이트는 Agensi 심사를 통과한 뒤에야 반영되므로, 최신 내용은 저장소를 기준으로 하세요.
 
 ## 업데이트와 제거
 
@@ -130,7 +130,7 @@ Agensi는 스킬을 컴퓨터에 저장하지 않으며, [이용 약관](https:/
 | Claude 앱, ChatGPT | 이전 것을 삭제하고 새 ZIP 업로드 | Skills 페이지에서 삭제 |
 | Agensi | 필요 없음. 사용할 때마다 Agensi에서 최신 버전을 불러옴 | 컴퓨터에 저장되지 않으므로 필요 없음 |
 
-Kiro 문서에는 업데이트와 제거 방법이 나와 있지 않습니다. 가져온 스킬은 스킬 폴더(`~/.kiro/skills/` 또는 `.kiro/skills/`)에 복사되므로, 표에서는 그 폴더를 삭제하는 방법으로 적었습니다.
+Kiro 문서에는 업데이트와 제거 방법이 나와 있지 않습니다. 가져온 스킬은 `~/.kiro/skills/` 또는 `.kiro/skills/`에 복사되므로, 표에서는 그 폴더를 삭제하는 방법으로 적었습니다.
 
 ## 도구별 공식 문서
 

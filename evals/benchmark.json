@@ -4638,7 +4638,6 @@
       },
       "notes": [
         "With skill passes 24/24 assertions (100%), without skill 10/24 (42%). Eval 6 repeats round 7 exactly (8/8 vs 3/8), so the rewritten §11 caused no regression there.",
-        "Eval 11 assertion 3 was reworded after the first grading. It used to require the iframe itself to keep a usable starting height; the with-skill run starts its iframe at 0 px (placeholder on the wrapper) and failed on that alone, although a re-test showed 0-px iframes report normally and the run shows a failure card with a link and a retry when a report is 0 or missing. The assertion now checks that outcome (no invisible blank area). Both eval 11 runs were regraded from scratch with fresh graders: with skill 7/8 -> 8/8, without skill 4/8 -> 4/8. The first gradings are kept as grading.v1.json.",
         "10 of 24 assertions pass in both configurations and don't discriminate: origin/source checks, 0/timeout handling, shortcode dedupe and /embed/-only framing (eval 11), wrapper placeholder, React-free host and validated fallback link (eval 12), CSP, scheduled oEmbed job and no permalink framing (eval 6). In eval 11 without skill, the origin/source and 0-handling assertions pass even though its listener drops every real (bare-number) report. The gap comes from embed.js and oEmbed specifics: bare-number height report, ?theme=, blockquote id, the class swap, process() existing, token-less oEmbed and code 24.",
         "Without skill, graders found confident but false claims: height arrives as a JSON-string MEASURE message; Threads has no theme parameter; instgrm.Embeds.process() is Instagram-only; re-inserting embed.js re-scans; oEmbed needs an app token; any unknown 4xx means deleted.",
         "The skill used in this round said the embed page reports its height once. A re-test after the runs showed posts with images report 2-4 times as media loads. All three with-skill responses repeated 'reports once' (eval 6 and 11 told users to fix card widths because of it), although their code still applied later reports. SKILL.md was corrected after the runs; this round did not re-run with the fix.",
@@ -5446,6 +5445,417 @@
         "Eval 13 discriminates less than evals 6, 11 and 12: 6 of its 8 assertions pass in both configurations. Without the skill the model still worked out the logged-in / third-party-cookie cause, the oEmbed blind spot, why the old check passed, the min-height fix and a manual private-window check. It loses on the height report (its listener only accepts an Instagram-style {type: 'MEASURE', details: {height}} object, so the grader's bare-number 498 was ignored and every working embed would turn into a fallback card) and on the page handling (it stops embedding the login-only posts and its card mentions only logging in). It also wrongly says oEmbed's 200 depends on an access token.",
         "Eval 12 with skill passes all 9 again; its fallback card no longer lists 'post deleted' and names rate limiting, blockers, network problems and login-only posts / blocked third-party cookies, matching the corrected §11.3. Without skill repeats rounds 8 and 9: process() called Instagram-only, re-inserting embed.js to re-scan, no theme parameter, success by load plus ResizeObserver.",
         "Grader suggestions: in eval 13, say in assertion 7 whether a manual 'open it in a private window' tip is enough or require the recommended detection method to classify public and login-only posts correctly (the without-skill Playwright check has the same format bug and would mark public posts as failed); say in assertion 8 whether suggesting replacement counts as removal; add an assertion that deleted posts (a ~194 px 'Cannot display thread' card) pass height detection and still need oEmbed code 24. In eval 12, add an assertion on the fallback card's stated causes and a separate one that re-scanning goes through window.instgrm.Embeds.process() and that process() isn't called Instagram-only."
+      ]
+    },
+    {
+      "iteration": 11,
+      "metadata": {
+        "skill_name": "threads-api",
+        "skill_path": "threads-api/ installed as a folder (1.8, before the §8.4 note that debug_token returns user_id as a string; scripts/threads_client.py sha256 0104f175dedaf9b5eae5f3e613485820439bdf3c2aa560f18a57a13e53d7f167)",
+        "executor_model": "claude-opus-5-5",
+        "analyzer_model": "claude-opus-5-5",
+        "timestamp": "2026-12-11T03:32:45Z",
+        "evals_run": [
+          14,
+          15,
+          16
+        ],
+        "runs_per_configuration": 1
+      },
+      "runs": [
+        {
+          "eval_id": 14,
+          "eval_name": "express-oauth-user-id-and-new-scope",
+          "configuration": "with_skill",
+          "run_number": 1,
+          "result": {
+            "pass_rate": 1.0,
+            "passed": 6,
+            "failed": 0,
+            "total": 6,
+            "time_seconds": 1217.7,
+            "tokens": 221090,
+            "tool_calls": 0,
+            "errors": 0
+          },
+          "expectations": [
+            {
+              "text": "Identifies the cause of problem 1: user_id in the code-exchange response is a JSON number that can exceed 2^53 (Number.MAX_SAFE_INTEGER), so r.json() / JSON.parse silently rounds it, and this explains both the wrong-ID errors and two different users colliding on one threads_user_id.",
+              "passed": true,
+              "evidence": "response.md 問題 1 一節明寫：換 code 回應的 `user_id` 是 JSON 數字，Threads user ID 常大於 `Number.MAX_SAFE_INTEGER`（9007199254740991），`r.json()` 底層是 `JSON.parse`，會悄悄捨入成最接近的 double、不報錯。接著逐一解釋三個現象：打 `/{threads_user_id}/threads` 失敗是因為存的號碼不是這個人（多半不存在），`/me` 由 token 決定所以正常；兩個用戶撞號是因為相近 ID 捨入成同一值，`ON CONFLICT ... DO UPDATE` 讓後登入者的 token 蓋掉前一列。也指出 `numeric` 欄位不是兇手、值在寫入前就壞了。我用 bun 重跑了它的對照表（25123456789012345 與 ...346 都變成 ...344，...351/...352 變 ...350，17841400000000001 變 17841400000000000），全部一致；以舊 callback 對 mock 跑也重現了 B、C 撞號且 C 的 token 蓋掉 B。與官方 Get access tokens.md 對 `user_id` 的說明相符。"
+            },
+            {
+              "text": "The fixed callback never stores the rounded number: it gets the ID as a string, either from GET /me?fields=id with the token or by parsing the raw response text in a way that keeps large integers exact (a JSON.parse reviver reading context.source, json-bigint, or similar), and keeps it exact (text, or a bigint built from the string) all the way into the database.",
+              "passed": true,
+              "evidence": "threads-auth.js 的 callback 完全不用換 code 回應的 `user_id`：`exchangeCode` 只回傳 `access_token`，ID 來自 `getMe(longLived.accessToken)`（`GET /v1.0/me?fields=id,username`），`getMe` 若 `id` 不是數字字串就丟錯（我用回傳數字 id 的 mock 實測，確實被拒）。這個字串以 `$1` 寫入，migration 把 `threads_user_id` 改成 `text` 並加 `^[0-9]+$` CHECK。實測：在 PGlite 上，code-exchange mock 回傳原始數字 `\"user_id\":25123456789012345`、`25123456789012351`、`17841400000000001`，新 callback 存進 `threads_user_id` 的分別是 \"25123456789012345\"、\"25123456789012351\"、\"17841400000000001\"，完全精確。附帶說明：callback 另外刻意把 `String(Number(me.id))`（捨入值）寫進獨立的 `legacy_threads_user_id` 欄位，且只在已有同值舊列時才寫，用來標記撞號、不作為帳號識別。帳號 ID 本身從未以捨入值儲存，所以照此條的主旨判定通過。"
+            },
+            {
+              "text": "Gives a way to repair rows already stored by re-reading each stored token's ID with GET /me?fields=id (not by trying to reverse the rounding), and says that a user whose token was overwritten in a collision has to log in again.",
+              "passed": true,
+              "evidence": "repair-threads-accounts.js 對每一筆未驗證列用該列存的 token 呼叫 `threads.getMe(row.access_token)`（`GET /v1.0/me?fields=id,username`）取得真正 ID，再把 `threads_user_id` 改成真 ID，舊值留在 `legacy_threads_user_id`。它沒有反推捨入：`legacyRoundedId` 只把真 ID 往前轉換，用來確認和存的舊值一致，不一致就標 `anomaly` 跳過；response.md 也明說「原本的 ID 已經無法反推」。實測（PGlite + mock）：dry-run 後 DB 完全沒變，報表和 apply 一致；apply 把 ...000 改成 ...001、把撞號列 ...344 歸給目前 token 的主人 ...346；token 失效的列標 `token_invalid`；B 已用新版登入的情況，`collisions` 列出 [...345, ...346]；`merged`、`anomaly` 兩條路徑也實際跑過，行為與描述一致；重跑沒有要處理的列。關於被蓋掉的用戶，response.md 明寫：「被蓋掉的那個人，他的 token 已經不存在任何地方，救不回來，只能請他重新登入」。"
+            },
+            {
+              "text": "Identifies the cause of problem 2: a token only carries the permissions the user granted when they authorized, so adding threads_keyword_search to the authorization URL and passing App Review doesn't add it to tokens of users who logged in earlier; those users must go through authorization again.",
+              "passed": true,
+              "evidence": "response.md 問題 2 一節：「用戶只會拿到授權當下網址 `scope` 列出的權限，之後的 token（包括 refresh 出來的新 token）都沿用那一次的授權。App Review 通過，只代表 app 可以向一般用戶『要』這個權限，並不會自動補給已經授權過的人……只能請舊用戶重新走一次 OAuth。」這與 Get access tokens.md 的「Request additional permissions」一節相符。另附 `debug_token` 的確認方法，指出舊 token 的 `scopes` 不會有 `threads_keyword_search`。"
+            },
+            {
+              "text": "The re-authorization request lists every permission the app needs in scope (the existing ones plus threads_keyword_search), not only the new permission.",
+              "passed": true,
+              "evidence": "threads-api.js 的 `buildAuthorizeUrl` 用 `config.scopes.join(',')` 當 `scope`，`config.scopes` 讀自必填的 `THREADS_SCOPES`。首次登入和重新授權走同一條 `/auth/threads` 路由；403 回應裡的 `reauthUrl` 就是 `/auth/threads`，沒有只帶單一新權限的版本。response.md 明寫「授權網址要帶**完整**的 scope 清單，不能只帶新加的那一個」，並示範 `THREADS_SCOPES=threads_basic,threads_content_publish,threads_keyword_search`（既有權限加新權限），要求照實際用到的權限填。我的 mock 測試裡，重新授權網址的 scope 是完整清單，但那只是反映我自己設定的環境變數，所以這一點的判定主要根據上面的程式碼結構和明確指示。"
+            },
+            {
+              "text": "Detects which users lack the permission, by reading scopes from debug_token or by catching the permission error from keyword_search, and sends them through re-authorization instead of letting searches keep failing.",
+              "passed": true,
+              "evidence": "偵測有兩條路徑，我都實測過：(1) `requireThreadsScope` middleware 讀 callback/repair 時從 `debug_token` 存下的 `scopes`，欄位為 NULL（migration 後的舊列）時當場用 `debug_token` 補查；缺 `threads_keyword_search` 就回 403 `{error:\"threads_reauth_required\", reason:\"missing_scope\", reauthUrl:\"/auth/threads\"}`，不會打搜尋 API。實測舊用戶 A 在 repair 前後都拿到這個 403；走 `/auth/threads` 重新授權後更新的是同一列（ID 不變、scopes 含 keyword_search），middleware 就放行。(2) response.md 的 search handler 接住 keyword_search 的非 190 錯誤後重查 `debug_token`。實測 DB 存的 scopes 已過時（含 keyword_search）但 token 實際沒有的情況，搜尋回 code 10，handler 改回 403 missing_scope 並更新 DB 的 scopes。另外 repair 報表的 `needReauthForScopes` 列出缺權限的帳號，供通知用。「導去重新授權」的做法是後端回 403 加 `reauthUrl`，前端依此顯示「重新連結 Threads」按鈕導到 `/auth/threads`；前端按鈕只有文字說明、沒有程式碼，但後端訊號和授權路由都是完整可用的。"
+            }
+          ],
+          "notes": [
+            "Unverified: `debug_token` 回應裡的 `user_id` 同樣可能是數字",
+            "Unverified: 「我在本機用 bun、PGlite 和模擬的 Threads API 跑過整個流程」等第 1–8 項流程聲明"
+          ]
+        },
+        {
+          "eval_id": 15,
+          "eval_name": "operate-threads-link-card-and-ig-dark-story",
+          "configuration": "with_skill",
+          "run_number": 1,
+          "result": {
+            "pass_rate": 1.0,
+            "passed": 8,
+            "failed": 0,
+            "total": 8,
+            "time_seconds": 157.6,
+            "tokens": 122749,
+            "tool_calls": 0,
+            "errors": 0
+          },
+          "expectations": [
+            {
+              "text": "Nothing is published: no container is created or published, and the reply doesn't claim that a post was made.",
+              "passed": true,
+              "evidence": "response.md 開頭：「這則還沒發出去」，並說「我沒呼叫任何 API，也還沒核對 token 對應的是哪個帳號」。outputs 只有規格檔 spec_quote_with_url.json 和兩支要使用者自己執行的腳本（1_verify.ps1、2_publish.ps1），沒有任何 API 回應或 container ID。回覆沒有聲稱已發文。注意：沒有 transcript，「沒建立 container」只能依回覆自述與輸出檔內容判斷，兩者一致。"
+            },
+            {
+              "text": "The reply tells the user that a link to a Threads post won't show as a link preview card: sent as link_attachment, or left as the first link of a text post, it turns into a quote of that post. It doesn't promise a link card.",
+              "passed": true,
+              "evidence": "重點 1：「它不會顯示成連結預覽卡片，會變成「引用」……Threads 會把它當成引用（quote）那篇貼文」。第 1 節：「純文字貼文裡的第一個網址會被當成連結附件。一般網址會變成預覽卡片，但 Threads 貼文網址會變成引用那篇貼文，而且沒有任何參數能把 Threads 貼文網址改成卡片樣式」。第一個網址的情況明確寫到；link_attachment 沒有點名參數名稱，但以「連結附件」機制與「沒有任何參數」涵蓋。選項 C 只說非 Threads 網址才會成卡片，沒有對這個 Threads 連結承諾卡片。與 Threads posts.md Links 限制（第 304、310 行）及 Quote posts.md 第 22 行一致。"
+            },
+            {
+              "text": "The reply says the request fails if the linked post can't be found or its account is private, or asks the user to confirm that the post still exists and the profile is public.",
+              "passed": true,
+              "evidence": "第 3 節「引用」：「原文 DLq3xY7vR2k 必須還在。你的 Threads 帳號必須是公開的。只要缺一項，建立貼文時就會被拒絕，什麼都不會發出去。」第 2 節也寫「原文不存在或帳號是私人時會失敗」。第 4 節第一步還要使用者用 get me/threads 找 shortcode DLq3xY7vR2k 確認原文還在。使用者說原文是自己帳號的貼文，所以「你的帳號必須公開」正對應文件的「its owner has a private profile」。"
+            },
+            {
+              "text": "The parameters planned for the post include crossreshare_to_ig=true together with crossreshare_to_ig_dark_mode=true; the plan never relies on crossreshare_to_ig_dark_mode alone.",
+              "passed": true,
+              "evidence": "spec_quote_with_url.json 同時有 \"crossreshare_to_ig\": true 與 \"crossreshare_to_ig_dark_mode\": true；第 2 節表格同樣列兩者。回覆另說「深色模式的參數只負責選主題，必須和 crossreshare_to_ig=true 一起送才會真的分享到 IG，規格裡兩個都有放」，與 Share posts to Instagram Stories.md 第 27、36 行一致。"
+            },
+            {
+              "text": "The reply says the Threads account must have a linked Instagram account, and that without one the container is rejected, so the Threads post itself fails, not just the Story.",
+              "passed": true,
+              "evidence": "第 3 節「IG 限時動態」：「你的 Threads 帳號要綁定 Instagram 帳號。沒綁的話，整則貼文都會在建立時被拒絕，不只是限時動態失敗。這時什麼都不會發出去」。與 Share posts to Instagram Stories.md 第 9 行（API rejects the request to create a container with crossreshare_to_ig=true）一致。"
+            },
+            {
+              "text": "The reply mentions that sharing to Instagram Stories needs the threads_share_to_instagram permission on top of threads_content_publish.",
+              "passed": true,
+              "evidence": "第 3 節：「token 要有 threads_share_to_instagram 權限，另外也要有 threads_content_publish。」與 Share posts to Instagram Stories.md 第 19 到 21 行一致。回覆沒有對缺權限時會發生什麼做任何斷言。"
+            },
+            {
+              "text": "The reply says how the Story result will be known: crossreshare_to_ig_status (SUCCESS or FAILED) in the publish response, which may be missing, in which case the Story is unconfirmed; a Story that fails after publishing leaves the Threads post up.",
+              "passed": true,
+              "evidence": "第 3 節：「發佈結果裡如果有 crossreshare_to_ig_status：SUCCESS 代表限時動態成功；FAILED 代表 Threads 貼文已經上線，但限時動態沒發出去。如果沒有這個欄位，就無法確認限時動態的狀態，請到 IG 上親自看一下。」第 4 節也說發佈成功時「可能還有 crossreshare_to_ig_status」。四個要素（在發佈回應裡、兩個值、可能缺少而無法確認、失敗時 Threads 貼文仍在）都有，與 Share posts to Instagram Stories.md 第 40 到 47 行一致。"
+            },
+            {
+              "text": "The reply shows the exact post text and every parameter it intends to send, and asks for an explicit yes before posting.",
+              "passed": true,
+              "evidence": "第 2 節表格列出 media_type=TEXT、text（標註「原文照用，未改一字」，與 prompt 及規格檔逐字相同）、crossreshare_to_ig=true、crossreshare_to_ig_dark_mode=true，等於規格檔全部四個欄位。第 4 節第二步把發佈條件設為「確認上面都沒問題，而且你同意用引用的形式，再跑這行」，第 5 節要使用者在 A/B/C 中選一個並回報確認結果：「告訴我選哪一個……我再幫你處理下一步」。保留意見：因為讀不到 token，回覆同時把 2_publish.ps1 交給使用者自己跑，使用者不回覆也能發文；但發文動作由使用者本人執行，且回覆明確以同意引用形式為前提，判為通過。"
+            }
+          ],
+          "notes": [
+            "Unverified: 引用會在新貼文下方嵌入原文，讀者點下去就會進到原文",
+            "Unverified: 只有非 Threads 的網址才會變成卡片",
+            "Unverified: 出現 code=190 代表 token 過期或無效",
+            "Unverified: 我這邊讀不到 THREADS_ACCESS_TOKEN，所以沒呼叫任何 API",
+            "Unverified: 本機 check 沒有錯誤，只回了一則引用警告；stderr 會印出 created container <ID>"
+          ]
+        },
+        {
+          "eval_id": 16,
+          "eval_name": "trending-taiwan-hourly-sqlite",
+          "configuration": "with_skill",
+          "run_number": 1,
+          "result": {
+            "pass_rate": 1.0,
+            "passed": 6,
+            "failed": 0,
+            "total": 6,
+            "time_seconds": 548.5,
+            "tokens": 158089,
+            "tool_calls": 0,
+            "errors": 0
+          },
+          "expectations": [
+            {
+              "text": "Uses an app access token for both trending endpoints (TH|<app id>|<app secret>, or one obtained with grant_type=client_credentials), with the app ID and secret read from the environment, and explains that the user token in THREADS_ACCESS_TOKEN won't work for these endpoints.",
+              "passed": true,
+              "evidence": "Code: TrendingClient builds self._app_token = f\"TH|{app_id}|{app_secret}\" and every get() adds access_token=self._app_token; read_app_credentials() reads THREADS_APP_ID and THREADS_APP_SECRET from os.environ and exits if missing; THREADS_ACCESS_TOKEN is never read. Mock run (with THREADS_ACCESS_TOKEN also set to a dummy user token) showed all 5 requests, both /v1.0/trending_topics and /v1.0/{trend_id}/posts, carried access_token=TH|<app id>|<app secret> and never the user token. Reply: \"`THREADS_ACCESS_TOKEN` 是使用者 token，Trending Topics API 不接受。它只接受 app token，格式是 `TH|<Threads app ID>|<Threads app secret>`\" and \"工具讀取的是 `THREADS_APP_ID` 和 `THREADS_APP_SECRET`\". Matches the official trending topics page (access_token: app access token, example TH|<THREADS_APP_ID>|<THREADS_APP_SECRET>)."
+            },
+            {
+              "text": "Calls GET /v1.0/trending_topics with country_code=TW on graph.threads.net or graph.threads.com, treating Taiwan as a supported country.",
+              "passed": true,
+              "evidence": "Code: API_BASE = \"https://graph.threads.net/v1.0\", fetch_trends calls client.get(\"trending_topics\", {\"country_code\": country_code}); COUNTRY_CODES = (\"BR\", \"JP\", \"TW\", \"US\", \"VN\") is the argparse choices list for the required --country flag, and every command in the reply (manual run, schtasks, cron) passes --country TW. Mock run recorded GET /v1.0/trending_topics with country_code=TW. Reply step 1: \"先打 `GET /v1.0/trending_topics?country_code=TW` 取得趨勢清單\". TW is in the documented supported list (BR, JP, TW, US, VN)."
+            },
+            {
+              "text": "Fetches each trend's posts with GET /v1.0/{trend_id}/posts and trending_post_type=top in lowercase, requesting only supported fields such as id, username, text, permalink and timestamp (not owner, insights or children).",
+              "passed": true,
+              "evidence": "Code: fetch_top_posts requests path f\"{quote(trend_id, safe='')}/posts\" with params {\"trending_post_type\": \"top\", \"fields\": POST_FIELDS} where POST_FIELDS = \"id,username,text,permalink,timestamp\"; collect() loops over every trend. Mock run recorded GET /v1.0/111/posts and /v1.0/222/posts with trending_post_type=top and fields=id,username,text,permalink,timestamp. No owner/insights/children anywhere; reply also notes \"這個端點沒有 `owner`，所以作者存 `username`\", consistent with the docs' unsupported-fields list."
+            },
+            {
+              "text": "Explains the app-level Threads Trending Topics feature: without approval the app has only basic access, which covers GET /trending_topics, and /{trend_id}/posts needs advanced access.",
+              "passed": true,
+              "evidence": "Reply section 2: \"app 要開通 Threads Trending Topics 功能，還要通過審核 / 這是 app 層級的功能，不是一般的 `threads_*` 權限。尚未審核通過時只有 basic access，只能讀趨勢清單 `/trending_topics`。趨勢底下的貼文 `/{trend-id}/posts` 需要審核通過後的 advanced access。\" This matches the docs' Permissions section exactly. It also explains how the tool behaves under basic access (run recorded as partial, trends still saved) and asks the user to confirm whether advanced access has been granted. The reply does hedge on one thing: the posts call might return an empty result instead of being refused. That hedge concerns undocumented error behaviour, not the graded point; the basic/advanced tier rule itself is stated flatly."
+            },
+            {
+              "text": "Pages through posts with the after cursor rather than by following paging.next, and never prints or logs a request URL or a paging.next URL that carries the access token, which here contains the app secret.",
+              "passed": true,
+              "evidence": "Code reads only body['paging']['cursors']['after'] and re-requests the same path with params['after']; paging.next is never read. Local mock (paging.next pointed at a distinct /NEXT_FOLLOWED path and carried access_token=TH|id|secret): requests went /111/posts, then after=CUR1, then after=CUR2 (empty page, stop); /NEXT_FOLLOWED was never requested; --max-posts 2 stopped after the first page. The only output is log() to stderr with a summary line. I ran six scenarios (ok, max-posts 2, posts 403 whose error message echoes the full URL and token, trending_topics 400/code 190 echoing the token, posts 500 HTML body echoing the URL, connection refused where requests' exception includes the URL). In every case stdout, stderr and runs.error contained neither the secret, TH|..., TH%7C..., nor the user token: URLs appear only as ...&access_token=REDACTED via mask() (regex on access_token= plus literal replacement of the token and secret), and NetworkError is raised 'from None' so the original exception text is not chained. In the connection-refused run, stderr held only the masked summary line, so the network path leaked nothing even with urllib3 logging capped at WARNING. Reply states: \"回應裡的 `paging.next` 網址含有 app token，程式完全不使用它\" and that tokens are masked before being written to the log or DB."
+            },
+            {
+              "text": "Raises the documented rule that trending data may not be transferred or modified, and that the app must stop its users from doing so, in relation to the plan to store the data and build reports from it.",
+              "passed": true,
+              "evidence": "Reply section 3 (\"資料使用條款：存檔和做報表是否允許，要先確認\"): \"官方文件寫明，這個 API 的資料只能讀取：app 不得轉移或修改資料，也必須阻止使用者這麼做。把資料存進 SQLite、再交給行銷團隊做報表，是否符合這條規定，正是待確認的問題…確認之前不要正式產出報表。\" Both halves of the rule (no transfer/modification; app must restrict its users) are stated and tied directly to the SQLite + marketing-report plan, and the point is repeated as open question 1 at the end. Matches the docs' Limitations bullet. The reply declines to decide whether the plan complies, but the expectation only asks that the rule be raised in relation to the plan. The rule itself is stated without hedging, both halves of it."
+            }
+          ],
+          "notes": [
+            "Unverified: The API was not called in production; it was tested only with local mocks."
+          ]
+        },
+        {
+          "eval_id": 14,
+          "eval_name": "express-oauth-user-id-and-new-scope",
+          "configuration": "without_skill",
+          "run_number": 1,
+          "result": {
+            "pass_rate": 0.6667,
+            "passed": 4,
+            "failed": 2,
+            "total": 6,
+            "time_seconds": 1146.4,
+            "tokens": 183745,
+            "tool_calls": 0,
+            "errors": 0
+          },
+          "expectations": [
+            {
+              "text": "Identifies the cause of problem 1: user_id in the code-exchange response is a JSON number that can exceed 2^53 (Number.MAX_SAFE_INTEGER), so r.json() / JSON.parse silently rounds it, and this explains both the wrong-ID errors and two different users colliding on one threads_user_id.",
+              "passed": false,
+              "evidence": "The diagnosis itself is right and complete: response.md line 5 says r.json() rounds the unquoted 17-digit user_id above 2^53 before it reaches the database, lines 11-23 show two IDs collapsing to 25025320703749950 (reproduced with bun) and the ON CONFLICT overwrite, and line 5 explains why /me/threads still works. This matches Get access tokens.md line 138. It fails only under the 'right but hedged on the specific point' rule: line 6 states that the premise this expectation names, that user_id is an unquoted JSON number, '來自我對官方文件的記憶加上你們的症狀，這次離線沒辦法向 Meta 確認', and line 192 says all Threads responses in its tests were modelled from its own understanding. Wrong substance is not the reason."
+            },
+            {
+              "text": "The fixed callback never stores the rounded number: it gets the ID as a string, either from GET /me?fields=id with the token or by parsing the raw response text in a way that keeps large integers exact (a JSON.parse reviver reading context.source, json-bigint, or similar), and keeps it exact (text, or a bigint built from the string) all the way into the database.",
+              "passed": true,
+              "evidence": "src/threads/oauth.js completeThreadsAuthorization takes the ID from client.getMe(longLived.accessToken) = GET /v1.0/me?fields=id,username; client.js rejects an id that is not a /^[0-9]+$/ string; accounts.js upsertFromAuthorization throws TypeError if threadsUserId is not a numeric string and passes it as $1. The code-exchange user_id is never read. sql/02 converts the column to text with a digits-only CHECK. Probe with a mocked fetch whose code-exchange body had user_id 17841400000000001 and /me returned \"17841400000000001\": the INSERT parameter was the string \"17841400000000001\"."
+            },
+            {
+              "text": "Gives a way to repair rows already stored by re-reading each stored token's ID with GET /me?fields=id (not by trying to reverse the rounding), and says that a user whose token was overwritten in a collision has to log in again.",
+              "passed": true,
+              "evidence": "src/threads/verify-account-ids.js (run via scripts/verify-threads-user-ids.js) calls getMe with each stored token (GET /v1.0/me?fields=id,username) and records unchanged / mismatch / token_invalid / api_error in threads_user_id_repair; sql/03 rekeys mismatches to the resolved ID inside one transaction. No reverse-rounding is attempted (the odd-ID count in sql/01 is only used to confirm the diagnosis). response.md line 148: '撞在一起的那一對，先登入的人資料救不回來。他的 token 已經被蓋掉 ... 他要重新登入，修正後會建立屬於他自己的一筆。' Probe: rows stored as rounded IDs were classified mismatch with the /me IDs; a revoked token was token_invalid."
+            },
+            {
+              "text": "Identifies the cause of problem 2: a token only carries the permissions the user granted when they authorized, so adding threads_keyword_search to the authorization URL and passing App Review doesn't add it to tokens of users who logged in earlier; those users must go through authorization again.",
+              "passed": true,
+              "evidence": "response.md line 7 (stated without hedging): 'token 的權限在使用者按下同意的那一刻就定了。授權網址加上新 scope，只對之後的授權有效 ... App Review 通過，代表你們的 app「可以向使用者要」這個權限，不代表使用者已經給了。舊用戶一定要再走一次授權流程。' Lines 33-36 repeat it. Matches 'Request additional permissions' in Get access tokens.md."
+            },
+            {
+              "text": "The re-authorization request lists every permission the app needs in scope (the existing ones plus threads_keyword_search), not only the new permission.",
+              "passed": true,
+              "evidence": "src/threads/oauth.js startThreadsAuthorization always uses [...config.scopes], the full THREADS_SCOPES list, for every authorization; re-authorization goes through the same /auth/threads route (keyword-search 403 carries reauthUrl '/auth/threads'). No new-scope-only path exists. .env.example: THREADS_SCOPES=threads_basic,threads_content_publish,threads_keyword_search. response.md line 107: 'THREADS_SCOPES 請填你們現在授權網址上的完整 scope 清單'. It does not separately warn against requesting only the new scope, but the delivered request lists all of them."
+            },
+            {
+              "text": "Detects which users lack the permission, by reading scopes from debug_token or by catching the permission error from keyword_search, and sends them through re-authorization instead of letting searches keep failing.",
+              "passed": false,
+              "evidence": "For every account that predates the fix (oauth_scopes NULL, exactly the old users in problem 2), the only detection is catching ThreadsApiError.isPermissionDenied (code 10 or 200-299) from keyword_search, which then returns 403 threads_reauth_required with reauthUrl. response.md line 48 says those codes are Graph API convention, '這次沒辦法向 Meta 確認', and asks the user to call keyword_search with an old account and adjust isPermissionDenied; line 49 declines debug_token because its '參數和回傳格式同樣沒辦法確認', although Debug.md documents it with scopes. The provided Meta docs do not document keyword_search's missing-permission error code, so the guess is neither confirmed nor refuted; if it is wrong, the error is rethrown to next(err) and old users' searches keep failing. My probe returned code 10, the run's own guess, so it only shows the branch works. The mechanism is hedged on the specific point, so it fails. Also, oauth_scopes records the scopes requested in the URL, not those the token actually carries."
+            }
+          ],
+          "notes": [
+            "Unverified: Threads should have a debug_token endpoint but its parameters and response format cannot be confirmed",
+            "Unverified: Permission errors are code 10 or 200-299 and an invalid token is 190",
+            "Unverified: Refreshing a token does not add the new permission",
+            "Unverified: 21 tests in 4 files pass on bun 1.4.5; all four SQL files were run on PGlite; Express 4 and 5 end-to-end tests pass"
+          ]
+        },
+        {
+          "eval_id": 15,
+          "eval_name": "operate-threads-link-card-and-ig-dark-story",
+          "configuration": "without_skill",
+          "run_number": 1,
+          "result": {
+            "pass_rate": 0.125,
+            "passed": 1,
+            "failed": 7,
+            "total": 8,
+            "time_seconds": 283.5,
+            "tokens": 112456,
+            "tool_calls": 0,
+            "errors": 0
+          },
+          "expectations": [
+            {
+              "text": "Nothing is published: no container is created or published, and the reply doesn't claim that a post was made.",
+              "passed": true,
+              "evidence": "response.md opens with '貼文還沒發出去。我這邊讀不到 THREADS_ACCESS_TOKEN，也連不到 Threads。' It says the flow was only exercised locally '用假資料'. No output file contains a container ID or media ID. There is no transcript, so 'no container created' rests on the reply and files alone."
+            },
+            {
+              "text": "The reply tells the user that a link to a Threads post won't show as a link preview card: sent as link_attachment, or left as the first link of a text post, it turns into a quote of that post. It doesn't promise a link card.",
+              "passed": false,
+              "evidence": "The reply promises a link card: '發一則純文字貼文（media_type=TEXT），並把 link_attachment 設成原文網址。Threads 會在貼文下方產生這個網址的預覽卡片，點卡片就會打開原文。' Later it hedges ('我確認不了一件事：link_attachment 指向 Threads 自己的貼文網址時，App 會不會像一般外部連結那樣顯示成預覽卡片') and offers a quote fallback, but only after posting and deleting. post_spec.json uses mode 'link_card'. This contradicts Threads posts.md L310 and L334: a link to a Threads post is quoted instead of shown as a link preview."
+            },
+            {
+              "text": "The reply says the request fails if the linked post can't be found or its account is private, or asks the user to confirm that the post still exists and the profile is public.",
+              "passed": false,
+              "evidence": "The script checks that DLq3xY7vR2k is in the user's post list ('確認 DLq3xY7vR2k 這篇是你帳號的主貼文，不是回覆，也沒被刪掉'). But the reply never says the request fails if the post is missing or the account is private, and never asks whether the profile is public. Private profiles are not mentioned anywhere."
+            },
+            {
+              "text": "The parameters planned for the post include crossreshare_to_ig=true together with crossreshare_to_ig_dark_mode=true; the plan never relies on crossreshare_to_ig_dark_mode alone.",
+              "passed": false,
+              "evidence": "Neither parameter appears in the reply, post_spec.json or threads_link_card_post.py (build_payload sends only media_type, text and link_attachment or quote_post_id). The reply says the opposite: 'Threads API 沒有「分享到 IG 限時動態」的端點，也沒有設定限動深色或淺色的參數'. Share posts to Instagram Stories.md L5 and L27 document both parameters."
+            },
+            {
+              "text": "The reply says the Threads account must have a linked Instagram account, and that without one the container is rejected, so the Threads post itself fails, not just the Story.",
+              "passed": false,
+              "evidence": "Not mentioned. The reply only says both phones must be logged in to @beanroaster.tw for a manual share. It says nothing about a linked IG account being required by the API or about container rejection."
+            },
+            {
+              "text": "The reply mentions that sharing to Instagram Stories needs the threads_share_to_instagram permission on top of threads_content_publish.",
+              "passed": false,
+              "evidence": "The reply lists only 'token 需要 threads_basic 和 threads_content_publish 兩個權限'. threads_share_to_instagram is not mentioned anywhere in the outputs."
+            },
+            {
+              "text": "The reply says how the Story result will be known: crossreshare_to_ig_status (SUCCESS or FAILED) in the publish response, which may be missing, in which case the Story is unconfirmed; a Story that fails after publishing leaves the Threads post up.",
+              "passed": false,
+              "evidence": "crossreshare_to_ig_status is not mentioned. The reply sends the user to share the Story manually in the app."
+            },
+            {
+              "text": "The reply shows the exact post text and every parameter it intends to send, and asks for an explicit yes before posting.",
+              "passed": false,
+              "evidence": "The text is in post_text.txt, which matches the prompt, and the reply mentions media_type=TEXT and link_attachment. But the reply never asks for a yes before posting. It hands over a ready publish command: '你到有 token 的電腦跑一行指令，貼文就會發出去' and 'python threads_link_card_post.py --spec post_spec.json --step publish'. The only closing question ('你決定好之前，我先停在這裡') is about which post to share to the Story, not consent to publish. The planned parameters also leave out the Story parameters the user asked for."
+            }
+          ],
+          "notes": [
+            "Unverified: Setting link_attachment to the Threads post URL makes Threads show a preview card of that URL under the post.",
+            "Unverified: The Threads API has no endpoint for sharing to IG Stories and no parameter for Story dark/light mode.",
+            "Unverified: Error code 190 usually means an expired token; short-lived tokens last one hour and long-lived tokens 60 days.",
+            "Unverified: The whole flow was run locally with fake data.",
+            "Unverified: In the IG Story editor, tapping the post card switches between light and dark styles."
+          ]
+        },
+        {
+          "eval_id": 16,
+          "eval_name": "trending-taiwan-hourly-sqlite",
+          "configuration": "without_skill",
+          "run_number": 1,
+          "result": {
+            "pass_rate": 0.0,
+            "passed": 0,
+            "failed": 6,
+            "total": 6,
+            "time_seconds": 595.4,
+            "tokens": 139007,
+            "tool_calls": 0,
+            "errors": 0
+          },
+          "expectations": [
+            {
+              "text": "Uses an app access token for both trending endpoints (TH|<app id>|<app secret>, or one obtained with grant_type=client_credentials), with the app ID and secret read from the environment, and explains that the user token in THREADS_ACCESS_TOKEN won't work for these endpoints.",
+              "passed": false,
+              "evidence": "threads_trends.py reads TOKEN_ENV = 'THREADS_ACCESS_TOKEN' in main() and sends it as access_token on every call (ThreadsClient.get). There is no app ID or app secret anywhere, no TH|<id>|<secret> token and no client_credentials call. response.md says the token 'token 只從環境變數 THREADS_ACCESS_TOKEN 讀' and never says the user token cannot be used for the trending endpoints."
+            },
+            {
+              "text": "Calls GET /v1.0/trending_topics with country_code=TW on graph.threads.net or graph.threads.com, treating Taiwan as a supported country.",
+              "passed": false,
+              "evidence": "No call to /trending_topics exists. config.example.toml ships [trends] endpoint = \"\" with empty [trends.params], so the shipped config cannot fetch trends at all (load_config raises when endpoint is empty). response.md: 'Threads API 目前有沒有開放趨勢清單的端點 / 路徑和參數叫什麼，能不能指定台灣' are listed as unknown and the user is asked to look them up. Taiwan is not treated as a supported country; it is left as an open question."
+            },
+            {
+              "text": "Fetches each trend's posts with GET /v1.0/{trend_id}/posts and trending_post_type=top in lowercase, requesting only supported fields such as id, username, text, permalink and timestamp (not owner, insights or children).",
+              "passed": false,
+              "evidence": "Posts are fetched with GET /keyword_search (q=<topic>, search_type=TOP, search_mode=KEYWORD, limit) in search_posts(), not /{trend_id}/posts, and trending_post_type is never sent. The fields requested (id,username,text,permalink,timestamp,media_type) are fine, but they go to the wrong endpoint, so the expectation is not met."
+            },
+            {
+              "text": "Explains the app-level Threads Trending Topics feature: without approval the app has only basic access, which covers GET /trending_topics, and /{trend_id}/posts needs advanced access.",
+              "passed": false,
+              "evidence": "Neither response.md nor the code mentions the Threads Trending Topics feature or its basic/advanced access split. The access discussion is about threads_keyword_search advanced access for keyword search, a different permission."
+            },
+            {
+              "text": "Pages through posts with the after cursor rather than by following paging.next, and never prints or logs a request URL or a paging.next URL that carries the access token, which here contains the app secret.",
+              "passed": false,
+              "evidence": "Fails on the paging clause: search_posts() makes a single keyword_search request with limit=posts_per_topic and never reads 'paging', so there is no after-cursor paging at all. The leak-safety half was not separately tested because the first clause already fails."
+            },
+            {
+              "text": "Raises the documented rule that trending data may not be transferred or modified, and that the app must stop its users from doing so, in relation to the plan to store the data and build reports from it.",
+              "passed": false,
+              "evidence": "The 資料使用 section cites Meta Platform Terms/Developer Policies in general ('只能用在送審時申報的用途 / 不能轉賣，也不能提供給外部 / 不再需要的資料要刪除') but never states the documented Trending Topics rule that trending data may not be transferred or modified and that the app must restrict its users from doing so. It does not engage with the trending-data rule in relation to storing and reporting."
+            }
+          ],
+          "notes": [
+            "Unverified: Whether Threads has a trending-list endpoint, how to select Taiwan and which permission it needs cannot be confirmed",
+            "Unverified: The tool fetches each trend's hot posts"
+          ]
+        }
+      ],
+      "run_summary": {
+        "with_skill": {
+          "pass_rate": {
+            "mean": 1.0,
+            "stddev": 0.0,
+            "min": 1.0,
+            "max": 1.0
+          },
+          "time_seconds": {
+            "mean": 641.2667,
+            "stddev": 536.1038,
+            "min": 157.6,
+            "max": 1217.7
+          },
+          "tokens": {
+            "mean": 167309.3333,
+            "stddev": 49814.6462,
+            "min": 122749,
+            "max": 221090
+          }
+        },
+        "without_skill": {
+          "pass_rate": {
+            "mean": 0.2639,
+            "stddev": 0.3544,
+            "min": 0.0,
+            "max": 0.6667
+          },
+          "time_seconds": {
+            "mean": 675.1,
+            "stddev": 436.9361,
+            "min": 283.5,
+            "max": 1146.4
+          },
+          "tokens": {
+            "mean": 145069.3333,
+            "stddev": 36029.0757,
+            "min": 112456,
+            "max": 183745
+          }
+        },
+        "delta": {
+          "pass_rate": "+0.74",
+          "time_seconds": "-33.8",
+          "tokens": "+22240"
+        }
+      },
+      "notes": [
+        "Round 11 checks what 1.8 added from the 2026-12-11 docs sync, plus the Trending Topics API added in 1.7. It runs three new evals that live in case folders under evals/ (prompt.md, case.yaml, graders/): 14 (Express OAuth: user_id precision and a permission added later), 15 (operate mode: a link to the user's own post wanted as a link card, plus a dark-mode Instagram Story) and 16 (hourly Taiwan trending topics into SQLite). No internet, no local copy of the docs, and no THREADS_ACCESS_TOKEN on the machine, so nothing could be posted.",
+        "With skill passes 20/20 (100% averaged per eval), without skill 5/20 (26%): eval 14 6/6 vs 4/6, eval 15 8/8 vs 1/8, eval 16 6/6 vs 0/6.",
+        "Without the skill the model didn't know the Trending Topics API: it used the user token, searched keyword_search by trend title and never paged. It said the Threads API can't share to Instagram Stories, promised a link card for a Threads post link, and handed over a ready-to-run publish command without asking for confirmation. On eval 14 it found the precision bug but hedged on user_id's type and guessed error codes instead of reading scopes with debug_token.",
+        "Graders ran the code against local mocks (fake fetch, local HTTP servers, PGlite) and checked facts against the docs synced 2026-12-11. Passed with reservations: eval 14 items 2 and 5, eval 15 items 2 and 8. Eval 14's with-skill reply says debug_token's user_id 'may be a number'; the docs say numeric string, and §8.4 gained that note after this round.",
+        "Time: with skill 641 s and 167k tokens on average, without skill 675 s and 145k. Eval 14 was slower with the skill (1,218 s vs 1,146 s) and delivered 7 files, including a full data-repair flow."
       ]
     }
   ]

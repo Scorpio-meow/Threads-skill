@@ -352,7 +352,7 @@ poll_attachment={"option_a": "淺焙", "option_b": "深焙"}</code></pre>
                     <p class="checks-sum" data-i18n="g.sumWithout">其餘 5 項都通過</p>
                   </div>
                 </div>
-                <a class="grader-link" href="#benchmark" data-i18n="g.more">看十輪評測的結果</a>
+                <a class="grader-link" href="#benchmark" data-i18n="g.more">看十一輪評測的結果</a>
               </div>
             </div>
         </div>
@@ -746,12 +746,12 @@ is_ghost_post=true</code></pre>
             <span>平均通過率高出</span></h2>
           <div class="dial" data-ui data-reveal style="--i:1">
             <p class="dial-row"><label for="b-round" data-i18n="b.slider">選一輪評測</label><output id="b-round-out"
-                for="b-round">第 10 輪</output></p>
-            <div class="slide" style="--p:1"><input type="range" id="b-round" min="1" max="10" step="1" value="10"></div>
+                for="b-round">第 11 輪</output></p>
+            <div class="slide" style="--p:1"><input type="range" id="b-round" min="1" max="11" step="1" value="11"></div>
           </div>
-          <p class="bench-fig" data-reveal style="--i:2"><span class="fig" id="b-fig">46</span><span
-              class="unit" id="b-unit">個百分點，第 10 輪</span></p>
-          <p class="bench-how" data-reveal style="--i:3"><span id="b-note">100% 對 54%。新增只限登入者觀看的貼文一題，並重跑 React 元件題，有技能 17 項全過；沒技能也推論得出要登入，差距比較小</span> <span data-i18n="b.how">算法：同一輪、同一個模型，有技能的平均通過率減去沒技能的。</span></p>
+          <p class="bench-fig" data-reveal style="--i:2"><span class="fig" id="b-fig">74</span><span
+              class="unit" id="b-unit">個百分點，第 11 輪</span></p>
+          <p class="bench-how" data-reveal style="--i:3"><span id="b-note">100% 對 26%。新增三題：OAuth 的 user_id 精度、貼文連結與深色 IG 限時動態、台灣熱門趨勢；有技能 20 項全過</span> <span data-i18n="b.how">算法：同一輪、同一個模型，有技能的平均通過率減去沒技能的。</span></p>
         <ol class="ledger">
           <li data-reveal><span class="fig" data-count="24">24</span><span class="cap"><b data-i18n="b.r1">個百分點，第 1
                 輪</b><span data-i18n="b.r1n">100% 對 76%。3 題：Python 輪播發文、TypeScript 數據排程、代發限時貼文</span></span></li>
@@ -786,6 +786,9 @@ is_ghost_post=true</code></pre>
           <li data-reveal style="--i:9"><span class="fig" data-count="46">46</span><span class="cap"><b
                 data-i18n="b.r10">個百分點，第 10 輪</b><span data-i18n="b.r10n">100% 對 54%。新增只限登入者觀看的貼文一題，並重跑 React 元件題，有技能 17 項全過；沒技能也推論得出要登入，差距比較小</span></span>
           </li>
+          <li data-reveal style="--i:10"><span class="fig" data-count="74">74</span><span class="cap"><b
+                data-i18n="b.r11">個百分點，第 11 輪</b><span data-i18n="b.r11n">100% 對 26%。新增三題：OAuth 的 user_id 精度、貼文連結與深色 IG 限時動態、台灣熱門趨勢；有技能 20 項全過</span></span>
+          </li>
         </ol>
         </div>
       </div>
@@ -806,6 +809,7 @@ is_ghost_post=true</code></pre>
                   <th scope="col" data-i18n="b.c8">第 8 輪</th>
                   <th scope="col" data-i18n="b.c9">第 9 輪</th>
                   <th scope="col" data-i18n="b.c10">第 10 輪</th>
+                  <th scope="col" data-i18n="b.c11">第 11 輪</th>
                 </tr>
               </thead>
               <tbody>
@@ -818,6 +822,7 @@ is_ghost_post=true</code></pre>
                   <td class="na"><span aria-hidden="true">–</span><span class="vh" data-i18n="b.na">未測</span></td>
                   <td class="na"><span aria-hidden="true">–</span><span class="vh" data-i18n="b.na">未測</span></td>
                   <td><b>8/8</b><span>8/8</span></td>
+                  <td class="na"><span aria-hidden="true">–</span><span class="vh" data-i18n="b.na">未測</span></td>
                   <td class="na"><span aria-hidden="true">–</span><span class="vh" data-i18n="b.na">未測</span></td>
                   <td class="na"><span aria-hidden="true">–</span><span class="vh" data-i18n="b.na">未測</span></td>
                   <td class="na"><span aria-hidden="true">–</span><span class="vh" data-i18n="b.na">未測</span></td>
@@ -834,6 +839,7 @@ is_ghost_post=true</code></pre>
                   <td class="na"><span aria-hidden="true">–</span><span class="vh" data-i18n="b.na">未測</span></td>
                   <td class="na"><span aria-hidden="true">–</span><span class="vh" data-i18n="b.na">未測</span></td>
                   <td class="na"><span aria-hidden="true">–</span><span class="vh" data-i18n="b.na">未測</span></td>
+                  <td class="na"><span aria-hidden="true">–</span><span class="vh" data-i18n="b.na">未測</span></td>
                 </tr>
                 <tr>
                   <th scope="row" data-i18n="b.q3">代發附投票的限時貼文</th>
@@ -844,6 +850,7 @@ is_ghost_post=true</code></pre>
                   <td class="na"><span aria-hidden="true">–</span><span class="vh" data-i18n="b.na">未測</span></td>
                   <td class="na"><span aria-hidden="true">–</span><span class="vh" data-i18n="b.na">未測</span></td>
                   <td><b>7/7</b><span>6/7</span></td>
+                  <td class="na"><span aria-hidden="true">–</span><span class="vh" data-i18n="b.na">未測</span></td>
                   <td class="na"><span aria-hidden="true">–</span><span class="vh" data-i18n="b.na">未測</span></td>
                   <td class="na"><span aria-hidden="true">–</span><span class="vh" data-i18n="b.na">未測</span></td>
                   <td class="na"><span aria-hidden="true">–</span><span class="vh" data-i18n="b.na">未測</span></td>
@@ -860,6 +867,7 @@ is_ghost_post=true</code></pre>
                   <td class="na"><span aria-hidden="true">–</span><span class="vh" data-i18n="b.na">未測</span></td>
                   <td class="na"><span aria-hidden="true">–</span><span class="vh" data-i18n="b.na">未測</span></td>
                   <td class="na"><span aria-hidden="true">–</span><span class="vh" data-i18n="b.na">未測</span></td>
+                  <td class="na"><span aria-hidden="true">–</span><span class="vh" data-i18n="b.na">未測</span></td>
                 </tr>
                 <tr>
                   <th scope="row" data-i18n="b.q5">自動隱藏含關鍵字的留言</th>
@@ -870,6 +878,7 @@ is_ghost_post=true</code></pre>
                   <td class="na"><span aria-hidden="true">–</span><span class="vh" data-i18n="b.na">未測</span></td>
                   <td class="na"><span aria-hidden="true">–</span><span class="vh" data-i18n="b.na">未測</span></td>
                   <td><b>7/7</b><span>6/7</span></td>
+                  <td class="na"><span aria-hidden="true">–</span><span class="vh" data-i18n="b.na">未測</span></td>
                   <td class="na"><span aria-hidden="true">–</span><span class="vh" data-i18n="b.na">未測</span></td>
                   <td class="na"><span aria-hidden="true">–</span><span class="vh" data-i18n="b.na">未測</span></td>
                   <td class="na"><span aria-hidden="true">–</span><span class="vh" data-i18n="b.na">未測</span></td>
@@ -886,6 +895,7 @@ is_ghost_post=true</code></pre>
                   <td><b>8/8</b><span>3/8</span></td>
                   <td><b>9/9</b><span>4/9</span></td>
                   <td class="na"><span aria-hidden="true">–</span><span class="vh" data-i18n="b.na">未測</span></td>
+                  <td class="na"><span aria-hidden="true">–</span><span class="vh" data-i18n="b.na">未測</span></td>
                 </tr>
                 <tr>
                   <th scope="row" data-i18n="b.q7">FastAPI 接收留言與提及的 webhook</th>
@@ -896,6 +906,7 @@ is_ghost_post=true</code></pre>
                   <td><b>8/8</b><span>8/8</span></td>
                   <td><b>8/8</b><span>6/8</span></td>
                   <td><b>8/8</b><span>6/8</span></td>
+                  <td class="na"><span aria-hidden="true">–</span><span class="vh" data-i18n="b.na">未測</span></td>
                   <td class="na"><span aria-hidden="true">–</span><span class="vh" data-i18n="b.na">未測</span></td>
                   <td class="na"><span aria-hidden="true">–</span><span class="vh" data-i18n="b.na">未測</span></td>
                   <td class="na"><span aria-hidden="true">–</span><span class="vh" data-i18n="b.na">未測</span></td>
@@ -912,6 +923,7 @@ is_ghost_post=true</code></pre>
                   <td class="na"><span aria-hidden="true">–</span><span class="vh" data-i18n="b.na">未測</span></td>
                   <td class="na"><span aria-hidden="true">–</span><span class="vh" data-i18n="b.na">未測</span></td>
                   <td class="na"><span aria-hidden="true">–</span><span class="vh" data-i18n="b.na">未測</span></td>
+                  <td class="na"><span aria-hidden="true">–</span><span class="vh" data-i18n="b.na">未測</span></td>
                 </tr>
                 <tr>
                   <th scope="row" data-i18n="b.q9">審查一段出錯的 Python 發文程式</th>
@@ -922,6 +934,7 @@ is_ghost_post=true</code></pre>
                   <td><b>8/8</b><span>6/8</span></td>
                   <td class="na"><span aria-hidden="true">–</span><span class="vh" data-i18n="b.na">未測</span></td>
                   <td><b>8/8</b><span>6/8</span></td>
+                  <td class="na"><span aria-hidden="true">–</span><span class="vh" data-i18n="b.na">未測</span></td>
                   <td class="na"><span aria-hidden="true">–</span><span class="vh" data-i18n="b.na">未測</span></td>
                   <td class="na"><span aria-hidden="true">–</span><span class="vh" data-i18n="b.na">未測</span></td>
                   <td class="na"><span aria-hidden="true">–</span><span class="vh" data-i18n="b.na">未測</span></td>
@@ -938,6 +951,7 @@ is_ghost_post=true</code></pre>
                   <td class="na"><span aria-hidden="true">–</span><span class="vh" data-i18n="b.na">未測</span></td>
                   <td class="na"><span aria-hidden="true">–</span><span class="vh" data-i18n="b.na">未測</span></td>
                   <td class="na"><span aria-hidden="true">–</span><span class="vh" data-i18n="b.na">未測</span></td>
+                  <td class="na"><span aria-hidden="true">–</span><span class="vh" data-i18n="b.na">未測</span></td>
                 </tr>
                 <tr>
                   <th scope="row" data-i18n="b.q11">Chrome 擴充功能直接嵌 /embed/ 的預覽</th>
@@ -950,6 +964,7 @@ is_ghost_post=true</code></pre>
                   <td class="na"><span aria-hidden="true">–</span><span class="vh" data-i18n="b.na">未測</span></td>
                   <td><b>8/8</b><span>4/8</span></td>
                   <td><b>9/9</b><span>4/9</span></td>
+                  <td class="na"><span aria-hidden="true">–</span><span class="vh" data-i18n="b.na">未測</span></td>
                   <td class="na"><span aria-hidden="true">–</span><span class="vh" data-i18n="b.na">未測</span></td>
                 </tr>
                 <tr>
@@ -964,6 +979,7 @@ is_ghost_post=true</code></pre>
                   <td><b>8/8</b><span>3/8</span></td>
                   <td><b>9/9</b><span>3/9</span></td>
                   <td><b>9/9</b><span>3/9</span></td>
+                  <td class="na"><span aria-hidden="true">–</span><span class="vh" data-i18n="b.na">未測</span></td>
                 </tr>
                 <tr>
                   <th scope="row" data-i18n="b.q13">只限登入者觀看的貼文</th>
@@ -977,6 +993,49 @@ is_ghost_post=true</code></pre>
                   <td class="na"><span aria-hidden="true">–</span><span class="vh" data-i18n="b.na">未測</span></td>
                   <td class="na"><span aria-hidden="true">–</span><span class="vh" data-i18n="b.na">未測</span></td>
                   <td><b>8/8</b><span>6/8</span></td>
+                  <td class="na"><span aria-hidden="true">–</span><span class="vh" data-i18n="b.na">未測</span></td>
+                </tr>
+                <tr>
+                  <th scope="row" data-i18n="b.q14">Express OAuth 的 user_id 精度與後來才加的權限</th>
+                  <td class="na"><span aria-hidden="true">–</span><span class="vh" data-i18n="b.na">未測</span></td>
+                  <td class="na"><span aria-hidden="true">–</span><span class="vh" data-i18n="b.na">未測</span></td>
+                  <td class="na"><span aria-hidden="true">–</span><span class="vh" data-i18n="b.na">未測</span></td>
+                  <td class="na"><span aria-hidden="true">–</span><span class="vh" data-i18n="b.na">未測</span></td>
+                  <td class="na"><span aria-hidden="true">–</span><span class="vh" data-i18n="b.na">未測</span></td>
+                  <td class="na"><span aria-hidden="true">–</span><span class="vh" data-i18n="b.na">未測</span></td>
+                  <td class="na"><span aria-hidden="true">–</span><span class="vh" data-i18n="b.na">未測</span></td>
+                  <td class="na"><span aria-hidden="true">–</span><span class="vh" data-i18n="b.na">未測</span></td>
+                  <td class="na"><span aria-hidden="true">–</span><span class="vh" data-i18n="b.na">未測</span></td>
+                  <td class="na"><span aria-hidden="true">–</span><span class="vh" data-i18n="b.na">未測</span></td>
+                  <td><b>6/6</b><span>4/6</span></td>
+                </tr>
+                <tr>
+                  <th scope="row" data-i18n="b.q15">貼文連結想做成預覽卡片，並同步深色 IG 限時動態</th>
+                  <td class="na"><span aria-hidden="true">–</span><span class="vh" data-i18n="b.na">未測</span></td>
+                  <td class="na"><span aria-hidden="true">–</span><span class="vh" data-i18n="b.na">未測</span></td>
+                  <td class="na"><span aria-hidden="true">–</span><span class="vh" data-i18n="b.na">未測</span></td>
+                  <td class="na"><span aria-hidden="true">–</span><span class="vh" data-i18n="b.na">未測</span></td>
+                  <td class="na"><span aria-hidden="true">–</span><span class="vh" data-i18n="b.na">未測</span></td>
+                  <td class="na"><span aria-hidden="true">–</span><span class="vh" data-i18n="b.na">未測</span></td>
+                  <td class="na"><span aria-hidden="true">–</span><span class="vh" data-i18n="b.na">未測</span></td>
+                  <td class="na"><span aria-hidden="true">–</span><span class="vh" data-i18n="b.na">未測</span></td>
+                  <td class="na"><span aria-hidden="true">–</span><span class="vh" data-i18n="b.na">未測</span></td>
+                  <td class="na"><span aria-hidden="true">–</span><span class="vh" data-i18n="b.na">未測</span></td>
+                  <td><b>8/8</b><span>1/8</span></td>
+                </tr>
+                <tr>
+                  <th scope="row" data-i18n="b.q16">每小時抓台灣熱門趨勢存進 SQLite</th>
+                  <td class="na"><span aria-hidden="true">–</span><span class="vh" data-i18n="b.na">未測</span></td>
+                  <td class="na"><span aria-hidden="true">–</span><span class="vh" data-i18n="b.na">未測</span></td>
+                  <td class="na"><span aria-hidden="true">–</span><span class="vh" data-i18n="b.na">未測</span></td>
+                  <td class="na"><span aria-hidden="true">–</span><span class="vh" data-i18n="b.na">未測</span></td>
+                  <td class="na"><span aria-hidden="true">–</span><span class="vh" data-i18n="b.na">未測</span></td>
+                  <td class="na"><span aria-hidden="true">–</span><span class="vh" data-i18n="b.na">未測</span></td>
+                  <td class="na"><span aria-hidden="true">–</span><span class="vh" data-i18n="b.na">未測</span></td>
+                  <td class="na"><span aria-hidden="true">–</span><span class="vh" data-i18n="b.na">未測</span></td>
+                  <td class="na"><span aria-hidden="true">–</span><span class="vh" data-i18n="b.na">未測</span></td>
+                  <td class="na"><span aria-hidden="true">–</span><span class="vh" data-i18n="b.na">未測</span></td>
+                  <td><b>6/6</b><span>0/6</span></td>
                 </tr>
               </tbody>
               <tfoot>
@@ -992,6 +1051,7 @@ is_ghost_post=true</code></pre>
                   <td><b>100%</b><span>42%</span></td>
                   <td><b>100%</b><span>41%</span></td>
                   <td><b>100%</b><span>54%</span></td>
+                  <td><b>100%</b><span>26%</span></td>
                 </tr>
               </tfoot>
             </table>
@@ -999,7 +1059,7 @@ is_ghost_post=true</code></pre>
           <div class="bench-notes" data-reveal style="--i:1">
             <p data-i18n="b.n1">每題在兩種設定下各跑一次，再由沒參與作答的評分者，照事先寫好的檢查項目逐條判定，並附上證據。作答、評分都用 <code>claude-opus-5-5</code>。</p>
             <p data-i18n="b.n2">樣本很小，數字只能看方向：第 2 題沒技能的版本前兩輪都在翻頁和 token 續期上失分，第 3 輪卻拿到滿分。測試只在 Claude 上跑過；第 1–4 輪的 API
-              呼叫都打在評分者架的模擬伺服器上，第 5 輪則由評分者閱讀程式碼判定，第 6、7 輪則由評分者重跑作答者的測試，再用自己寫的模擬實測；第 8–10 輪也一樣，並把純數字的高度回報直接送進作答者的處理函式，確認會不會套用。技能本身要讀進約 1.1 萬 token，所以第 1 輪有技能比較慢；第 2、3 輪反而比較快，評分者認為是少了試錯。</p>
+              呼叫都打在評分者架的模擬伺服器上，第 5 輪則由評分者閱讀程式碼判定，第 6、7 輪則由評分者重跑作答者的測試，再用自己寫的模擬實測；第 8–10 輪也一樣，並把純數字的高度回報直接送進作答者的處理函式，確認會不會套用；第 11 輪則由評分者把作答的程式接上自己寫的本機模擬伺服器或假 fetch 實際執行。技能本身要讀進約 1.1 萬 token，所以第 1 輪有技能比較慢；第 2、3 輪反而比較快，評分者認為是少了試錯。</p>
             <p class="links"><a class="link-arrow"
                 href="https://github.com/Scorpio-meow/Threads-skill/blob/main/evals/BENCHMARK.md" data-md="BENCHMARK"><b
                   data-i18n="b.l1" style="font-weight:600">Benchmark 摘要與每個失分原因</b><span
@@ -1019,7 +1079,7 @@ is_ghost_post=true</code></pre>
             data-reveal style="--i:1"><b data-i18n="r.read" style="font-weight:600">讀完整的 SKILL.md</b><span
               aria-hidden="true">→</span></a>
         </div>
-        <p class="rules-note" data-reveal style="--i:2" data-i18n="r.note">官方文件在 2026-11-27 同步，changelog 最新一筆仍是 2026-08-18。標成
+        <p class="rules-note" data-reveal style="--i:2" data-i18n="r.note">官方文件在 2026-12-11 同步，changelog 最新一筆仍是 2026-08-18。標成
           <i>practice</i> 的是工程建議，<i>observed</i> 是實測結果，其餘都出自 Meta 官方文件。下面挑出各節最常用到的數字。</p>
         <div class="rules-body">
           <div class="rules-tabs" role="tablist" aria-label="技能章節" data-i18n-aria="r.tabs" aria-orientation="vertical">
@@ -1205,8 +1265,8 @@ is_ghost_post=true</code></pre>
                 <li style="--r:4"><span class="key">-G</span><span class="what"><b data-i18n="x5.t">官方範例裡不能照抄的
                       curl</b><span data-i18n="x5.d">GET 請求用了 curl -F，會送出 multipart 本文；改成 curl -G
                       --data-urlencode</span></span><code>curl</code></li>
-                <li style="--r:5"><span class="key">q</span><span class="what"><b data-i18n="x6.t">地點搜尋的參數名稱</b><span
-                      data-i18n="x6.d">教學寫 q、參考文件寫 query；技能先送 q，結果不對再試 query</span></span><code>location_search</code>
+                <li style="--r:5"><span class="key">IG</span><span class="what"><b data-i18n="x6.t">只送深色模式，IG 限時動態不會出現</b><span
+                      data-i18n="x6.d">crossreshare_to_ig_dark_mode 只決定配色，要同時送 crossreshare_to_ig=true；帳號沒連結 IG 時，整則貼文在建立 container 時就失敗</span></span><code>crossreshare_to_ig</code>
                 </li>
               </ul>
             </div>
@@ -1471,10 +1531,10 @@ $env:THREADS_ACCESS_TOKEN="&lt;token&gt;"</code></pre>
           <details class="qa" name="faq" data-reveal style="--i:5">
             <summary><span data-i18n="f6.q">內容新到什麼時候？</span><i class="pm" aria-hidden="true"></i></summary>
             <div class="qa-body">
-              <p data-i18n="f6.a">整理自 Meta 官方文件（2026-11-27 同步；changelog 最新一筆仍是 2026-08-18，之後的文件修改官方沒有記進 changelog）。嵌入貼文的部分另外參考 2026 年 10–11 月實際讀取的 embed.js
+              <p data-i18n="f6.a">整理自 Meta 官方文件（2026-12-11 同步；changelog 最新一筆仍是 2026-08-18，之後的文件修改官方沒有記進 changelog）。嵌入貼文的部分另外參考 2026 年 10–11 月實際讀取的 embed.js
                 程式碼、實測結果和兩個實際專案的經驗。之後的變動以<a href="https://developers.facebook.com/documentation/threads/changelog">官方
                   changelog</a> 和各頁文件為準。</p>
-              <p data-i18n="f6.b">文件互相矛盾或沒寫清楚的地方，例如地點搜尋要用 <code>q</code> 還是 <code>query</code>、限時貼文加上不支援的功能時 API
+              <p data-i18n="f6.b">文件互相矛盾或沒寫清楚的地方，例如 oEmbed 要不要帶 token、限時貼文加上不支援的功能時 API
                 會報錯還是直接忽略，技能會照實說明，不會自行假設。</p>
             </div>
           </details>
@@ -1487,7 +1547,7 @@ $env:THREADS_ACCESS_TOKEN="&lt;token&gt;"</code></pre>
                 <li data-i18n="f7.3">代操作需要工具能執行終端機指令，電腦上要有 Python 3.8 以上。</li>
                 <li data-i18n="f7.4">embed.js 的載入行為官方沒有文件，是 2026 年 10 月觀察到的，Meta 可能隨時改變。</li>
                 <li data-i18n="f7.5">不涵蓋 Threads 廣告，那屬於 Marketing API。</li>
-                <li data-i18n="f7.6">Trending Topics API 只依文件整理，還沒有實際呼叫過；官方新增的 Threads MCP server 文件目前只有標題，技能沒有涵蓋。</li>
+                <li data-i18n="f7.6">Trending Topics API 和 <code>Authorization</code> header 只依文件整理，還沒有實際呼叫過；官方文件曾列出的 Threads MCP server 一直只有標題，2026-12-11 已從 <code>llms.txt</code> 移除，技能沒有涵蓋。</li>
               </ul>
             </div>
           </details>

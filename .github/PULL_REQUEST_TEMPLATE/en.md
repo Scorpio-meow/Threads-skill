@@ -22,7 +22,7 @@
 <!-- Delete items that don't apply, or explain why. -->
 
 - [ ] Content from the official docs keeps the original meaning; engineering advice is marked *(practice)* and live test results *(observed)*
-- [ ] Skill content changed: reran the with-skill vs without-skill comparison against `evals/evals.json` and updated `evals/BENCHMARK*.md` and `evals/benchmark.json`
+- [ ] Skill content changed: reran the with-skill vs without-skill comparison against `evals/evals.json` and the task folders under `evals/` and updated `evals/BENCHMARK*.md` and `evals/benchmark.json`
 - [ ] `check()` changed: updated `docs/assets/js/client.js` to match, and both give the same results for the same specs
 - [ ] All four language versions are updated, or I noted above which parts need help with translation
 - [ ] Recorded the change under `[Unreleased]` in `CHANGELOG.md`

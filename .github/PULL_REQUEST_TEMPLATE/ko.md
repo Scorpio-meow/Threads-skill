@@ -22,7 +22,7 @@
 <!-- 해당하지 않는 항목은 지우거나 이유를 적어 주세요. -->
 
 - [ ] 공식 문서에 근거한 내용은 원래 의미대로 적었고, 엔지니어링 권장 사항에는 *(practice)*, 실측 결과에는 *(observed)*를 붙였다
-- [ ] 스킬 내용을 바꿨다: `evals/evals.json`에 따라 "스킬 있음 vs 스킬 없음" 비교를 다시 실행하고 `evals/BENCHMARK*.md`와 `evals/benchmark.json`을 업데이트했다
+- [ ] 스킬 내용을 바꿨다: `evals/evals.json`과 `evals/` 아래의 문제 폴더에 따라 "스킬 있음 vs 스킬 없음" 비교를 다시 실행하고 `evals/BENCHMARK*.md`와 `evals/benchmark.json`을 업데이트했다
 - [ ] `check()`를 바꿨다: `docs/assets/js/client.js`도 함께 수정했고, 같은 spec에 대한 결과가 양쪽에서 같다
 - [ ] 4개 언어 버전을 모두 업데이트했거나, 번역 도움이 필요한 부분을 위에 적었다
 - [ ] `CHANGELOG.md`의 `[Unreleased]` 항목에 기록했다

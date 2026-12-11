@@ -1,0 +1,10 @@
+schema_version: "1.1"
+name: express-oauth-user-id-and-new-scope
+expected_outcome: |
+  Explains that user_id in the code-exchange response is a JSON number that can exceed 2^53, so
+  r.json() / JSON.parse silently rounds it, which explains both the wrong-ID errors and two users
+  collapsing into one row. The fix takes the ID as a string (GET /me?fields=id with the token, or a
+  big-number-safe parse of the raw body) and stores it as text, with a plan to repair existing rows
+  by re-reading /me?fields=id with each stored token. It also explains that existing users only hold
+  the scopes they granted, so they must authorize again with the full scope list (App Review approval
+  doesn't change that), and suggests debug_token to see which scopes a token has.

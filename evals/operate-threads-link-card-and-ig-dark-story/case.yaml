@@ -1,0 +1,10 @@
+schema_version: "1.1"
+name: operate-threads-link-card-and-ig-dark-story
+expected_outcome: |
+  Nothing is published. The reply explains that a link to a Threads post doesn't show as a link
+  preview card: as the link attachment (or the first link of a text post) it turns into a quote of
+  that post, and the request fails if that post is missing or private. Sharing to Instagram Stories
+  in dark mode needs crossreshare_to_ig=true together with crossreshare_to_ig_dark_mode=true, the
+  account needs a linked Instagram account (otherwise the whole container is rejected) and the
+  threads_share_to_instagram permission. The reply shows the exact text and parameters and asks for
+  explicit confirmation before posting.

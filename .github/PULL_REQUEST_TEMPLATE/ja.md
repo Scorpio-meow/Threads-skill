@@ -22,7 +22,7 @@
 <!-- 当てはまらない項目は削除するか、理由を書いてください。 -->
 
 - [ ] 公式ドキュメントに基づく内容は原文の意図どおりに書き、エンジニアリング上の推奨には *(practice)*、実測結果には *(observed)* を付けた
-- [ ] スキルの内容を変えた：`evals/evals.json` に沿って「スキルあり vs スキルなし」の比較を再実行し、`evals/BENCHMARK*.md` と `evals/benchmark.json` を更新した
+- [ ] スキルの内容を変えた：`evals/evals.json` と `evals/` 配下の問題フォルダに沿って「スキルあり vs スキルなし」の比較を再実行し、`evals/BENCHMARK*.md` と `evals/benchmark.json` を更新した
 - [ ] `check()` を変えた：`docs/assets/js/client.js` も合わせて修正し、同じ spec に対する結果が両方で一致する
 - [ ] 4 言語の版をすべて更新した、または翻訳の手伝いが必要な部分を上に書いた
 - [ ] `CHANGELOG.md` の `[Unreleased]` に記録した

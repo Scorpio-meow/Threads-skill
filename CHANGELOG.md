@@ -2,22 +2,39 @@
 
 本專案的重要變動都記在這裡，格式參考 [Keep a Changelog](https://keepachangelog.com/zh-TW/1.1.0/)。版本號跟著 `threads-api/SKILL.md` 的 `metadata.version` 走，Agensi 上的版本也用同一個號碼；1.0 之前的變動依日期記錄。
 
-## [Unreleased]
+## [1.8] - 2026-12-11
 
 ### Added
 
+- 參考用戶端 `check()` 新增兩項檢查：只設 `crossreshare_to_ig_dark_mode`、沒設 `crossreshare_to_ig` 時回報錯誤；`link_attachment`（沒有時看內文第一個連結）是 Threads 貼文網址時提出警告，因為它會變成引用，被引用的貼文不存在或帳號私人時整則發文失敗，同時設了 `quote_post_id` 則提醒連結會被忽略。
+- `evals/` 新增第 14–16 題，採用 skill-creator 的資料夾格式（`prompt.md`、`case.yaml`、`graders/`）：Express OAuth 的 `user_id` 精度與後來才加的權限、用貼文連結想做預覽卡片並同步深色 IG 限時動態、每小時抓台灣熱門趨勢存進 SQLite。排法和 `claude plugin eval` 讀的一樣，但還沒用這個指令跑過；原本的 `evals.json` 沒有改。
+- `evals/BENCHMARK.md`（四語）新增第 11 輪（`claude-opus-5-5`，兩種設定都不能上網）：有技能 20/20，沒技能 26%；逐條判定追加到 `evals/benchmark.json`。
 - `.github/SUPPORT.md`（四語）：問題該去哪裡問、哪裡回報。
 - `.gitattributes`：文字檔一律用 LF，圖片和影片標成 binary。
 
 ### Changed
 
-- 安裝說明從 README 搬到新的 `INSTALL.md`（四語），README 只留快速開始和連結。
-- README 的測試結果改成摘要，逐輪分數見 benchmark 摘要。
-- 韓文版「업데이트와 삭제」改成「업데이트와 제거」，和 LINE-skill 一致。
+- SKILL.md 依 2026-12-11 同步的官方文件更新。官方 `llms.txt` 從 58 頁減為 50 頁（MCP server 8 頁移除），另有 10 頁內容有改，都沒記在 changelog：
+  - 第 1、2 節：使用者 token 也可以放在 `Authorization: Bearer` header；文件只對使用者 token 這樣寫，所以 App token、換發 token 的端點和 oEmbed 仍用參數 *(practice)*。
+  - 第 3、4 節：Threads 貼文網址（含 `threads.com/share/` 短網址）當成 `link_attachment`，或沒有 `link_attachment` 時放在內文第一個，會像 App 一樣變成引用，不會顯示連結卡片；貼文找不到或帳號私人時請求失敗，同時設了 `quote_post_id` 則以它為準。
+  - 第 4 節：IG 限時動態要送 `crossreshare_to_ig=true` 才會分享，深色模式再加 `crossreshare_to_ig_dark_mode=true`（舊文件寫兩者擇一即可）；沒連結 IG 帳號時，整則貼文在建立 container 時就被拒絕（舊文件寫貼文照發）；`crossreshare_to_ig_status` 可能不出現，這時無法確認限時動態是否建立。
+  - 第 3、4.5 節：container 已是 `PUBLISHED` 時，用同一個 `creation_id` 再呼叫 `threads_publish` 會回傳既有貼文的 media ID，不會重發。參考用戶端開頭的說明一併改寫。
+  - 第 8 節：換 token 回傳的 `user_id` 是可能超過 2^53 的 JSON 數字，JavaScript 的 `JSON.parse` 會默默改掉它，技能建議改用 `GET /me?fields=id` 取得字串；`debug_token` 回傳的 `user_id` 則是字串。後來才加的權限，舊使用者要用完整的 `scope` 重新授權。
+  - 第 5、8.2 節：地點搜尋的參考文件也改用 `q`，預設欄位是 `id` 和 `name`，ID 以字串回傳；標準存取時不論送什麼查詢或座標，都搜尋「Menlo Park」。
+  - 第 5 節：Trending Topics 支援的國家從美國、日本增加為 `BR`、`JP`、`TW`、`US`、`VN`。
+  - 第 12 節新增四列：貼文連結變成引用或被拒、`crossreshare_to_ig=true` 被拒、只送深色參數而沒有限時動態、JavaScript 存下的 user ID 不對。
+  - 第 13 節拿掉地點搜尋 `q`／`query` 不一致這一項，Meta 已經修正；開頭的 MCP server 說明改成各頁一直只有標題、已從 `llms.txt` 移除。
+  - `metadata.version` 調高為 1.8。
+- 介紹網站的互動檢查器（`docs/assets/js/client.js`）補上同樣的兩項檢查，以及 1.6 漏掉的兩項 `is_made_with_ai` 檢查；繁中、日文、韓文提示一併補上，和 Python 版的判定一致。
+- README（四語）改版：開頭加上徽章與連結列，精簡各節文字，「裝了有什麼差別」加入第 11 輪的例子，「測試結果」改成十一輪、16 題，「已知限制」改寫評測涵蓋的範圍。安裝說明搬到新的 `INSTALL.md`（四語），README 只留快速開始；測試結果改成摘要，逐輪分數見 benchmark 摘要。
+- 安裝指南與貢獻指南（四語）精簡文字；貢獻指南和 PR 範本補上 `evals/` 題目資料夾的用法，以及徽章要跟著更新的時機。
+- benchmark 摘要（四語）精簡：各輪的說明段落改成輪次表的「重點」欄，耗時分析、評分者結論、逐輪的評分者意見和失分表的描述都縮短，第 1–10 輪檢查項目的改進建議改為指向 `benchmark.json`；表格裡的數字沒有變動。
+- 網站的文件同步日期、常見問題、已知限制和 `docs/llms.txt` 一併更新；除錯區的地點搜尋參數一項換成「只送深色模式，IG 限時動態不會出現」。
+- 介紹網站的評測區更新到第 11 輪（滑桿、逐輪說明、逐題表格新增第 14–16 題，四語文字一併更新），評測圖 `threads-api-skill-06-bench.png` 和示範影片重新產生；`docs/llms.txt` 補上第 14–16 題的資料夾連結。
+- 安裝指南開頭補上代操作的需求，Agensi 一段附上使用條款連結。
+- 安全政策加上「使用時保護自己的 token」，PR 範本加上「測試方式」一節；「資安問題」統一改成「資安漏洞」，韓文版「업데이트와 삭제」改成「업데이트와 제거」，都和 LINE-skill 一致。
 - 變更記錄只保留繁中版，刪除英、日、韓文版。
-- 安裝指南開頭補上代操作的需求（Python 3.8 以上、能連 `graph.threads.net`），Agensi 一段附上使用條款連結。
-- 「資安問題」統一改成「資安漏洞」，和 LINE-skill 一致。
-- 安全政策加上「使用時保護自己的 token」；PR 範本加上「測試方式」一節，和 LINE-skill 對齊。
+- 之前的 13 題沒有重跑評測；`Authorization` header、用貼文連結引用、IG 限時動態的分享規則都只依文件整理，還沒有實際呼叫過。
 
 ## [1.7] - 2026-11-27
 
@@ -86,7 +103,6 @@
 
 - `evals/evals.json` 新增第 11、12 題，各 8 個檢查項目。第 11 題是 Chrome 擴充功能（Manifest V3）在自己的頁面用 iframe 直接嵌 `/embed/` 的預覽，涵蓋高度回報、深色模式、網址去重和被刪的貼文；第 12 題是 React 18 元件裡的嵌入卡片，涵蓋殘留的備援連結、`min-height` 造成的空白、重試與 removeChild 錯誤、主題切換，以及怎麼判斷載入成敗。
 - 第 8 輪評測：用改寫第 11 節後的技能跑第 6、11、12 題，兩種設定都不能上網。有技能 24 項全部通過，沒技能通過 10 項（各題平均 42%）；第 6 題和第 7 輪一樣是 8/8 對 3/8，沒有退步。
-  - 第 11 題第 3 項在第一次評分後改寫。原本要求 iframe 本身先有起始高度，有技能的版本因為 iframe 從 0 px 開始、佔位高度放在外層容器而失分（7/8）。當天重測發現從 0 px 開始的 iframe 一樣會正常回報高度，而且這個版本在回報 0 或逾時時，會改顯示附連結和重試按鈕的失敗卡片。所以第 3 項改成檢查結果：回報 0 或沒回報時，不能只留一塊看不見的空白。兩組由新的評分者從頭重評，有技能 8/8，沒技能維持 4/8。
   - 沒技能的版本有幾個講得很肯定、但其實錯誤的說法：高度是 JSON 字串格式的 `MEASURE` 訊息、Threads 沒有主題參數、`instgrm.Embeds.process()` 只有 Instagram 才有、重新插入 embed.js 就會重新掃描、oEmbed 要 app token、收到任何不認得的 4xx 都當成貼文已刪除。
   - 這一輪的技能還寫著嵌入頁「只回報一次」高度，三題有技能的回覆都照著寫，第 6、11 題還因此要使用者把卡片寬度寫死（程式本身仍會套用之後的回報）。作答後重測發現有圖片的貼文會回報 2–4 次，1.5 已改正（見「變更」）。
   - 第 6 題沒技能的作答在測試時，誤用瀏覽器面板載入了真的 embed.js 和兩個嵌入頁，違反不能上網的規則；分數仍是 3/8。
@@ -280,6 +296,8 @@
 - SKILL.md 的 description 縮短為 196 字元。
 - README 重寫：各工具的安裝方式、一行安裝的 `skills add` 指令、設定與權限對照表、參與貢獻說明。
 
+[1.8]: https://github.com/Scorpio-meow/Threads-skill/compare/v1.7...v1.8
+[1.7]: https://github.com/Scorpio-meow/Threads-skill/compare/v1.6...v1.7
 [1.6]: https://github.com/Scorpio-meow/Threads-skill/compare/v1.5...v1.6
 [1.5]: https://github.com/Scorpio-meow/Threads-skill/compare/v1.4...v1.5
 [1.4]: https://github.com/Scorpio-meow/Threads-skill/compare/v1.3...v1.4

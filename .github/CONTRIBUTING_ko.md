@@ -22,8 +22,7 @@ issue와 PR은 번체 중국어, 영어, 일본어, 한국어 중 어느 언어�
 |---|---|
 | [`threads-api/SKILL.md`](/threads-api/SKILL.md) | 스킬 본체. 영어, 총 14개 섹션 |
 | [`threads-api/scripts/threads_client.py`](/threads-api/scripts/threads_client.py) | 참고 클라이언트. 사용법은 SKILL.md 14절 |
-| [`evals/evals.json`](/evals/evals.json) | 평가 문제와 체크 항목 |
-| `evals/BENCHMARK*.md`, [`evals/benchmark.json`](/evals/benchmark.json) | 평가 요약(4개 언어)과 항목별 판정 |
+| [`evals/`](/evals/) | 평가. 1–13번 문제는 `evals.json`에 있고, 14번 문제부터는 문제마다 폴더 하나(`prompt.md`, `case.yaml`, `graders/`). `BENCHMARK*.md`는 요약(4개 언어), `benchmark.json`은 항목별 판정 |
 | [`docs/`](/docs/) | 소개 사이트. `main`의 `/docs`에서 GitHub Pages로 게시 |
 | `README*.md` | 프로젝트 설명(4개 언어) |
 | `INSTALL*.md` | 설치 가이드(4개 언어) |
@@ -41,15 +40,15 @@ issue와 PR은 번체 중국어, 영어, 일본어, 한국어 중 어느 언어�
 
 ## 평가 다시 실행하기
 
-- 스킬 내용을 바꾼 뒤에는 Anthropic의 skill-creator 스킬로 `evals/evals.json`에 따라 "스킬 있음 vs 스킬 없음" 비교를 다시 실행해 성능이 떨어지지 않았는지 확인하고, `evals/BENCHMARK*.md`와 `evals/benchmark.json`을 업데이트하세요.
-- 새로 실수하기 쉬운 지점을 발견하면 `evals/evals.json`에 문제를 추가할 수 있습니다. 통과 여부를 하나씩 판정할 수 있는 체크 항목도 함께 적어 주세요.
-- 테스트 결과가 바뀌면 README의 "테스트 결과"와 사이트의 평가 수치도 업데이트하세요.
+- 스킬 내용을 바꾼 뒤에는 Anthropic의 skill-creator 스킬로 "스킬 있음 vs 스킬 없음" 비교(`evals/evals.json`과 `evals/` 아래의 문제 폴더)를 다시 실행해 성능이 떨어지지 않았는지 확인하고, `evals/BENCHMARK*.md`와 `evals/benchmark.json`을 업데이트하세요.
+- 새로 실수하기 쉬운 지점을 발견하면 skill-creator 형식으로 `evals/<문제 이름>/`에 문제를 추가하세요. 체크 항목은 하나에 파일 하나씩 두고, 모두 통과 여부를 하나씩 판정할 수 있어야 합니다.
+- 테스트 결과가 바뀌면 README의 "테스트 결과", README 상단의 평가 라운드 수 배지, 사이트의 평가 수치도 업데이트하세요.
 
 ## 사이트 수정하기
 
-- 빌드 단계가 없는 정적 사이트입니다. 브라우저에서 `docs/index.html`을 바로 열면 미리 볼 수 있고, 로컬 서버가 필요하면 저장소 루트에서 `bunx serve docs`를 실행하세요.
+- 빌드 단계가 없는 정적 사이트입니다. 브라우저에서 `docs/index.html`을 열면 미리 볼 수 있고, 저장소 루트에서 `bunx serve docs`를 실행해도 됩니다.
 - 번체 중국어 텍스트는 `docs/index.html`에 직접 들어 있고, 영어·일본어·한국어 텍스트는 `docs/assets/js/lang/{en,ja,ko}.js`에 `data-i18n` 키로 대응되어 있습니다. 스크립트가 만드는 번체 중국어 메시지는 `docs/assets/js/lang/zh.js`에 있습니다.
-- 사이트에도 테스트 결과, 문서 스냅샷 날짜, 각 섹션의 주요 수치가 실려 있으니 이 내용이 바뀌면 사이트도 함께 업데이트하세요.
+- 사이트에도 테스트 결과, 문서 동기화 날짜, 각 섹션의 주요 수치가 실려 있으니 바뀌면 함께 업데이트하세요. 공식 문서를 다시 동기화하면 README 상단의 "docs synced" 배지 날짜도 바꾸세요.
 - 사이트를 수정할 때 [ACCESSIBILITY.md](/.github/ACCESSIBILITY_ko.md)에 적힌 지원 항목이 후퇴하지 않게 해 주세요.
 
 ## 문서와 번역

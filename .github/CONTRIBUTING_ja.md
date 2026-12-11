@@ -22,8 +22,7 @@ issue や PR は繁体字中国語、英語、日本語、韓国語のどれで�
 |---|---|
 | [`threads-api/SKILL.md`](/threads-api/SKILL.md) | スキル本体。英語、全 14 節 |
 | [`threads-api/scripts/threads_client.py`](/threads-api/scripts/threads_client.py) | 参考クライアント。使い方は SKILL.md 第 14 節 |
-| [`evals/evals.json`](/evals/evals.json) | 評価問題とチェック項目 |
-| `evals/BENCHMARK*.md`、[`evals/benchmark.json`](/evals/benchmark.json) | 評価の概要（4 言語）と項目ごとの判定 |
+| [`evals/`](/evals/) | 評価：問題 1–13 は `evals.json`、問題 14 以降は 1 問につき 1 フォルダ（`prompt.md`、`case.yaml`、`graders/`）。`BENCHMARK*.md` は概要（4 言語）、`benchmark.json` は項目ごとの判定 |
 | [`docs/`](/docs/) | 紹介サイト。`main` の `/docs` から GitHub Pages に公開 |
 | `README*.md` | プロジェクトの説明（4 言語） |
 | `INSTALL*.md` | インストールガイド（4 言語） |
@@ -41,15 +40,15 @@ issue や PR は繁体字中国語、英語、日本語、韓国語のどれで�
 
 ## 評価を再実行する
 
-- スキルの内容を変えたら、Anthropic の skill-creator スキルで `evals/evals.json` に沿って「スキルあり vs スキルなし」の比較を再実行し、デグレしていないことを確認してから `evals/BENCHMARK*.md` と `evals/benchmark.json` を更新してください。
-- 間違えやすい新しいポイントを見つけたら、`evals/evals.json` に問題を追加できます。合否を 1 項目ずつ判定できるチェック項目も添えてください。
-- テスト結果が変わったら、README の「テスト結果」とサイト上の評価の数値も更新してください。
+- スキルの内容を変えたら、Anthropic の skill-creator スキルで「スキルあり vs スキルなし」の比較（`evals/evals.json` と `evals/` の下の問題フォルダ）を再実行し、デグレしていないことを確認してから `evals/BENCHMARK*.md` と `evals/benchmark.json` を更新してください。
+- 間違えやすい新しいポイントを見つけたら、skill-creator の形式で `evals/<問題名>/` に問題を追加してください。チェック項目は 1 項目につき 1 ファイルとし、どれも合否を 1 項目ずつ判定できるようにしてください。
+- テスト結果が変わったら、README の「テスト結果」、README 冒頭の評価ラウンド数のバッジ、サイト上の評価の数値も更新してください。
 
 ## サイトを修正する
 
-- ビルド手順のない静的サイトです。`docs/index.html` をブラウザで直接開けばプレビューできます。ローカルサーバーを使う場合は、リポジトリのルートで `bunx serve docs` を実行してください。
+- ビルド手順のない静的サイトです。`docs/index.html` をブラウザで開けばプレビューできます。リポジトリのルートで `bunx serve docs` を実行してもかまいません。
 - 繁体字中国語のテキストは `docs/index.html` に直接書かれています。英語・日本語・韓国語のテキストは `docs/assets/js/lang/{en,ja,ko}.js` にあり、`data-i18n` のキーで対応しています。スクリプトが生成する繁体字中国語のメッセージは `docs/assets/js/lang/zh.js` にあります。
-- サイトにもテスト結果、ドキュメントのスナップショット日、各節の主な数値を載せているので、これらが変わったらサイトも更新してください。
+- サイトにもテスト結果、ドキュメントの同期日、各節の主な数値を載せているので、変わったらサイトも更新してください。公式ドキュメントを同期し直したときは、README 冒頭の「docs synced」バッジの日付も変えてください。
 - サイトを修正するときは、[ACCESSIBILITY.md](/.github/ACCESSIBILITY_ja.md) に挙げた対応項目を後退させないでください。
 
 ## ドキュメントと翻訳
