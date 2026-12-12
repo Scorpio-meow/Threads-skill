@@ -66,7 +66,7 @@
           <summary class="icon-btn" aria-label="言語：日本語"><svg viewBox="0 0 20 20" aria-hidden="true"><circle cx="10" cy="10" r="7"/><path d="M3 10h14M10 3c2 2.2 2.8 4.5 2.8 7s-.8 4.8-2.8 7c-2-2.2-2.8-4.5-2.8-7S8 5.2 10 3z"/></svg></summary>
           <ul><li><a href="../" hreflang="zh-Hant-TW" lang="zh-Hant-TW">繁體中文</a></li><li><a href="../en/" hreflang="en" lang="en">English</a></li><li><a href="../ja/" hreflang="ja" lang="ja" aria-current="page">日本語</a></li><li><a href="../ko/" hreflang="ko" lang="ko">한국어</a></li></ul>
         </details>
-        <a class="btn btn--ghost btn--sm" href="https://github.com/Scorpio-meow/Threads-skill"><svg viewBox="0 0 16 16" aria-hidden="true"><path fill="currentColor" stroke="none" d="M8 0C3.58 0 0 3.58 0 8c0 3.54 2.29 6.53 5.47 7.59.4.07.55-.17.55-.38 0-.19-.01-.82-.01-1.49-2.01.37-2.53-.49-2.69-.94-.09-.23-.48-.94-.82-1.13-.28-.15-.68-.52-.01-.53.63-.01 1.08.58 1.23.82.72 1.21 1.87.87 2.33.66.07-.52.28-.87.51-1.07-1.78-.2-3.64-.89-3.64-3.95 0-.87.31-1.59.82-2.15-.08-.2-.36-1.02.08-2.12 0 0 .67-.21 2.2.82.64-.18 1.32-.27 2-.27.68 0 1.36.09 2 .27 1.53-1.04 2.2-.82 2.2-.82.44 1.1.16 1.92.08 2.12.51.56.82 1.27.82 2.15 0 3.07-1.87 3.75-3.65 3.95.29.25.54.73.54 1.48 0 1.07-.01 1.93-.01 2.2 0 .21.15.46.55.38A8.013 8.013 0 0 0 16 8c0-4.42-3.58-8-8-8z"/></svg><span>GitHub</span></a>
+        <a class="btn btn--ghost btn--sm" href="https://github.com/Scorpio-meow/Threads-skill" aria-label="GitHub"><svg viewBox="0 0 16 16" aria-hidden="true"><path fill="currentColor" stroke="none" d="M8 0C3.58 0 0 3.58 0 8c0 3.54 2.29 6.53 5.47 7.59.4.07.55-.17.55-.38 0-.19-.01-.82-.01-1.49-2.01.37-2.53-.49-2.69-.94-.09-.23-.48-.94-.82-1.13-.28-.15-.68-.52-.01-.53.63-.01 1.08.58 1.23.82.72 1.21 1.87.87 2.33.66.07-.52.28-.87.51-1.07-1.78-.2-3.64-.89-3.64-3.95 0-.87.31-1.59.82-2.15-.08-.2-.36-1.02.08-2.12 0 0 .67-.21 2.2.82.64-.18 1.32-.27 2-.27.68 0 1.36.09 2 .27 1.53-1.04 2.2-.82 2.2-.82.44 1.1.16 1.92.08 2.12.51.56.82 1.27.82 2.15 0 3.07-1.87 3.75-3.65 3.95.29.25.54.73.54 1.48 0 1.07-.01 1.93-.01 2.2 0 .21.15.46.55.38A8.013 8.013 0 0 0 16 8c0-4.42-3.58-8-8-8z"/></svg><span>GitHub</span></a>
         <details class="menu">
           <summary class="icon-btn" aria-label="メニュー"><svg viewBox="0 0 20 20" aria-hidden="true"><path class="i-open" d="M3.5 6h13M3.5 10h13M3.5 14h13"/><path class="i-close" d="M5 5l10 10M15 5L5 15"/></svg></summary>
           <nav aria-label="メイン"><ul><li><a href="#flow">流れ</a></li><li><a href="#jobs">使い方</a></li><li><a href="#evals">評価</a></li><li><a href="#safety">安全</a></li><li><a href="#install">インストール</a></li><li><a href="#faq">よくある質問</a></li></ul></nav>
@@ -219,7 +219,7 @@
         </header>
         <div class="lane"><div class="flow" data-flow>
           <div class="flow__tabs" role="tablist" aria-label="4 つのステップ" hidden><button class="flow__tab" type="button" role="tab" id="flow-tab-0" aria-controls="flow-step-0" aria-selected="true" tabindex="0"><span class="step__n" aria-hidden="true">1</span><span>アカウントを確認</span></button><button class="flow__tab" type="button" role="tab" id="flow-tab-1" aria-controls="flow-step-1" aria-selected="false" tabindex="-1"><span class="step__n" aria-hidden="true">2</span><span>パラメータを示して同意を待つ</span></button><button class="flow__tab" type="button" role="tab" id="flow-tab-2" aria-controls="flow-step-2" aria-selected="false" tabindex="-1"><span class="step__n" aria-hidden="true">3</span><span>ローカルでチェック</span></button><button class="flow__tab" type="button" role="tab" id="flow-tab-3" aria-controls="flow-step-3" aria-selected="false" tabindex="-1"><span class="step__n" aria-hidden="true">4</span><span>公開してリンクを報告</span></button></div>
-          <ol class="steps"><li class="step" id="flow-step-0">
+          <div class="steps"><div class="step" id="flow-step-0">
             <span class="step__n" aria-hidden="true">1</span>
             <h3>アカウントを確認</h3>
             <p>まず <code>GET /me</code> でトークンに対応するアカウントを調べ、今回どのアカウントで操作するかを伝えます。トークンは環境変数 <code>THREADS_ACCESS_TOKEN</code> か <code>.env</code> からだけ読みます。</p>
@@ -228,12 +228,12 @@
   &quot;id&quot;: &quot;1234567890123456&quot;,
   &quot;username&quot;: &quot;your_account&quot;
 }</code></pre></div>
-          </li><li class="step" id="flow-step-1">
+          </div><div class="step" id="flow-step-1">
             <span class="step__n" aria-hidden="true">2</span>
             <h3>パラメータを示して同意を待つ</h3>
             <p>返信の中に、アカウント、本文の全文、メディアの URL、各パラメータ、数えた文字数を並べ、あなたが明確に OK と言うのを待ちます。実現できない依頼は理由を説明し、いちばん近いやり方を示します。機能を勝手に外すことはしません。</p>
             <div class="step__demo"><p class="step__cap">送る内容をすべて示して、OK を待つ：</p><dl class="sheet"><div><dt>アカウント</dt><dd>@your_account</dd></div><div><dt>本文</dt><dd>土曜の朝、海で初めて三つ編みにしてみた。似合ってる？</dd></div><div><dt>種類</dt><dd>media_type = TEXT</dd></div><div><dt>アンケート</dt><dd>poll_attachment = {&quot;option_a&quot;:&quot;三つ編み&quot;,&quot;option_b&quot;:&quot;ダウンヘア&quot;}</dd></div><div><dt>文字数</dt><dd>26 / 500</dd></div></dl></div>
-          </li><li class="step" id="flow-step-2">
+          </div><div class="step" id="flow-step-2">
             <span class="step__n" aria-hidden="true">3</span>
             <h3>ローカルでチェック</h3>
             <p><code>threads_client.py check</code> が、API を呼び出す前に文字数、リンク数、機能の競合を調べます。エラーがあればそこで止まり、送信しません。</p>
@@ -246,7 +246,7 @@
   &quot;text_length&quot;: 26,
   &quot;links&quot;: []
 }</code></pre></div>
-          </li><li class="step" id="flow-step-3">
+          </div><div class="step" id="flow-step-3">
             <span class="step__n" aria-hidden="true">4</span>
             <h3>公開してリンクを報告</h3>
             <p>container を作成し、<code>FINISHED</code> になるのを待ってから公開し、最後に投稿 ID とパーマリンクを報告します。失敗したときは、むやみに再試行せず、まず container の状態を調べます。</p>
@@ -257,7 +257,7 @@
   &quot;id&quot;: &quot;17890000000000002&quot;,
   &quot;permalink&quot;: &quot;https://www.threads.com/@your_account/post/EXAMPLE123&quot;
 }</code></pre></div>
-          </li></ol>
+          </div></div>
         </div></div>
       </div>
     </section>
@@ -527,7 +527,7 @@ is_ghost_post=true</code></pre>
           </table>
           </div>
           <p class="chart__note">サンプルは少なめです。各問題・各設定とも 1 回しか実行しておらず、1 ラウンドは 1〜10 問で、問題もラウンドごとに違うため、ラウンド同士を単純には比べられません。ラウンド 5 のスキルなしの設定は Web で公式ドキュメントを調べられたため、差はほかのラウンドより小さくなっています。採点者も <code>claude-opus-5-5</code> で、回答には関わっていません。ラウンドの間には採点者の指摘をもとにスキルを修正しています。たとえばラウンド 3 は、修正後に同じ 4 問をもう一度実行したものです。</p>
-          <div class="tip" role="tooltip" data-tip-box></div>
+          <div class="tip" aria-hidden="true" data-tip-box></div>
         </figure>
         <p class="sec__more"><a href="https://github.com/Scorpio-meow/Threads-skill/blob/main/evals/BENCHMARK_ja.md">評価の概要をすべて見る</a></p></div>
       </div>

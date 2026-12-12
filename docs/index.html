@@ -66,7 +66,7 @@
           <summary class="icon-btn" aria-label="語言：繁體中文"><svg viewBox="0 0 20 20" aria-hidden="true"><circle cx="10" cy="10" r="7"/><path d="M3 10h14M10 3c2 2.2 2.8 4.5 2.8 7s-.8 4.8-2.8 7c-2-2.2-2.8-4.5-2.8-7S8 5.2 10 3z"/></svg></summary>
           <ul><li><a href="" hreflang="zh-Hant-TW" lang="zh-Hant-TW" aria-current="page">繁體中文</a></li><li><a href="en/" hreflang="en" lang="en">English</a></li><li><a href="ja/" hreflang="ja" lang="ja">日本語</a></li><li><a href="ko/" hreflang="ko" lang="ko">한국어</a></li></ul>
         </details>
-        <a class="btn btn--ghost btn--sm" href="https://github.com/Scorpio-meow/Threads-skill"><svg viewBox="0 0 16 16" aria-hidden="true"><path fill="currentColor" stroke="none" d="M8 0C3.58 0 0 3.58 0 8c0 3.54 2.29 6.53 5.47 7.59.4.07.55-.17.55-.38 0-.19-.01-.82-.01-1.49-2.01.37-2.53-.49-2.69-.94-.09-.23-.48-.94-.82-1.13-.28-.15-.68-.52-.01-.53.63-.01 1.08.58 1.23.82.72 1.21 1.87.87 2.33.66.07-.52.28-.87.51-1.07-1.78-.2-3.64-.89-3.64-3.95 0-.87.31-1.59.82-2.15-.08-.2-.36-1.02.08-2.12 0 0 .67-.21 2.2.82.64-.18 1.32-.27 2-.27.68 0 1.36.09 2 .27 1.53-1.04 2.2-.82 2.2-.82.44 1.1.16 1.92.08 2.12.51.56.82 1.27.82 2.15 0 3.07-1.87 3.75-3.65 3.95.29.25.54.73.54 1.48 0 1.07-.01 1.93-.01 2.2 0 .21.15.46.55.38A8.013 8.013 0 0 0 16 8c0-4.42-3.58-8-8-8z"/></svg><span>GitHub</span></a>
+        <a class="btn btn--ghost btn--sm" href="https://github.com/Scorpio-meow/Threads-skill" aria-label="GitHub"><svg viewBox="0 0 16 16" aria-hidden="true"><path fill="currentColor" stroke="none" d="M8 0C3.58 0 0 3.58 0 8c0 3.54 2.29 6.53 5.47 7.59.4.07.55-.17.55-.38 0-.19-.01-.82-.01-1.49-2.01.37-2.53-.49-2.69-.94-.09-.23-.48-.94-.82-1.13-.28-.15-.68-.52-.01-.53.63-.01 1.08.58 1.23.82.72 1.21 1.87.87 2.33.66.07-.52.28-.87.51-1.07-1.78-.2-3.64-.89-3.64-3.95 0-.87.31-1.59.82-2.15-.08-.2-.36-1.02.08-2.12 0 0 .67-.21 2.2.82.64-.18 1.32-.27 2-.27.68 0 1.36.09 2 .27 1.53-1.04 2.2-.82 2.2-.82.44 1.1.16 1.92.08 2.12.51.56.82 1.27.82 2.15 0 3.07-1.87 3.75-3.65 3.95.29.25.54.73.54 1.48 0 1.07-.01 1.93-.01 2.2 0 .21.15.46.55.38A8.013 8.013 0 0 0 16 8c0-4.42-3.58-8-8-8z"/></svg><span>GitHub</span></a>
         <details class="menu">
           <summary class="icon-btn" aria-label="選單"><svg viewBox="0 0 20 20" aria-hidden="true"><path class="i-open" d="M3.5 6h13M3.5 10h13M3.5 14h13"/><path class="i-close" d="M5 5l10 10M15 5L5 15"/></svg></summary>
           <nav aria-label="主要"><ul><li><a href="#flow">流程</a></li><li><a href="#jobs">用法</a></li><li><a href="#evals">評測</a></li><li><a href="#safety">安全</a></li><li><a href="#install">安裝</a></li><li><a href="#faq">常見問題</a></li></ul></nav>
@@ -219,7 +219,7 @@
         </header>
         <div class="lane"><div class="flow" data-flow>
           <div class="flow__tabs" role="tablist" aria-label="四個步驟" hidden><button class="flow__tab" type="button" role="tab" id="flow-tab-0" aria-controls="flow-step-0" aria-selected="true" tabindex="0"><span class="step__n" aria-hidden="true">1</span><span>確認<wbr>帳號</span></button><button class="flow__tab" type="button" role="tab" id="flow-tab-1" aria-controls="flow-step-1" aria-selected="false" tabindex="-1"><span class="step__n" aria-hidden="true">2</span><span>列出<wbr>參數，等<wbr>你<wbr>同意</span></button><button class="flow__tab" type="button" role="tab" id="flow-tab-2" aria-controls="flow-step-2" aria-selected="false" tabindex="-1"><span class="step__n" aria-hidden="true">3</span><span>本機<wbr>檢查</span></button><button class="flow__tab" type="button" role="tab" id="flow-tab-3" aria-controls="flow-step-3" aria-selected="false" tabindex="-1"><span class="step__n" aria-hidden="true">4</span><span>發佈<wbr>並<wbr>回報<wbr>連結</span></button></div>
-          <ol class="steps"><li class="step" id="flow-step-0">
+          <div class="steps"><div class="step" id="flow-step-0">
             <span class="step__n" aria-hidden="true">1</span>
             <h3>確認帳號</h3>
             <p>先用 <code>GET /me</code> 查出 token 對應的帳號，告訴你這次要用哪個帳號操作。token 只從環境變數 <code>THREADS_ACCESS_TOKEN</code> 或 <code>.env</code> 讀。</p>
@@ -228,12 +228,12 @@
   &quot;id&quot;: &quot;1234567890123456&quot;,
   &quot;username&quot;: &quot;your_account&quot;
 }</code></pre></div>
-          </li><li class="step" id="flow-step-1">
+          </div><div class="step" id="flow-step-1">
             <span class="step__n" aria-hidden="true">2</span>
             <h3>列出參數，等你同意</h3>
             <p>在回覆裡列出帳號、完整內文、媒體網址、每個參數和算好的字數，等你明確說好。做不到的要求會說明原因、給你最接近的做法，不會自己拿掉功能。</p>
             <div class="step__demo"><p class="step__cap">列出這次要送出的內容，等你說好：</p><dl class="sheet"><div><dt>帳號</dt><dd>@your_account</dd></div><div><dt>內文</dt><dd>週六早上的海邊，第一次綁辮子，好看嗎？</dd></div><div><dt>類型</dt><dd>media_type = TEXT</dd></div><div><dt>投票</dt><dd>poll_attachment = {&quot;option_a&quot;:&quot;辮子&quot;,&quot;option_b&quot;:&quot;放下來&quot;}</dd></div><div><dt>字數</dt><dd>19 / 500</dd></div></dl></div>
-          </li><li class="step" id="flow-step-2">
+          </div><div class="step" id="flow-step-2">
             <span class="step__n" aria-hidden="true">3</span>
             <h3>本機檢查</h3>
             <p><code>threads_client.py check</code> 在呼叫 API 前檢查字數、連結數和功能衝突，有錯誤就停下，不會送出。</p>
@@ -246,7 +246,7 @@
   &quot;text_length&quot;: 19,
   &quot;links&quot;: []
 }</code></pre></div>
-          </li><li class="step" id="flow-step-3">
+          </div><div class="step" id="flow-step-3">
             <span class="step__n" aria-hidden="true">4</span>
             <h3>發佈並回報連結</h3>
             <p>建立 container、等它變成 <code>FINISHED</code> 再發佈，最後回報貼文 ID 和永久連結。失敗時先查 container 的狀態，不會盲目重試。</p>
@@ -257,7 +257,7 @@
   &quot;id&quot;: &quot;17890000000000002&quot;,
   &quot;permalink&quot;: &quot;https://www.threads.com/@your_account/post/EXAMPLE123&quot;
 }</code></pre></div>
-          </li></ol>
+          </div></div>
         </div></div>
       </div>
     </section>
@@ -527,7 +527,7 @@ is_ghost_post=true</code></pre>
           </table>
           </div>
           <p class="chart__note">樣本很小：每題每種設定只跑一次，每輪 1–10 題，各輪的題目也不一樣，輪與輪之間不能直接比較。第 5 輪沒技能的設定可以上網查官方文件，所以差距比其他輪小。評分者也是 <code>claude-opus-5-5</code>，沒有參與作答。每輪之間會依評分意見修改技能，例如第 3 輪是改完後重跑同樣 4 題。</p>
-          <div class="tip" role="tooltip" data-tip-box></div>
+          <div class="tip" aria-hidden="true" data-tip-box></div>
         </figure>
         <p class="sec__more"><a href="https://github.com/Scorpio-meow/Threads-skill/blob/main/evals/BENCHMARK.md">看完整的評測摘要</a></p></div>
       </div>

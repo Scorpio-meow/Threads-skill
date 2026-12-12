@@ -30,6 +30,7 @@ Tested in December 2026 and rechecked after fixes:
 
 - **Hands-on**: Chrome 159 driven by Playwright on Windows 11. Window sizes 1440×900, 1280×800, 640×400, 390×844, 320×640 and 320×256; light and dark, including switching by hand; all four languages; Tab and Esc; text spacing settings applied; JavaScript turned off. Printing, reduced motion and forced colors (Windows high contrast) were checked with the browser's emulation.
 - **Contrast**: calculated from the color values in the CSS, not measured from on-screen pixels.
+- **Automated**: Lighthouse 13.7 scores all four language pages 100 on accessibility in both its mobile and desktop settings, and every audit in the agentic browsing category passes. Automated checks find only some problems and don't replace the hands-on testing above.
 - **Not yet tested**: screen readers (NVDA, JAWS, VoiceOver, TalkBack), physical mobile devices, actual printing, Firefox and Safari, and real browser zoom.
 
 ## Known limitations
@@ -44,4 +45,4 @@ Tested in December 2026 and rechecked after fixes:
 
 This project is maintained by one person, who will reply as soon as possible. Fixes will be reflected in this statement and recorded in [CHANGELOG.md](/CHANGELOG.md).
 
-Last updated: 2026-12-12
+Last updated: 2026-12-13

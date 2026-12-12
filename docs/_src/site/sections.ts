@@ -85,12 +85,12 @@ export function flow(c: Ctx) {
   ];
   return section(c, "flow", s, `<div class="flow" data-flow>
           <div class="flow__tabs" role="tablist" aria-label="${esc(s.tabsLabel)}" hidden>${s.steps.map(([title]: string[], i: number) => `<button class="flow__tab" type="button" role="tab" id="flow-tab-${i}" aria-controls="flow-step-${i}" aria-selected="${i === 0}" tabindex="${i === 0 ? 0 : -1}"><span class="step__n" aria-hidden="true">${i + 1}</span><span>${words(title, c.t.lang)}</span></button>`).join("")}</div>
-          <ol class="steps">${s.steps.map(([title, body]: string[], i: number) => `<li class="step" id="flow-step-${i}">
+          <div class="steps">${s.steps.map(([title, body]: string[], i: number) => `<div class="step" id="flow-step-${i}">
             <span class="step__n" aria-hidden="true">${i + 1}</span>
             <h3>${inline(title)}</h3>
             <p>${inline(body)}</p>
             <div class="step__demo"><p class="step__cap">${inline(s.demo[i])}</p>${demos[i]}</div>
-          </li>`).join("")}</ol>
+          </div>`).join("")}</div>
         </div>`);
 }
 
@@ -255,7 +255,7 @@ export function rounds(c: Ctx) {
           </table>
           </div>
           <p class="chart__note">${inline(c.fill(s.caveat, vars))}</p>
-          <div class="tip" role="tooltip" data-tip-box></div>
+          <div class="tip" aria-hidden="true" data-tip-box></div>
         </figure>
         <p class="sec__more"><a href="${blob(c, c.t.benchmark)}">${esc(s.source)}</a></p>`, "", vars);
 }

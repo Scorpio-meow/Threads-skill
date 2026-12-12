@@ -107,7 +107,7 @@ function header(c: Ctx) {
           <summary class="icon-btn" aria-label="${esc(c.fill(t.langCurrent, { name: current.name }))}">${ICON.globe}</summary>
           <ul>${langs}</ul>
         </details>
-        <a class="btn btn--ghost btn--sm" href="${data.repo}">${ICON.github}<span>GitHub</span></a>
+        <a class="btn btn--ghost btn--sm" href="${data.repo}" aria-label="GitHub">${ICON.github}<span>GitHub</span></a>
         <details class="menu">
           <summary class="icon-btn" aria-label="${esc(t.menu)}">${ICON.menu}</summary>
           <nav aria-label="${esc(t.navLabel)}"><ul>${t.nav.map(([href, label]: string[]) => `<li><a href="${href}">${esc(label)}</a></li>`).join("")}</ul></nav>

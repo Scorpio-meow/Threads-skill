@@ -66,7 +66,7 @@
           <summary class="icon-btn" aria-label="언어: 한국어"><svg viewBox="0 0 20 20" aria-hidden="true"><circle cx="10" cy="10" r="7"/><path d="M3 10h14M10 3c2 2.2 2.8 4.5 2.8 7s-.8 4.8-2.8 7c-2-2.2-2.8-4.5-2.8-7S8 5.2 10 3z"/></svg></summary>
           <ul><li><a href="../" hreflang="zh-Hant-TW" lang="zh-Hant-TW">繁體中文</a></li><li><a href="../en/" hreflang="en" lang="en">English</a></li><li><a href="../ja/" hreflang="ja" lang="ja">日本語</a></li><li><a href="../ko/" hreflang="ko" lang="ko" aria-current="page">한국어</a></li></ul>
         </details>
-        <a class="btn btn--ghost btn--sm" href="https://github.com/Scorpio-meow/Threads-skill"><svg viewBox="0 0 16 16" aria-hidden="true"><path fill="currentColor" stroke="none" d="M8 0C3.58 0 0 3.58 0 8c0 3.54 2.29 6.53 5.47 7.59.4.07.55-.17.55-.38 0-.19-.01-.82-.01-1.49-2.01.37-2.53-.49-2.69-.94-.09-.23-.48-.94-.82-1.13-.28-.15-.68-.52-.01-.53.63-.01 1.08.58 1.23.82.72 1.21 1.87.87 2.33.66.07-.52.28-.87.51-1.07-1.78-.2-3.64-.89-3.64-3.95 0-.87.31-1.59.82-2.15-.08-.2-.36-1.02.08-2.12 0 0 .67-.21 2.2.82.64-.18 1.32-.27 2-.27.68 0 1.36.09 2 .27 1.53-1.04 2.2-.82 2.2-.82.44 1.1.16 1.92.08 2.12.51.56.82 1.27.82 2.15 0 3.07-1.87 3.75-3.65 3.95.29.25.54.73.54 1.48 0 1.07-.01 1.93-.01 2.2 0 .21.15.46.55.38A8.013 8.013 0 0 0 16 8c0-4.42-3.58-8-8-8z"/></svg><span>GitHub</span></a>
+        <a class="btn btn--ghost btn--sm" href="https://github.com/Scorpio-meow/Threads-skill" aria-label="GitHub"><svg viewBox="0 0 16 16" aria-hidden="true"><path fill="currentColor" stroke="none" d="M8 0C3.58 0 0 3.58 0 8c0 3.54 2.29 6.53 5.47 7.59.4.07.55-.17.55-.38 0-.19-.01-.82-.01-1.49-2.01.37-2.53-.49-2.69-.94-.09-.23-.48-.94-.82-1.13-.28-.15-.68-.52-.01-.53.63-.01 1.08.58 1.23.82.72 1.21 1.87.87 2.33.66.07-.52.28-.87.51-1.07-1.78-.2-3.64-.89-3.64-3.95 0-.87.31-1.59.82-2.15-.08-.2-.36-1.02.08-2.12 0 0 .67-.21 2.2.82.64-.18 1.32-.27 2-.27.68 0 1.36.09 2 .27 1.53-1.04 2.2-.82 2.2-.82.44 1.1.16 1.92.08 2.12.51.56.82 1.27.82 2.15 0 3.07-1.87 3.75-3.65 3.95.29.25.54.73.54 1.48 0 1.07-.01 1.93-.01 2.2 0 .21.15.46.55.38A8.013 8.013 0 0 0 16 8c0-4.42-3.58-8-8-8z"/></svg><span>GitHub</span></a>
         <details class="menu">
           <summary class="icon-btn" aria-label="메뉴"><svg viewBox="0 0 20 20" aria-hidden="true"><path class="i-open" d="M3.5 6h13M3.5 10h13M3.5 14h13"/><path class="i-close" d="M5 5l10 10M15 5L5 15"/></svg></summary>
           <nav aria-label="주요"><ul><li><a href="#flow">흐름</a></li><li><a href="#jobs">활용</a></li><li><a href="#evals">평가</a></li><li><a href="#safety">안전</a></li><li><a href="#install">설치</a></li><li><a href="#faq">자주 묻는 질문</a></li></ul></nav>
@@ -219,7 +219,7 @@
         </header>
         <div class="lane"><div class="flow" data-flow>
           <div class="flow__tabs" role="tablist" aria-label="네 단계" hidden><button class="flow__tab" type="button" role="tab" id="flow-tab-0" aria-controls="flow-step-0" aria-selected="true" tabindex="0"><span class="step__n" aria-hidden="true">1</span><span>계정 확인</span></button><button class="flow__tab" type="button" role="tab" id="flow-tab-1" aria-controls="flow-step-1" aria-selected="false" tabindex="-1"><span class="step__n" aria-hidden="true">2</span><span>파라미터를 보여 주고 동의를 기다림</span></button><button class="flow__tab" type="button" role="tab" id="flow-tab-2" aria-controls="flow-step-2" aria-selected="false" tabindex="-1"><span class="step__n" aria-hidden="true">3</span><span>로컬 검사</span></button><button class="flow__tab" type="button" role="tab" id="flow-tab-3" aria-controls="flow-step-3" aria-selected="false" tabindex="-1"><span class="step__n" aria-hidden="true">4</span><span>게시하고 링크 보고</span></button></div>
-          <ol class="steps"><li class="step" id="flow-step-0">
+          <div class="steps"><div class="step" id="flow-step-0">
             <span class="step__n" aria-hidden="true">1</span>
             <h3>계정 확인</h3>
             <p>먼저 <code>GET /me</code>로 토큰에 해당하는 계정을 조회하고, 이번에 어느 계정으로 작업하는지 알려 줍니다. 토큰은 환경 변수 <code>THREADS_ACCESS_TOKEN</code> 또는 <code>.env</code>에서만 읽습니다.</p>
@@ -228,12 +228,12 @@
   &quot;id&quot;: &quot;1234567890123456&quot;,
   &quot;username&quot;: &quot;your_account&quot;
 }</code></pre></div>
-          </li><li class="step" id="flow-step-1">
+          </div><div class="step" id="flow-step-1">
             <span class="step__n" aria-hidden="true">2</span>
             <h3>파라미터를 보여 주고 동의를 기다림</h3>
             <p>답변에 계정, 본문 전체, 미디어 URL, 각 파라미터, 계산한 글자 수를 나열하고 사용자가 분명하게 좋다고 할 때까지 기다립니다. 할 수 없는 요청은 이유를 설명하고 가장 가까운 방법을 제시하며, 기능을 마음대로 빼지 않습니다.</p>
             <div class="step__demo"><p class="step__cap">보낼 내용을 모두 보여 주고 확인을 기다립니다:</p><dl class="sheet"><div><dt>계정</dt><dd>@your_account</dd></div><div><dt>본문</dt><dd>토요일 아침 바닷가, 처음으로 머리를 땋아 봤어요. 어때요?</dd></div><div><dt>유형</dt><dd>media_type = TEXT</dd></div><div><dt>투표</dt><dd>poll_attachment = {&quot;option_a&quot;:&quot;땋은 머리&quot;,&quot;option_b&quot;:&quot;푼 머리&quot;}</dd></div><div><dt>글자 수</dt><dd>33 / 500</dd></div></dl></div>
-          </li><li class="step" id="flow-step-2">
+          </div><div class="step" id="flow-step-2">
             <span class="step__n" aria-hidden="true">3</span>
             <h3>로컬 검사</h3>
             <p><code>threads_client.py check</code>가 API를 호출하기 전에 글자 수, 링크 수, 기능 충돌을 검사합니다. 오류가 있으면 멈추고 보내지 않습니다.</p>
@@ -246,7 +246,7 @@
   &quot;text_length&quot;: 33,
   &quot;links&quot;: []
 }</code></pre></div>
-          </li><li class="step" id="flow-step-3">
+          </div><div class="step" id="flow-step-3">
             <span class="step__n" aria-hidden="true">4</span>
             <h3>게시하고 링크 보고</h3>
             <p>container를 만들고 <code>FINISHED</code>가 될 때까지 기다렸다가 게시하며, 마지막으로 게시물 ID와 퍼머링크를 보고합니다. 실패하면 무작정 재시도하지 않고 먼저 container 상태를 조회합니다.</p>
@@ -257,7 +257,7 @@
   &quot;id&quot;: &quot;17890000000000002&quot;,
   &quot;permalink&quot;: &quot;https://www.threads.com/@your_account/post/EXAMPLE123&quot;
 }</code></pre></div>
-          </li></ol>
+          </div></div>
         </div></div>
       </div>
     </section>
@@ -527,7 +527,7 @@ is_ghost_post=true</code></pre>
           </table>
           </div>
           <p class="chart__note">표본이 작습니다. 문제마다 설정별로 한 번씩만 실행했고, 한 라운드는 1–10문제이며, 문제도 라운드마다 달라서 라운드끼리 직접 비교할 수 없습니다. 5라운드의 스킬 없음 설정은 웹에서 공식 문서를 찾아볼 수 있었기 때문에 다른 라운드보다 차이가 작습니다. 채점 모델도 <code>claude-opus-5-5</code>입니다. 채점자는 답변에 참여하지 않았습니다. 라운드 사이에는 채점 의견을 바탕으로 스킬을 고쳤습니다. 예를 들어 3라운드는 수정한 뒤 같은 4문제를 다시 실행한 것입니다.</p>
-          <div class="tip" role="tooltip" data-tip-box></div>
+          <div class="tip" aria-hidden="true" data-tip-box></div>
         </figure>
         <p class="sec__more"><a href="https://github.com/Scorpio-meow/Threads-skill/blob/main/evals/BENCHMARK_ko.md">평가 요약 전체 보기</a></p></div>
       </div>

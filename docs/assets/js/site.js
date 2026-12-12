@@ -445,7 +445,6 @@ function setupFlow(box) {
   const panels = tabs.map((t) => document.getElementById(t.getAttribute("aria-controls")));
   box.classList.add("is-tabs");
   list.hidden = false;
-  box.querySelector(".steps").setAttribute("role", "presentation");
   const findable = "onbeforematch" in document.body;
   panels.forEach((p, i) => {
     p.setAttribute("role", "tabpanel");
