@@ -83,6 +83,12 @@
     "mediaId": "17890000000000002",
     "shortcode": "EXAMPLE123"
   },
+  "fonts": {
+    "preload": [
+      "assets/fonts/geist-latin.woff2",
+      "assets/fonts/geist-mono-latin.woff2"
+    ]
+  },
   "audio": {
     "bgm": "assets/audio/bgm.mp3",
     "meow": "assets/audio/meow.mp3"
@@ -123,10 +129,6 @@
     "geist": [
       "Geist",
       "assets/fonts/OFL-Geist.txt"
-    ],
-    "noto": [
-      "Noto Sans TC",
-      "assets/fonts/OFL-NotoSansTC.txt"
     ],
     "bsb": [
       "BigSoundBank",

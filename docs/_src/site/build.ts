@@ -1,8 +1,7 @@
-import { readFileSync, writeFileSync, mkdirSync, mkdtempSync, rmSync } from "node:fs";
+import { readFileSync, writeFileSync, mkdirSync, mkdtempSync, rmSync, existsSync } from "node:fs";
 import { tmpdir } from "node:os";
 import path from "node:path";
 import { spawnSync } from "node:child_process";
-import subsetFont from "subset-font";
 import { page, notFound, type Ctx } from "./page.ts";
 import { check as jsCheck, links as jsLinks } from "../../assets/js/client.js";
 
@@ -10,11 +9,11 @@ const here = import.meta.dir;
 const repo = path.resolve(here, "../../..");
 const docs = path.join(repo, "docs");
 const python = process.env.PYTHON;
-const notoSource = process.env.NOTO_SANS_TC;
 if (!python) throw Error("Set PYTHON to a Python 3.8+ executable; the build runs threads_client.py check.");
-if (!notoSource) throw Error("Set NOTO_SANS_TC to the Noto Sans TC variable font (NotoSansTC[wght].ttf).");
 
 const data = JSON.parse(readFileSync(path.join(here, "data.json"), "utf8"));
+const missingFonts = (data.fonts.preload as string[]).filter((f) => !existsSync(path.join(docs, f)));
+if (missingFonts.length) throw Error(`data.json fonts.preload lists files that are not in docs/: ${missingFonts.join(", ")}`);
 const skill = readFileSync(path.join(repo, "threads-api/SKILL.md"), "utf8");
 const version = skill.match(/^\s+version:\s*"([^"]+)"/m)?.[1];
 const synced = skill.match(/synced (\d{4}-\d{2}-\d{2})/)?.[1];
@@ -133,7 +132,7 @@ const fill = (s: string, vars: Record<string, string | number>) => s.replace(/\{
   return String(vars[k]);
 });
 
-const pages: { file: string; html: string; lang: string }[] = [];
+const pages: { file: string }[] = [];
 for (const code of data.languages as string[]) {
   const t = STRINGS[code];
   const spec = { media_type: "TEXT", text: t.replay.postText, poll_attachment: { option_a: t.replay.poll[0], option_b: t.replay.poll[1] } };
@@ -163,6 +162,7 @@ for (const code of data.languages as string[]) {
     install: installCommand(t.readme),
     spec, checkOut, textLength: checked.text_length,
     alternates: (data.languages as string[]).map((c) => ({ code: c, lang: STRINGS[c].lang, name: STRINGS[c].langName, dir: STRINGS[c].dir })),
+    preloadFonts: data.fonts.preload,
     video: videoInfo,
     checker: { spec: ckSpec, errors: ckErr, warnings: ckWarn, textLength: ckPy.text_length, linkCount: ckPy.links.length, out: ckOut },
     ghost: { spec: ghostSpec, checkOut: ghostOut, textLength: ghostChecked.text_length },
@@ -180,19 +180,10 @@ for (const code of data.languages as string[]) {
   mkdirSync(path.dirname(out), { recursive: true });
   const html = page(ctx);
   writeFileSync(out, html);
-  pages.push({ file: out, html, lang: t.lang });
+  pages.push({ file: out });
 }
 rmSync(work, { recursive: true, force: true });
 const ordered = (data.languages as string[]).map((code) => ({ t: STRINGS[code] }));
 writeFileSync(path.join(docs, "404.html"), notFound(data, ordered));
 
-const textOf = (html: string) => html.replace(/<script[\s\S]*?<\/script>|<style[\s\S]*?<\/style>/g, "").replace(/<[^>]+>/g, " ")
-  .replace(/&lt;/g, "<").replace(/&gt;/g, ">").replace(/&quot;/g, '"').replace(/&#39;/g, "'").replace(/&amp;/g, "&");
-const zhText = pages.filter((p) => p.lang.startsWith("zh")).map((p) => textOf(p.html)).join("") + readFileSync(path.join(here, "strings", "zh.json"), "utf8");
-const ascii = Array.from({ length: 0x7f - 0x20 }, (_, i) => String.fromCharCode(0x20 + i)).join("");
-const isEmoji = (ch: string) => { const cp = ch.codePointAt(0)!; return (cp >= 0x2600 && cp <= 0x27bf) || cp >= 0x1f000 || cp === 0xfe0f || cp === 0x200d; };
-const chars = Array.from(new Set(Array.from(zhText + ascii + "，。、：；？！「」『』（）／…—"))).filter((ch) => !isEmoji(ch)).join("");
-const font = await subsetFont(readFileSync(notoSource), chars, { targetFormat: "woff2", variationAxes: { wght: { min: 400, max: 900 } } });
-writeFileSync(path.join(docs, "assets/fonts/noto-sans-tc.woff2"), font);
 console.log(pages.map((p) => path.relative(repo, p.file)).join("\n"));
-console.log(`noto-sans-tc.woff2: ${chars.length} chars, ${font.length} bytes`);

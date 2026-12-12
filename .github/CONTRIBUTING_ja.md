@@ -47,7 +47,7 @@ issue や PR は繁体字中国語、英語、日本語、韓国語のどれで�
 ## サイトを修正する
 
 - 4 言語のページ（`docs/index.html`、`docs/en/`、`docs/ja/`、`docs/ko/`）は [`docs/_src`](/docs/_src/) のビルドスクリプトが生成します。これらの HTML は直接編集しないでください。テンプレートやテキストを変えたら、`docs/_src` で `bun install` のあと `bun run build` を実行し、生成されたファイルも一緒にコミットしてください。
-- ビルドには環境変数が 2 つ必要です。`PYTHON` は `threads_client.py check` を実行する Python 3.8 以上のインタープリター、`NOTO_SANS_TC` は Noto Sans TC のフォントファイルのパスです。ビルド時にページで使う文字だけのサブセットを作り、`docs/assets/fonts/noto-sans-tc.woff2` に出力します。
+- ビルドには環境変数 `PYTHON` が必要です。`threads_client.py check` を実行する Python 3.8 以上のインタープリターを指定します。
 - テキストは `docs/_src/site/strings/{zh,en,ja,ko}.json`、レイアウトは `docs/_src/site/page.ts` と `sections.ts`、スタイルとスクリプトは `docs/assets/css/site.css` と `docs/assets/js/site.js` にあります。4 つの言語ファイルのキーは一致している必要があり、過不足があるとビルドが失敗します。
 - バージョン、ドキュメントの同期日、評価結果、ラウンドごとの合格率、インストールコマンドは、ビルド時に SKILL.md、CHANGELOG.md、`evals/benchmark.json`、`evals/BENCHMARK*.md`、README から読み込みます。これらのファイルが変わったらビルドし直してください。「最近の更新」の箇条書きは手書きで、バージョンは CHANGELOG の最新版と同じでなければならず、違うとビルドが失敗します。公式ドキュメントを同期し直したときは、README 冒頭の「docs synced」バッジの日付も変えてください。
 - ヒーローの会話に出るチェック結果は、ビルド時に実際に `threads_client.py check` を実行して得たものです。送信前チェックの初期内容も Python と JS の両方でチェックし、結果が違うとビルドが失敗します。

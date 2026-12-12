@@ -47,7 +47,7 @@ issue와 PR은 번체 중국어, 영어, 일본어, 한국어 중 어느 언어�
 ## 사이트 수정하기
 
 - 네 언어의 페이지(`docs/index.html`, `docs/en/`, `docs/ja/`, `docs/ko/`)는 [`docs/_src`](/docs/_src/)의 빌드 스크립트가 만듭니다. 이 HTML은 직접 고치지 마세요. 템플릿이나 텍스트를 바꾼 뒤 `docs/_src`에서 `bun install`, 이어서 `bun run build`를 실행하고, 생성된 파일도 함께 커밋하세요.
-- 빌드에는 환경 변수 두 개가 필요합니다. `PYTHON`은 `threads_client.py check`를 실행할 Python 3.8 이상 인터프리터이고, `NOTO_SANS_TC`는 Noto Sans TC 글꼴 파일 경로입니다. 빌드할 때 페이지에 쓰인 글자만 서브셋으로 만들어 `docs/assets/fonts/noto-sans-tc.woff2`에 저장합니다.
+- 빌드에는 환경 변수 `PYTHON`이 필요합니다. `threads_client.py check`를 실행할 Python 3.8 이상 인터프리터입니다.
 - 텍스트는 `docs/_src/site/strings/{zh,en,ja,ko}.json`, 레이아웃은 `docs/_src/site/page.ts`와 `sections.ts`, 스타일과 스크립트는 `docs/assets/css/site.css`와 `docs/assets/js/site.js`에 있습니다. 네 언어 파일의 키는 같아야 하며, 빠지거나 남는 키가 있으면 빌드가 실패합니다.
 - 버전, 문서 동기화 날짜, 평가 결과, 라운드별 통과율, 설치 명령은 빌드할 때 SKILL.md, CHANGELOG.md, `evals/benchmark.json`, `evals/BENCHMARK*.md`, README에서 읽어 옵니다. 이 파일들이 바뀌면 다시 빌드하세요. "최근 업데이트" 목록은 직접 쓰며, 버전은 CHANGELOG의 최신 버전과 같아야 합니다. 다르면 빌드가 실패합니다. 공식 문서를 다시 동기화하면 README 상단의 "docs synced" 배지 날짜도 바꾸세요.
 - 첫 화면 대화의 검사 결과는 빌드할 때 실제로 `threads_client.py check`를 실행해 얻은 것입니다. 보내기 전 검사의 기본 내용도 Python과 JS로 각각 검사하며, 결과가 다르면 빌드가 실패합니다.

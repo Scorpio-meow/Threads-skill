@@ -13,6 +13,7 @@ export type Ctx = {
   checkOut: string;
   textLength: number;
   alternates: { code: string; lang: string; name: string; dir: string }[];
+  preloadFonts: string[];
   video: { seconds: number; width: number; height: number };
   checker: { spec: any; errors: any[]; warnings: any[]; textLength: number; linkCount: number; out: string };
   ghost: { spec: any; checkOut: string; textLength: number };
@@ -66,7 +67,7 @@ function head(c: Ctx) {
   <link rel="icon" href="${root}assets/img/favicon-32.png" sizes="32x32" type="image/png">
   <link rel="icon" href="${root}assets/img/favicon.svg" type="image/svg+xml">
   <link rel="apple-touch-icon" href="${root}assets/img/apple-touch-icon.png">
-  <link rel="preload" href="${root}assets/fonts/geist-latin.woff2" as="font" type="font/woff2" crossorigin>
+  ${c.preloadFonts.map((f) => `<link rel="preload" href="${root}${f}" as="font" type="font/woff2" crossorigin>`).join("\n  ")}
   <link rel="stylesheet" href="${root}assets/css/site.css">
   <script>(()=>{const r=document.documentElement;r.classList.replace("no-js","js");try{const s=localStorage.getItem("tas:theme");if(s==="light"||s==="dark")r.dataset.theme=s;if(localStorage.getItem("tas:motion")==="still")r.dataset.motion="still"}catch{}})()</script>
   <script type="module" src="${root}assets/js/site.js"></script>

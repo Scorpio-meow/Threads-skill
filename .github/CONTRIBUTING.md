@@ -47,7 +47,7 @@ issue 和 PR 用繁中、英文、日文、韓文都可以。不論在哪裡發�
 ## 修改網站
 
 - 四個語言的頁面（`docs/index.html`、`docs/en/`、`docs/ja/`、`docs/ko/`）都由 [`docs/_src`](/docs/_src/) 的建置腳本產生，不要直接改這些 HTML。改完樣板或文字後，在 `docs/_src` 執行 `bun install`，再執行 `bun run build`，把產生的檔案一起 commit。
-- 建置需要兩個環境變數：`PYTHON` 是用來執行 `threads_client.py check` 的 Python 3.8 以上直譯器；`NOTO_SANS_TC` 是 Noto Sans TC 字型檔的路徑，建置時會依頁面用到的字做成子集，輸出到 `docs/assets/fonts/noto-sans-tc.woff2`。
+- 建置需要環境變數 `PYTHON`，也就是用來執行 `threads_client.py check` 的 Python 3.8 以上直譯器。
 - 文字在 `docs/_src/site/strings/{zh,en,ja,ko}.json`，版面在 `docs/_src/site/page.ts` 和 `sections.ts`，樣式和腳本在 `docs/assets/css/site.css`、`docs/assets/js/site.js`。四個語言檔的 key 必須一致，少了或多了都會讓建置失敗。
 - 版本、文件同步日期、評測結果、各輪通過率和安裝指令都在建置時從 SKILL.md、CHANGELOG.md、`evals/benchmark.json`、`evals/BENCHMARK*.md` 和 README 讀出，這些檔案變了就重新建置。「最近更新」的條列是手寫的，版本號要和 CHANGELOG 最新一版相同，不同時建置會失敗。重新同步官方文件時，README 開頭的「docs synced」徽章也要改日期。
 - 首屏對話裡的檢查結果是建置時實際執行 `threads_client.py check` 得到的，送出前檢查的預設內容也會用 Python 和 JS 各檢查一次，結果不同時建置會失敗。

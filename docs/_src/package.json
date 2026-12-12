@@ -13,7 +13,6 @@
     "fontkit": "3.0.0",
     "playwright-core": "1.66.0",
     "potrace": "2.1.8",
-    "sharp": "0.35.6",
-    "subset-font": "2.10.0"
+    "sharp": "0.35.6"
   }
 }

@@ -16,14 +16,6 @@
   unicode-range: U+0000-00FF, U+0131, U+0152-0153, U+02BB-02BC, U+02C6, U+02DA, U+02DC, U+0304, U+0308, U+0329, U+2000-206F, U+20AC, U+2122, U+2191, U+2193, U+2212, U+2215, U+FEFF, U+FFFD;
 }
 
-@font-face {
-  font-family: "Noto Sans TC Web";
-  font-style: normal;
-  font-weight: 400 900;
-  font-display: swap;
-  src: url("../fonts/noto-sans-tc.woff2") format("woff2");
-}
-
 :root {
   color-scheme: light;
   --bg: #f5f4f0;
@@ -56,11 +48,10 @@
   --chart-with: var(--ink);
   --chart-without: #8e8c96;
   --shadow-frame: 0 0 0 1px rgb(23 22 28 / 0.08), 0 2px 4px rgb(23 22 28 / 0.04), 0 48px 96px -48px rgb(23 22 28 / 0.4);
-  --cjk: "Noto Sans TC Web", "Noto Sans TC", "PingFang TC", "Microsoft JhengHei";
-  --cjk-input: "Microsoft JhengHei", "PingFang TC", "Noto Sans TC";
+  --cjk: "PingFang TC", "Microsoft JhengHei", "Noto Sans TC";
   --emoji: "Apple Color Emoji", "Segoe UI Emoji", "Noto Color Emoji";
-  --font: "Geist", var(--emoji), var(--cjk), system-ui, sans-serif;
-  --mono: "Geist Mono", ui-monospace, "Cascadia Mono", Consolas, var(--emoji), var(--cjk), monospace;
+  --font: "Geist", var(--cjk), system-ui, var(--emoji), sans-serif;
+  --mono: "Geist Mono", ui-monospace, "Cascadia Mono", Consolas, var(--cjk), var(--emoji), monospace;
   --ease-out: cubic-bezier(0.16, 1, 0.3, 1);
   --nav-h: 64px;
   --gutter: max(clamp(16px, 4vw, 40px), env(safe-area-inset-left), env(safe-area-inset-right));
@@ -72,12 +63,10 @@
 
 :root:lang(ja) {
   --cjk: "Hiragino Sans", "Hiragino Kaku Gothic ProN", "Yu Gothic UI", "Meiryo";
-  --cjk-input: var(--cjk);
 }
 
 :root:lang(ko) {
   --cjk: "Apple SD Gothic Neo", "Malgun Gothic", "Noto Sans KR";
-  --cjk-input: var(--cjk);
 }
 
 @media (prefers-color-scheme: dark) {
@@ -1731,9 +1720,14 @@ h3 {
   font-size: 0.9375rem;
 }
 
+.ck input[type="text"],
+.ck input[type="url"],
+.ck textarea {
+  font-family: "Geist", var(--emoji), var(--cjk), system-ui, sans-serif;
+}
+
 .ck textarea {
   resize: vertical;
-  font-family: "Geist", var(--emoji), var(--cjk-input), system-ui, sans-serif;
   line-height: 1.7;
 }
 

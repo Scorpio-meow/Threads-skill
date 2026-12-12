@@ -38,6 +38,12 @@ for (const [lang, dir] of Object.entries(dirs)) {
     expect(mark).toMatch(/<span style="--h:[\d.]+" data-l="."><b class="markbar__cat" data-foot-cat><img class="on-light"[^>]*><img class="on-dark"[^>]*><\/b><\/span>$/);
     expect(mark.match(/data-foot-cat/g)?.length).toBe(1);
   });
+  test(`${lang}: every font the first screen needs is preloaded`, () => {
+    const want = data.fonts.preload;
+    const root = "../".repeat(dir.split("/").filter(Boolean).length);
+    const got = [...html.matchAll(/<link rel="preload" href="([^"]+)" as="font" type="font\/woff2" crossorigin>/g)].map((m) => m[1]);
+    expect(got).toEqual(want.map((f: string) => root + f));
+  });
   test(`${lang}: the two halves of the h1 are separate words`, () => {
     expect(html).toMatch(/<h1 class="hero__title"><span>[\s\S]*?<\/span> <span class="accent">/);
   });
