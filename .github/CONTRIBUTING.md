@@ -23,7 +23,7 @@ issue 和 PR 用繁中、英文、日文、韓文都可以。不論在哪裡發�
 | [`threads-api/SKILL.md`](/threads-api/SKILL.md) | 技能本體，英文，共 14 節 |
 | [`threads-api/scripts/threads_client.py`](/threads-api/scripts/threads_client.py) | 參考用戶端，用法寫在 SKILL.md 第 14 節 |
 | [`evals/`](/evals/) | 評測：第 1–13 題在 `evals.json`，第 14 題起每題一個資料夾（`prompt.md`、`case.yaml`、`graders/`）；`BENCHMARK*.md` 是摘要（四語），`benchmark.json` 是逐條判定 |
-| [`docs/`](/docs/) | 介紹網站，GitHub Pages 從 `main` 的 `/docs` 發佈 |
+| [`docs/`](/docs/) | 介紹網站，由 [`.github/workflows/pages.yml`](/.github/workflows/pages.yml) 部署到 GitHub Pages（不含 `docs/_src`）；`sitemap.xml` 在部署時產生，不放進 repo |
 | `README*.md` | 專案說明（四語） |
 | `INSTALL*.md` | 安裝指南（四語） |
 | [`CHANGELOG.md`](/CHANGELOG.md) | 變更記錄（只有繁中） |
@@ -35,7 +35,7 @@ issue 和 PR 用繁中、英文、日文、韓文都可以。不論在哪裡發�
 - 出自官方文件的內容照原意寫。文件沒寫、屬於工程經驗的建議標成 *(practice)*；文件沒寫、實際測試得到的行為標成 *(observed)*，並寫上觀察的年月。
 - 官方文件互相矛盾或沒說清楚時，照實寫出來，不要自行假設。
 - 參考用戶端 `threads-api/scripts/threads_client.py` 只用 Python 標準函式庫，要能在 Python 3.8 以上執行。改了它的指令或 spec 格式，第 14 節的用法也要一起改。
-- 網站的「送出前先檢查」是 `threads_client.py` 裡 `check()` 的 JS 移植版（[`docs/assets/js/client.js`](/docs/assets/js/client.js)）。改了 `check()` 要一起改 JS 版，並確認兩邊對同一組 spec 給出一樣的錯誤、警告、字數和連結數。
+- 網站的「送出前先檢查」是 `threads_client.py` 裡 `check()` 的 JS 移植版（[`docs/assets/js/client.js`](/docs/assets/js/client.js)）。改了 `check()` 要一起改 JS 版，再到 `docs/_src` 設好 `PYTHON`（Python 3.8 以上的直譯器）後執行 `bun run test`，確認兩邊對同一組 spec 給出一樣的錯誤、警告、字數和連結數；新的檢查請在 [`check-parity.test.ts`](/docs/_src/test/check-parity.test.ts) 補上案例。
 - 改了技能內容（包括 `scripts/`）就調高 SKILL.md 前置資料的 `metadata.version`（例如 1.1 → 1.2），變更記錄和 Agensi 都用同一個版本號。
 
 ## 重跑評測
@@ -46,9 +46,13 @@ issue 和 PR 用繁中、英文、日文、韓文都可以。不論在哪裡發�
 
 ## 修改網站
 
-- 純靜態網站，沒有建置步驟。用瀏覽器開 `docs/index.html` 就能預覽，或在 repo 根目錄執行 `bunx serve docs`。
-- 繁中文字直接寫在 `docs/index.html`；英、日、韓文在 `docs/assets/js/lang/{en,ja,ko}.js`，用 `data-i18n` 的 key 對應。腳本產生的繁中訊息在 `docs/assets/js/lang/zh.js`。
-- 網站也列了測試結果、文件同步日期和各節的重點數字，改了要一起更新。重新同步官方文件時，README 開頭的「docs synced」徽章也要改日期。
+- 四個語言的頁面（`docs/index.html`、`docs/en/`、`docs/ja/`、`docs/ko/`）都由 [`docs/_src`](/docs/_src/) 的建置腳本產生，不要直接改這些 HTML。改完樣板或文字後，在 `docs/_src` 執行 `bun install`，再執行 `bun run build`，把產生的檔案一起 commit。
+- 建置需要兩個環境變數：`PYTHON` 是用來執行 `threads_client.py check` 的 Python 3.8 以上直譯器；`NOTO_SANS_TC` 是 Noto Sans TC 字型檔的路徑，建置時會依頁面用到的字做成子集，輸出到 `docs/assets/fonts/noto-sans-tc.woff2`。
+- 文字在 `docs/_src/site/strings/{zh,en,ja,ko}.json`，版面在 `docs/_src/site/page.ts` 和 `sections.ts`，樣式和腳本在 `docs/assets/css/site.css`、`docs/assets/js/site.js`。四個語言檔的 key 必須一致，少了或多了都會讓建置失敗。
+- 版本、文件同步日期、評測結果、各輪通過率和安裝指令都在建置時從 SKILL.md、CHANGELOG.md、`evals/benchmark.json`、`evals/BENCHMARK*.md` 和 README 讀出，這些檔案變了就重新建置。「最近更新」的條列是手寫的，版本號要和 CHANGELOG 最新一版相同，不同時建置會失敗。重新同步官方文件時，README 開頭的「docs synced」徽章也要改日期。
+- 首屏對話裡的檢查結果是建置時實際執行 `threads_client.py check` 得到的，送出前檢查的預設內容也會用 Python 和 JS 各檢查一次，結果不同時建置會失敗。
+- 分享用的 OG 圖用 `CHROME_PATH=<Chrome 或 Chromium 執行檔> bun run og` 產生；Logo 和 favicon 用 `bun run logo` 產生。
+- 預覽：在 repo 根目錄執行 `bunx serve docs`。
 - 修改網站時，不要讓 [ACCESSIBILITY.md](/.github/ACCESSIBILITY.md) 列出的支援項目退步。
 
 ## 文件與翻譯

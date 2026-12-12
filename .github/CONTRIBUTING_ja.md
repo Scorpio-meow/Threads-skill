@@ -23,7 +23,7 @@ issue や PR は繁体字中国語、英語、日本語、韓国語のどれで�
 | [`threads-api/SKILL.md`](/threads-api/SKILL.md) | スキル本体。英語、全 14 節 |
 | [`threads-api/scripts/threads_client.py`](/threads-api/scripts/threads_client.py) | 参考クライアント。使い方は SKILL.md 第 14 節 |
 | [`evals/`](/evals/) | 評価：問題 1–13 は `evals.json`、問題 14 以降は 1 問につき 1 フォルダ（`prompt.md`、`case.yaml`、`graders/`）。`BENCHMARK*.md` は概要（4 言語）、`benchmark.json` は項目ごとの判定 |
-| [`docs/`](/docs/) | 紹介サイト。`main` の `/docs` から GitHub Pages に公開 |
+| [`docs/`](/docs/) | 紹介サイト。[`.github/workflows/pages.yml`](/.github/workflows/pages.yml) が GitHub Pages にデプロイ（`docs/_src` は含めない）。`sitemap.xml` はデプロイ時に生成し、リポジトリには置かない |
 | `README*.md` | プロジェクトの説明（4 言語） |
 | `INSTALL*.md` | インストールガイド（4 言語） |
 | [`CHANGELOG.md`](/CHANGELOG.md) | 変更履歴（繁体字中国語のみ） |
@@ -35,7 +35,7 @@ issue や PR は繁体字中国語、英語、日本語、韓国語のどれで�
 - 公式ドキュメントに基づく内容は原文の意図どおりに書いてください。ドキュメントにないエンジニアリング上の経験則には *(practice)* を、ドキュメントにないが実際のテストで確認した動作には *(observed)* を付け、確認した年月も書いてください。
 - 公式ドキュメント同士が矛盾している場合やはっきりしない場合は、推測で埋めずにそのまま書いてください。
 - 参考クライアント `threads-api/scripts/threads_client.py` は Python 標準ライブラリだけを使い、Python 3.8 以上で動く必要があります。コマンドや spec の形式を変えたら、第 14 節の使い方も合わせて直してください。
-- サイトの「送信する前にチェック」は `threads_client.py` の `check()` を JS に移植したもの（[`docs/assets/js/client.js`](/docs/assets/js/client.js)）です。`check()` を変えたら JS 版も合わせて修正し、同じ spec に対してエラー、警告、文字数、リンク数が両方で一致することを確認してください。
+- サイトの「送信する前にチェック」は `threads_client.py` の `check()` を JS に移植したもの（[`docs/assets/js/client.js`](/docs/assets/js/client.js)）です。`check()` を変えたら JS 版も合わせて修正し、`docs/_src` で `PYTHON`（Python 3.8 以上のインタープリター）を設定して `bun run test` を実行し、同じ spec に対してエラー、警告、文字数、リンク数が両方で一致することを確認してください。新しいチェックのケースは [`check-parity.test.ts`](/docs/_src/test/check-parity.test.ts) に追加してください。
 - スキルの内容（`scripts/` を含む）を変えたら、SKILL.md のフロントマターにある `metadata.version` を上げてください（例：1.1 → 1.2）。変更履歴と Agensi でも同じ番号を使います。
 
 ## 評価を再実行する
@@ -46,9 +46,13 @@ issue や PR は繁体字中国語、英語、日本語、韓国語のどれで�
 
 ## サイトを修正する
 
-- ビルド手順のない静的サイトです。`docs/index.html` をブラウザで開けばプレビューできます。リポジトリのルートで `bunx serve docs` を実行してもかまいません。
-- 繁体字中国語のテキストは `docs/index.html` に直接書かれています。英語・日本語・韓国語のテキストは `docs/assets/js/lang/{en,ja,ko}.js` にあり、`data-i18n` のキーで対応しています。スクリプトが生成する繁体字中国語のメッセージは `docs/assets/js/lang/zh.js` にあります。
-- サイトにもテスト結果、ドキュメントの同期日、各節の主な数値を載せているので、変わったらサイトも更新してください。公式ドキュメントを同期し直したときは、README 冒頭の「docs synced」バッジの日付も変えてください。
+- 4 言語のページ（`docs/index.html`、`docs/en/`、`docs/ja/`、`docs/ko/`）は [`docs/_src`](/docs/_src/) のビルドスクリプトが生成します。これらの HTML は直接編集しないでください。テンプレートやテキストを変えたら、`docs/_src` で `bun install` のあと `bun run build` を実行し、生成されたファイルも一緒にコミットしてください。
+- ビルドには環境変数が 2 つ必要です。`PYTHON` は `threads_client.py check` を実行する Python 3.8 以上のインタープリター、`NOTO_SANS_TC` は Noto Sans TC のフォントファイルのパスです。ビルド時にページで使う文字だけのサブセットを作り、`docs/assets/fonts/noto-sans-tc.woff2` に出力します。
+- テキストは `docs/_src/site/strings/{zh,en,ja,ko}.json`、レイアウトは `docs/_src/site/page.ts` と `sections.ts`、スタイルとスクリプトは `docs/assets/css/site.css` と `docs/assets/js/site.js` にあります。4 つの言語ファイルのキーは一致している必要があり、過不足があるとビルドが失敗します。
+- バージョン、ドキュメントの同期日、評価結果、ラウンドごとの合格率、インストールコマンドは、ビルド時に SKILL.md、CHANGELOG.md、`evals/benchmark.json`、`evals/BENCHMARK*.md`、README から読み込みます。これらのファイルが変わったらビルドし直してください。「最近の更新」の箇条書きは手書きで、バージョンは CHANGELOG の最新版と同じでなければならず、違うとビルドが失敗します。公式ドキュメントを同期し直したときは、README 冒頭の「docs synced」バッジの日付も変えてください。
+- ヒーローの会話に出るチェック結果は、ビルド時に実際に `threads_client.py check` を実行して得たものです。送信前チェックの初期内容も Python と JS の両方でチェックし、結果が違うとビルドが失敗します。
+- 共有用の OG 画像は `CHROME_PATH=<Chrome または Chromium の実行ファイル> bun run og`、ロゴとファビコンは `bun run logo` で生成します。
+- プレビューするには、リポジトリのルートで `bunx serve docs` を実行してください。
 - サイトを修正するときは、[ACCESSIBILITY.md](/.github/ACCESSIBILITY_ja.md) に挙げた対応項目を後退させないでください。
 
 ## ドキュメントと翻訳

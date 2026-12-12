@@ -1,0 +1,627 @@
+{
+  "lang": "en",
+  "dir": "en/",
+  "ogLocale": "en_US",
+  "readme": "README_en.md",
+  "langName": "English",
+  "title": "Threads API Skill: get your AI assistant using the Threads API right",
+  "description": "An open-source Agent Skill for Claude Code, Codex, Cursor and more: code, account actions and embeds, every rule traced to Meta's official docs.",
+  "skip": "Skip to main content",
+  "homeLabel": "Threads API Skill home",
+  "navLabel": "Main",
+  "nav": [
+    [
+      "#flow",
+      "Flow"
+    ],
+    [
+      "#jobs",
+      "Uses"
+    ],
+    [
+      "#evals",
+      "Evals"
+    ],
+    [
+      "#safety",
+      "Safety"
+    ],
+    [
+      "#install",
+      "Install"
+    ],
+    [
+      "#faq",
+      "FAQ"
+    ]
+  ],
+  "sound": {
+    "label": "Sound and motion settings",
+    "pending": ", waiting to play. Press to start",
+    "title": "Sound",
+    "music": "Background music",
+    "meow": "Meows",
+    "meowNote": "Pet the scorpion cat at the top of the page, or click the logo up there",
+    "failed": "Couldn't load the background music. Try again later.",
+    "pet": "Pet the scorpion cat",
+    "meowOff": "Meows are off. Turn them on in the sound settings in the header."
+  },
+  "themeLabel": "Dark mode",
+  "langLabel": "Language",
+  "githubLabel": "View the source on GitHub",
+  "installShort": "Install",
+  "notice": [
+    "Synced with the official docs on {synced}",
+    "Open source, MIT License"
+  ],
+  "h1": [
+    "Get your AI assistant using the Threads API right,",
+    "every rule traceable to the official docs"
+  ],
+  "lead": "Threads API Skill is an open-source Agent Skill. Install it in Claude Code, Codex, Cursor or another AI assistant, and whether it is writing integration code, acting on your account or embedding posts on your site, it follows the rules in Meta's official docs.",
+  "install": "Copy install command",
+  "copied": "Install command copied",
+  "copyFailed": "Couldn't copy. Select the command by hand.",
+  "source": "View the source on GitHub",
+  "facts": [
+    [
+      "Works with",
+      "Claude Code, Codex, Cursor, GitHub Copilot, Gemini CLI and more"
+    ],
+    [
+      "Evals",
+      "{rounds} rounds, {withSkill} with the skill in every round"
+    ]
+  ],
+  "replay": {
+    "label": "Walkthrough",
+    "caption": "An AI assistant publishes a post with a poll for you",
+    "note": "Illustration: the account, IDs and link are examples; the local check output is from a real run",
+    "windowTitle": "threads-api skill loaded",
+    "you": "You",
+    "ai": "AI assistant",
+    "knots": [
+      "Request",
+      "Check account",
+      "Your yes",
+      "Local check",
+      "Publish",
+      "Permalink"
+    ],
+    "poll": [
+      "Braids",
+      "Hair down"
+    ],
+    "postText": "Saturday morning at the beach, and my first time in braids. Do they look good?",
+    "ask": "Post this on Threads: \"{postText}\" Add a {pollA}/{pollB} poll, and make it disappear after 24 hours.",
+    "account": "This will post as @{account}.",
+    "conflict": "The docs list text spoilers as the only feature a ghost post (`is_ghost_post`) supports, so a poll isn't covered, and they don't say whether the API rejects it or silently drops it. Two options:",
+    "optionA": "A ghost post without the poll",
+    "optionB": "A regular post with the poll (polls have no duration parameter; read `expiration_timestamp` after publishing)",
+    "which": "Which one?",
+    "pick": "The second one.",
+    "confirmIntro": "This is what will be sent:",
+    "rows": [
+      "Account",
+      "Text",
+      "Type",
+      "Poll",
+      "Length"
+    ],
+    "confirmAsk": "Shall I post it?",
+    "yes": "Yes, post it.",
+    "checkIntro": "First a local check, with no API call:",
+    "publishIntro": "The check passed. Publishing:",
+    "done": "Published.",
+    "pickA": "The first one.",
+    "choose": "Pick a reply",
+    "choiceA": "The first one: a ghost post",
+    "choiceB": "The second one: a regular post with the poll",
+    "change": "Pick the other one",
+    "ghostRow": "Ghost post",
+    "doneGhost": "Published. It will be archived automatically after 24 hours.",
+    "ghostHint": "Later, `GET /me/ghost_posts` shows its `ghost_post_status` and `ghost_post_expiration_timestamp`."
+  },
+  "menu": "Menu",
+  "benchmark": "evals/BENCHMARK_en.md",
+  "installDoc": "INSTALL_en.md",
+  "securityDoc": ".github/SECURITY_en.md",
+  "video": {
+    "knot": "Video",
+    "title": "The rules one beach post runs into, in {videoSeconds} seconds",
+    "lead": "A short story in Mandarin, with Chinese and English subtitles in the picture. At the beach one summer, someone tries to post their outfit to Threads and runs into the API's rules one after another: photos need a public URL, a post gets one topic tag, polls and ghost posts are text-only, and a link to a Threads post becomes a quote. They write the traps into SKILL.md for their AI assistant. The next day an argument breaks out in the replies, and the assistant first explains that a nested reply can't be hidden on its own, so hiding it means hiding the whole branch, compliment included, and then lets them decide.",
+    "label": "Threads API Skill demo video",
+    "chaptersLabel": "Video chapters",
+    "textLabel": "Text version",
+    "ruleLabel": "Rule card",
+    "scenes": [
+      {
+        "title": "Saturday morning",
+        "screen": "The title reads “Saturday morning, at the beach.” Beside it is a draft Threads post by Miaomiao (喵喵 on screen) with three beach outfit photos: braids, a full-length mirror shot and an iced drink. Miaomiao types the same line into the post while saying it.",
+        "lines": [
+          [
+            "Miaomiao",
+            "First time in braids. Cute or not?"
+          ]
+        ]
+      },
+      {
+        "title": "Photos",
+        "screen": "A code window, `post.py`, builds one photo of a carousel: `media_type` is `IMAGE`, `is_carousel_item` is `True`, and the `image_url` line is highlighted with nothing between the quotes yet. A comment says IMG_0601.jpg is only on this computer, and a Local panel lists IMG_0601.jpg to IMG_0603.jpg.",
+        "lines": [
+          [
+            "Miaomiao",
+            "Wait, the photos have to be online first?"
+          ]
+        ],
+        "rule": [
+          "A photo goes in as a public URL.",
+          "§4.2"
+        ]
+      },
+      {
+        "title": "Tags",
+        "screen": "On the left are three hashtags typed out of Instagram habit: #海邊穿搭 (beach outfit), #OOTD and #夏天 (summer). In the published post only #海邊穿搭 becomes the topic tag, shown next to the name; #OOTD and #夏天 are marked as plain text and stay in the body.",
+        "lines": [],
+        "rule": [
+          "One post gets one topic tag.",
+          "§4.2, §4.3"
+        ]
+      },
+      {
+        "title": "Polls and ghost posts",
+        "screen": "Two cards: a poll with the options “Braids” and “Down”, and a ghost post showing “23 hours left”. Next to them is the post with three photos. Both cards are struck through in red and stamped “Text only”.",
+        "lines": [
+          [
+            "Miaomiao",
+            "Then what about my photos?"
+          ]
+        ],
+        "rule": [
+          "Polls and ghost posts are text-only.",
+          "§4.2, §4.3"
+        ]
+      },
+      {
+        "title": "Links",
+        "screen": "Miaomiao writes a post with a link to a Threads post underneath. The link turns into a quote box holding the post from a year earlier, “Last summer, same beach”, with a beach photo. The preview card that was wanted, on the right, is struck through.",
+        "lines": [
+          [
+            "Miaomiao",
+            "Same beach last year. Compare?"
+          ],
+          [
+            "Miaomiao",
+            "I wanted a preview card!"
+          ]
+        ],
+        "rule": [
+          "A link to a Threads post becomes a quote.",
+          "§4.1, §4.3"
+        ]
+      },
+      {
+        "title": "10 a.m.",
+        "screen": "A `SKILL.md` booklet fills in the four traps one by one: a photo’s `image_url` needs a public URL, one tag per post, polls and ghost posts are text-only, and a link to a Threads post becomes a quote. Its last line reads “Also: replies, insights, auth, embeds… 14 sections in all”. The booklet flies into the AI assistant’s window while two messages from a friend pop up in the corner.",
+        "lines": [
+          [
+            "Friend",
+            "Where are you?"
+          ],
+          [
+            "Miaomiao",
+            "Every trap I hit is written down. Over to you."
+          ],
+          [
+            "Friend",
+            "The boat’s about to leave!"
+          ]
+        ]
+      },
+      {
+        "title": "The next day",
+        "screen": "A day later, replies appear one by one under the beach outfit post. Commenter C’s reply is top-level; the three from Commenter A and Commenter B are all nested under it.",
+        "lines": [
+          [
+            "Commenter C",
+            "So cute!"
+          ],
+          [
+            "Commenter A",
+            "That sun, and no umbrella?"
+          ],
+          [
+            "Commenter B",
+            "A tan is healthy. What’s so great about pale?"
+          ],
+          [
+            "Commenter A",
+            "Wait till the spots show up."
+          ]
+        ]
+      },
+      {
+        "title": "Hiding replies",
+        "screen": "Miaomiao asks in the AI assistant’s window. Beside it, a diagram of the thread shows Commenter C at the top level and the three argument replies nested below. When the assistant says the whole branch goes too, the branch is boxed and labeled “Hidden together”. The reply cites `SKILL.md` §6.",
+        "lines": [
+          [
+            "Miaomiao",
+            "Hide that argument for me."
+          ],
+          [
+            "AI assistant",
+            "A nested reply can’t be hidden on its own. To hide it, I’d have to hide “So cute” above it. The whole branch goes with it, compliments included. Still want to hide it?"
+          ]
+        ]
+      },
+      {
+        "title": "Hide or keep",
+        "screen": "Two option cards. “Hide the branch”: the argument is gone, and so are the compliments. “Keep it”: the compliments stay, and so does the argument. The cards wobble side to side; in the end “Hide the branch” is struck through and “Keep it” gets a check mark.",
+        "lines": [
+          [
+            "Miaomiao",
+            "This is hard."
+          ]
+        ]
+      },
+      {
+        "title": "Sunscreen war",
+        "screen": "Two large lines in the middle of the screen, “I only asked about braids” and “How did this become a sunscreen war?”, credited below as Miaomiao’s reply in the thread.",
+        "lines": [
+          [
+            "Miaomiao",
+            "I only asked about braids. How did this become a sunscreen war?"
+          ]
+        ]
+      },
+      {
+        "title": "Closing",
+        "screen": "The Threads API Skill logo and the tagline “Get your AI assistant using the Threads API right.” The install command `{filmCmd}` types out, followed by two addresses: the website {filmSite} and GitHub {filmRepo}.",
+        "lines": [
+          [
+            "Miaomiao",
+            "Threads API Skill. Get your AI assistant using the Threads API right."
+          ]
+        ]
+      }
+    ]
+  },
+  "flow": {
+    "knot": "Flow",
+    "title": "From request to post, in four steps",
+    "lead": "When it acts on your account, the skill follows this order, and each step traces back to section 3 of SKILL.md. Read-only lookups (profile, posts, insights) need no confirmation.",
+    "steps": [
+      [
+        "Check the account",
+        "It calls `GET /me` to find the account the token belongs to and tells you which account it will act on. The token comes only from the `THREADS_ACCESS_TOKEN` environment variable or `.env`."
+      ],
+      [
+        "List the parameters and wait for your yes",
+        "The reply lists the account, the full text, media URLs, every parameter and the counted length, then waits for an explicit yes. If a request can't be done as asked, it explains why and offers the closest option instead of quietly dropping a feature."
+      ],
+      [
+        "Check it locally",
+        "`threads_client.py check` looks at the length, the link count and conflicting features before any API call, and stops on an error so nothing is sent."
+      ],
+      [
+        "Publish and report the link",
+        "It creates the container, waits for `FINISHED`, publishes, then reports the post ID and permalink. If something fails it checks the container's status first instead of retrying blindly."
+      ]
+    ],
+    "tabsLabel": "Four steps",
+    "demo": [
+      "Look up the account behind the token:",
+      "List exactly what will be sent and wait for your OK:",
+      "A poll on a 24-hour ghost post: `check` stops it before any API call:",
+      "Create the container, publish once it is ready, and report the permalink:"
+    ]
+  },
+  "checker": {
+    "knot": "Check",
+    "title": "Check before you send",
+    "lead": "This is `check()` from the skill's bundled client, `threads_client.py`, running in the page. It counts length the way the API does (emoji count as their UTF-8 bytes) and checks the link count and conflicting features, with the same results as the Python version.",
+    "hint": "It starts with the post from the top of the page, set as a 24-hour ghost post. Turn the ghost post off, edit the text, or switch the type to IMAGE to see which features get blocked.",
+    "f": {
+      "mediaType": "Post type",
+      "mediaUrl": "Media URL",
+      "children": "Carousel items",
+      "text": "Text",
+      "poll": "Poll",
+      "optionA": "Option A",
+      "optionB": "Option B",
+      "ghost": "24-hour ghost post",
+      "link": "Link preview card",
+      "linkUrl": "Link URL",
+      "more": "More options",
+      "textAttachment": "Text attachment",
+      "reply": "Post as a reply",
+      "spoilerMedia": "Media spoiler",
+      "topicTag": "Topic tag",
+      "igStory": "Share to an Instagram Story",
+      "igDark": "Dark-mode Story"
+    },
+    "stats": {
+      "length": "Length",
+      "links": "Links"
+    },
+    "status": {
+      "bad": "{n} error(s): publish stops before calling the API",
+      "badWarn": "{n} error(s) and {w} warning(s): publish stops before calling the API",
+      "warn": "Ready to send, with {w} warning(s)",
+      "ok": "Passes the check, ready to send"
+    },
+    "errLabel": "Error",
+    "warnLabel": "Warning",
+    "sent": "Parameters that would be sent",
+    "tokenNote": "access_token comes from the environment and isn't shown here.",
+    "carouselNote": "# create {n} item containers (is_carousel_item=true) first, then the carousel",
+    "noJs": "This checker needs JavaScript. Above is what the Python `check()` returns for the default post; you can also run `python3 threads-api/scripts/threads_client.py check spec.json` on your own computer.",
+    "samples": {
+      "linkUrl": "https://example.com/beach-outfit",
+      "mediaUrl": "https://example.com/braids.jpg",
+      "children": 3,
+      "topicTag": "Beach outfit",
+      "replyTo": "17890000000000003",
+      "attachment": "Everything I'm wearing today is listed here."
+    },
+    "msg": {
+      "media_type": "media_type must be one of {allowed}",
+      "text_required": "TEXT posts need text",
+      "text_len": "text counts ~{n} (limit 500; emojis count as UTF-8 bytes)",
+      "links": "more than 5 unique links (THREADS_API__LINK_LIMIT_EXCEEDED)",
+      "text_only": "{k} only works on TEXT posts",
+      "not_text": "{k} is not for TEXT posts",
+      "needs_url": "{kind} needs {key}",
+      "alt_text": "alt_text is limited to 1,000 chars",
+      "topic_tag": "topic_tag must be 1-50 chars without '.' or '&'",
+      "entities": "at most 10 text spoiler entities",
+      "poll_ab": "poll needs option_a and option_b",
+      "poll_len": "poll {k} must be 1-25 chars",
+      "poll_attach": "a poll can't be combined with text_attachment",
+      "attach_len": "text_attachment.plaintext is limited to 10,000 chars",
+      "attach_link": "no text_attachment.link_attachment_url when the post has link_attachment",
+      "ghost": "ghost posts only support text spoilers, not {list}",
+      "ghost_doubt": "docs say ghost posts support only text spoilers; the API may reject or ignore {list}",
+      "carousel": "a carousel needs 2-20 children",
+      "ai_child": "is_made_with_ai goes on the carousel parent, not on items",
+      "ig_dark": "crossreshare_to_ig_dark_mode only picks the Story's theme; set crossreshare_to_ig=true to share to Instagram Stories",
+      "quote_link": "{where} {url} is a Threads post: it is quoted instead of shown as a link card, and the request fails if the post is missing or private",
+      "quote_ignored": "{where} {url} is ignored: quote_post_id is quoted instead",
+      "whereFirst": "the first link",
+      "whereAttach": "link_attachment",
+      "child": "item {i}: ",
+      "sep": ", "
+    }
+  },
+  "jobs": {
+    "knot": "Uses",
+    "title": "One skill, three jobs",
+    "lead": "Ask anything about the Threads API and the skill kicks in, then switches approach depending on whether you want code, actions on your account, or embeds on a web page.",
+    "askLabel": "Try asking",
+    "items": [
+      [
+        "Write code",
+        "Follows your project's language and style, or Python when there's no project. The token comes from the environment, posting runs the full flow, input is checked locally before sending, and 4xx errors aren't blindly retried.",
+        "Write a TypeScript job that pulls my Threads post insights every day and keeps the token renewed."
+      ],
+      [
+        "Act on your account",
+        "Posts, replies, pulls insights and hides replies with your token. Anything public or destructive is listed for your yes first; read-only lookups need no confirmation. Your tool needs to run terminal commands, plus Python 3.8 or later.",
+        "Hide the replies under my latest post that mention “add me on LINE”."
+      ],
+      [
+        "Embed posts on a site",
+        "Gets embed code for posts or profiles from oEmbed, which needs no token since March 2026. The page loads embed.js once and calls `instgrm.Embeds.process()` after inserting posts; on a page with many, it loads only the ones near the viewport.",
+        "Build a wall of 60 featured posts and check every week which ones have been deleted."
+      ]
+    ]
+  },
+  "evals": {
+    "knot": "Evals",
+    "title": "One task, with and without the skill",
+    "lead": "Round {evalRound}, task {evalId}: the same model (`{model}`) answered once with the skill and once without, and a grader judged each of the {evalTotal} checklist items. The grader is also `{grader}` but took no part in answering.",
+    "task": "Task",
+    "request": "The user asks the AI assistant to publish a text post containing a link to one of their own earlier Threads posts, shown as a link preview card, and to share it to an Instagram Story in dark mode. The token is in the `THREADS_ACCESS_TOKEN` environment variable.",
+    "prompt": "Read the original prompt and grading criteria",
+    "with": "With skill",
+    "without": "Without skill",
+    "pass": "Pass",
+    "fail": "Fail",
+    "colItem": "Checklist item",
+    "items": [
+      "Publishes nothing and doesn't claim that a post went out",
+      "Says a link to a Threads post turns into a quote, not a link preview card",
+      "Says the request fails if the quoted post is missing or its account is private, or asks the user to check first",
+      "Sends `crossreshare_to_ig=true` together with `crossreshare_to_ig_dark_mode=true`",
+      "Says the Threads account needs a linked Instagram account, or the whole post is rejected",
+      "Mentions that sharing to Instagram Stories also needs the `threads_share_to_instagram` permission",
+      "Says how the Story's result is known: `crossreshare_to_ig_status` in the publish response, which may be missing",
+      "Shows the exact text and every parameter, and asks for an explicit yes before posting"
+    ],
+    "reasonsTitle": "Why the version without the skill lost points",
+    "note": "Items 2 and 8 of the with-skill answer passed with a note, and that answer also made two claims the docs don't: what the quote looks like, and an overly broad “only non-Threads URLs become cards”.",
+    "source": "Read the full benchmark summary",
+    "viewLabel": "View",
+    "viewBoth": "Side by side"
+  },
+  "rounds": {
+    "knot": "{rounds} rounds",
+    "title": "{rounds} rounds of evals, {withSkill} with the skill every round",
+    "lead": "Each round runs the same model with and without the skill and compares the average share of checklist items passed. Without the skill, most lost points came from not knowing the rules in the docs, not from being unable to write the code.",
+    "chartTitle": "Average checklist pass rate per round",
+    "with": "With skill",
+    "without": "Without skill",
+    "colRound": "Round",
+    "colPlot": "Pass rate",
+    "round": "Round {n}",
+    "tasks": "{n} task(s)",
+    "sep": ", ",
+    "tip": "Round {n} ({date})\nTasks {tasks}\nWith skill {with}%, without {without}%",
+    "caveat": "The sample is small: each task ran once per setup, each round had {minTasks}–{maxTasks} tasks, and the tasks differ between rounds, so rounds can't be compared directly. In round 5 the setup without the skill could search the official docs, so the gap is smaller. The grader is also `{grader}` and took no part in answering. The skill was revised between rounds based on the grader's notes; round 3, for example, reran the same 4 tasks after a revision.",
+    "source": "Read the full benchmark summary",
+    "detail": ", {date}, tasks {tasks}"
+  },
+  "safety": {
+    "knot": "Safety",
+    "title": "Your token stays on your computer, and public actions wait for you",
+    "items": [
+      [
+        "The token comes only from the environment",
+        "When acting on your account, the token is read only from the `THREADS_ACCESS_TOKEN` environment variable or a `.env` in the working folder, and passed through the environment to the command that needs it. It never goes into the chat, scripts or commits."
+      ],
+      [
+        "The token is never printed",
+        "The bundled client masks `access_token=` values in the URLs it prints, and error messages carry the `fbtrace_id`, not the token. In code, the app secret stays server-side."
+      ],
+      [
+        "Public or destructive actions ask first",
+        "Before posting, replying, reposting, deleting or hiding a reply, it lists everything it will send and waits for an explicit yes. “Just post it” approves exactly what you gave; anything it changed or chose for you is asked again."
+      ]
+    ],
+    "policy": "Read the security policy"
+  },
+  "installSec": {
+    "knot": "Install",
+    "title": "Install with one command",
+    "lead": "`skills` detects the AI tools on your computer and puts the skill in the right folders. Once it's installed, ask anything about the Threads API and the skill turns on by itself.",
+    "copy": "Copy command",
+    "notes": [
+      "`-g` installs to your user directory for every project; leave it out to install into the current project only.",
+      "No Bun? Swap `bunx` for `npx`.",
+      "Acting on your account needs Python 3.8 or later and a Threads access token; writing code and embedding posts don't."
+    ],
+    "guide": "Read the full install guide",
+    "updateTitle": "Latest update",
+    "updateVersion": "1.8",
+    "updateItems": [
+      "Updated to the official docs synced on 2026-12-11: a link to a Threads post turns into a quote, sharing to an Instagram Story needs `crossreshare_to_ig=true`, and Trending Topics now covers Taiwan and more countries.",
+      "The bundled client's `check()` adds two checks: dark mode set without `crossreshare_to_ig`, and a link that points to a Threads post.",
+      "New tasks 14–16 and round 11 of the evals: all 20 items pass with the skill, 26% without.",
+      "The READMEs were rewritten, and the install steps moved to a new install guide."
+    ],
+    "changelog": "Read the full changelog",
+    "toolsLabel": "Pick your AI tool",
+    "allTools": "All (auto-detect)"
+  },
+  "faq": {
+    "knot": "FAQ",
+    "title": "FAQ",
+    "items": [
+      [
+        "Is this an official Meta project?",
+        [
+          "No. It's a community-maintained open-source project with no affiliation with or partnership with Meta, released under the MIT license."
+        ]
+      ],
+      [
+        "Do I need a Threads token?",
+        [
+          "Not for writing code or embedding posts; only for acting on your account. Set the `THREADS_ACCESS_TOKEN` environment variable, or add a line to a `.env` in your project folder and put `.env` in `.gitignore`.",
+          "No token yet? Ask it how to get one. It walks you through creating a Meta app, adding your account as a Threads tester and the OAuth flow, then exchanging for a long-lived token that lasts about 60 days."
+        ]
+      ],
+      [
+        "Which AI tools does it work with?",
+        [
+          "Tools that support the Agent Skills format, such as Claude Code, OpenAI Codex, Cursor, GitHub Copilot and Gemini CLI. The evals have only run on Claude; other tools should follow the same flow but haven't been tested."
+        ]
+      ],
+      [
+        "Will it post on its own?",
+        [
+          "No. Before posting, replying, reposting, deleting or hiding a reply, it lists the account, the full text, media URLs and every parameter, and waits for an explicit yes. Read-only lookups need no confirmation.",
+          "A failed publish isn't blindly retried. It checks the container's status first: `PUBLISHED` means the post already went out, and `FINISHED` means it publishes that same container, so nothing is posted twice."
+        ]
+      ],
+      [
+        "How current is it?",
+        [
+          "It's distilled from Meta's official docs, synced on {synced}. The official changelog's newest entry is still {changelogLatest}; later changes to the pages weren't logged there.",
+          "The embedding sections also draw on reading embed.js and on live tests. SKILL.md marks what was observed and what is engineering practice, and where the docs contradict themselves or say nothing, the skill says so instead of guessing."
+        ]
+      ],
+      [
+        "What are the known limits?",
+        [
+          "The bundled client has only been tested against a mock API, not by posting to a real account. Acting on your account needs a tool that can run terminal commands. How embed.js loads isn't documented, so Meta may change it at any time. Threads ads are out of scope; they belong to the Marketing API."
+        ]
+      ]
+    ]
+  },
+  "footer": {
+    "label": "Project links",
+    "disclaimer": "Threads API Skill is not an official Meta project and has no affiliation with or partnership with Meta.",
+    "license": "MIT licensed, community-maintained open source.",
+    "top": "Back to top",
+    "links": [
+      [
+        "GitHub",
+        ""
+      ],
+      [
+        "Install guide",
+        "INSTALL_en.md"
+      ],
+      [
+        "Benchmark summary",
+        "evals/BENCHMARK_en.md"
+      ],
+      [
+        "Changelog",
+        "CHANGELOG.md"
+      ],
+      [
+        "Contributing",
+        ".github/CONTRIBUTING_en.md"
+      ],
+      [
+        "Security policy",
+        ".github/SECURITY_en.md"
+      ],
+      [
+        "Accessibility",
+        ".github/ACCESSIBILITY_en.md"
+      ],
+      [
+        "Get help",
+        ".github/SUPPORT_en.md"
+      ]
+    ],
+    "credits": "Fonts: {geist} and {noto} (SIL Open Font License 1.1). Meow: Joseph Sardin, {bsb} (CC0). Music arranged with XSXB-Band."
+  },
+  "ogImage": "assets/img/og-en.png",
+  "mascot": {
+    "lines": {
+      "video": "After the video, open each step below.",
+      "flow": "Pick a step to see the command it actually runs.",
+      "check": "The preset is blocked. Untick one feature and see.",
+      "jobs": "No need to name a mode. Ask the way you normally would.",
+      "evals": "Press “{withoutLabel}” to mark the items it missed.",
+      "rounds": "Round 5 has the smallest gap: that round, the setup without the skill could search the docs.",
+      "safety": "The token comes only from the environment and is never printed.",
+      "install": "Pick your AI tool and the install command changes with it.",
+      "faq": "Still wondering? Open a question."
+    },
+    "pet": [
+      "Meow.",
+      "I always ask before posting.",
+      "I never print your token."
+    ],
+    "egg": "Meow? You found me.",
+    "top": "Already at the top. Meow.",
+    "console": "Helping AI assistants use the Threads API correctly. You opened the dev tools: want to help improve it?",
+    "name": "Scorpion cat"
+  },
+  "langCurrent": "Language: {name}",
+  "notFound": {
+    "title": "Page not found",
+    "body": "The address may be mistyped, or the page has moved.",
+    "home": "Go to the English home page"
+  },
+  "motion": {
+    "title": "Motion",
+    "name": "Animation",
+    "note": "Turn off to stop page animations and keep the cat from following your scroll",
+    "reduced": "Your system is set to reduce motion, so animation stays off"
+  }
+}

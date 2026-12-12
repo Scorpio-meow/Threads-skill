@@ -24,6 +24,8 @@ AI 어시스턴트가 Meta Threads API를 제대로 다룰 수 있게 해 줍니
 
 스킬은 [Agent Skills](https://agentskills.io) 오픈 형식(폴더 하나와 `SKILL.md` 파일 하나)을 따르므로 Claude Code, Claude 앱, ChatGPT, OpenAI Codex, GitHub Copilot, Cursor, Gemini CLI, Devin Desktop(구 Windsurf), OpenCode 등 10가지가 넘는 도구에 설치할 수 있습니다. 내용은 Meta 공식 문서(2026-12-11 동기화)와 embed.js 실측을 바탕으로 정리했습니다. 스킬 자체는 영어로 작성되어 있지만 AI 어시스턴트는 여러분의 언어로 답하며, 아래에서는 Claude를 예로 듭니다.
 
+https://github.com/user-attachments/assets/155e8ce8-7eba-47c2-a654-95406041771c
+
 ## 빠른 시작
 
 [`skills`](https://github.com/vercel-labs/skills) 한 줄로 설치할 수 있습니다. 컴퓨터의 AI 도구를 감지해 알맞은 폴더에 넣어 줍니다.

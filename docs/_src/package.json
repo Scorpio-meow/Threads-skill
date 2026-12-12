@@ -1,0 +1,19 @@
+{
+  "name": "threads-api-skill-site",
+  "private": true,
+  "type": "module",
+  "scripts": {
+    "trace": "bun logo/trace.ts logo/mascot.webp logo/mascot.json",
+    "logo": "bun logo/logo.ts logo/mascot.json ../assets/fonts/geist-latin.woff2 ../assets/img site/palette.json",
+    "build": "bun site/build.ts",
+    "test": "bun test test",
+    "og": "bun og/og.ts"
+  },
+  "devDependencies": {
+    "fontkit": "3.0.0",
+    "playwright-core": "1.66.0",
+    "potrace": "2.1.8",
+    "sharp": "0.35.6",
+    "subset-font": "2.10.0"
+  }
+}

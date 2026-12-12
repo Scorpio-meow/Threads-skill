@@ -1,0 +1,137 @@
+{
+  "site": "https://scorpio-meow.github.io/Threads-skill/",
+  "repo": "https://github.com/Scorpio-meow/Threads-skill",
+  "googleSiteVerification": "jjQRA2mVrlVkjlSTMgxrNE9bMVfG6cNSKgpwz3CQm6Y",
+  "wordmark": [
+    [
+      [
+        "T",
+        1
+      ],
+      [
+        "h",
+        0.8
+      ],
+      [
+        "r",
+        0.64
+      ],
+      [
+        "e",
+        0.86
+      ],
+      [
+        "a",
+        0.7
+      ],
+      [
+        "d",
+        0.95
+      ],
+      [
+        "s",
+        0.6
+      ]
+    ],
+    [
+      [
+        "A",
+        0.84
+      ],
+      [
+        "P",
+        1
+      ],
+      [
+        "I",
+        0.68
+      ]
+    ],
+    [
+      [
+        "S",
+        0.76
+      ],
+      [
+        "k",
+        0.92
+      ],
+      [
+        "i",
+        0.62
+      ],
+      [
+        "l",
+        1
+      ],
+      [
+        "l",
+        0.8
+      ]
+    ]
+  ],
+  "languages": [
+    "zh",
+    "en",
+    "ja",
+    "ko"
+  ],
+  "example": {
+    "account": "your_account",
+    "userId": "1234567890123456",
+    "containerId": "17890000000000001",
+    "mediaId": "17890000000000002",
+    "shortcode": "EXAMPLE123"
+  },
+  "audio": {
+    "bgm": "assets/audio/bgm.mp3",
+    "meow": "assets/audio/meow.mp3"
+  },
+  "video": {
+    "src": "assets/media/threads-api-skill-demo.mp4",
+    "poster": "assets/media/threads-api-skill-01-cover.png",
+    "chapters": [
+      0,
+      4.4,
+      9.1,
+      13.7,
+      19.4,
+      26.2,
+      33.9,
+      43.8,
+      56.3,
+      59.8,
+      64.4
+    ]
+  },
+  "evalReplay": {
+    "round": 11,
+    "id": 15,
+    "folder": "operate-threads-link-card-and-ig-dark-story"
+  },
+  "anchors": {
+    "demo": "evals",
+    "traps": "evals",
+    "film": "video",
+    "modes": "jobs",
+    "checker": "check",
+    "benchmark": "rounds",
+    "rules": "flow",
+    "tools": "install"
+  },
+  "credits": {
+    "geist": [
+      "Geist",
+      "assets/fonts/OFL-Geist.txt"
+    ],
+    "noto": [
+      "Noto Sans TC",
+      "assets/fonts/OFL-NotoSansTC.txt"
+    ],
+    "bsb": [
+      "BigSoundBank",
+      "https://bigsoundbank.com/"
+    ]
+  },
+  "programmingLanguage": "Python"
+}

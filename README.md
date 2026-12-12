@@ -24,6 +24,8 @@
 
 技能採用 [Agent Skills](https://agentskills.io) 開放格式（一個資料夾加一份 `SKILL.md`），Claude Code、Claude 應用程式、ChatGPT、OpenAI Codex、GitHub Copilot、Cursor、Gemini CLI、Devin Desktop（原 Windsurf）、OpenCode 等十多種工具都能安裝。內容整理自 Meta 官方文件（2026-12-11 同步）和 embed.js 的實測。技能本身用英文撰寫，AI 助理會用你的語言回覆；下文以 Claude 為例。
 
+https://github.com/user-attachments/assets/155e8ce8-7eba-47c2-a654-95406041771c
+
 ## 快速開始
 
 用 [`skills`](https://github.com/vercel-labs/skills) 一行安裝，它會偵測電腦上的 AI 工具，放到對應的資料夾：

@@ -24,6 +24,8 @@ Teaches AI assistants the Meta Threads API: writing integration code, operating 
 
 The skill is built in the [Agent Skills](https://agentskills.io) open format (one folder plus a `SKILL.md`), so it installs in more than a dozen tools, including Claude Code, the Claude apps, ChatGPT, OpenAI Codex, GitHub Copilot, Cursor, Gemini CLI, Devin Desktop (formerly Windsurf) and OpenCode. Its content is distilled from Meta's official documentation (synced 2026-12-11) and live tests of embed.js. The skill itself is written in English, and the assistant replies in your language; the examples below use Claude.
 
+https://github.com/user-attachments/assets/155e8ce8-7eba-47c2-a654-95406041771c
+
 ## Quick start
 
 Install with a single [`skills`](https://github.com/vercel-labs/skills) command. It detects the AI tools on your machine and puts the skill in the right folders:

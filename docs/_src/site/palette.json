@@ -1,0 +1,7 @@
+{
+  "rose": { "light": "#945951", "dark": "#cc9992" },
+  "nude": { "light": "#88604b", "dark": "#c19e8d" },
+  "mark": { "light": "#ddcdc8", "dark": "#3b2e30" },
+  "action": { "light": "#17161c", "dark": "#f2f1ec" },
+  "actionInk": { "light": "#f5f4f0", "dark": "#0b0a10" }
+}

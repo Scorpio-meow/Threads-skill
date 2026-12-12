@@ -1,0 +1,691 @@
+<!doctype html>
+<html lang="ja" class="no-js">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+  <meta name="color-scheme" content="light dark">
+  <title>Threads API Skill：AI アシスタントに Threads API を正しく使わせる</title>
+  <meta name="description" content="オープンソースの Agent Skill。Claude Code、Codex、Cursor などの AI アシスタントに入れると、連携コードを書くときも、アカウントを操作するときも、投稿をサイトに埋め込むときも、Meta 公式ドキュメントのルールに従います。">
+  <meta name="google-site-verification" content="jjQRA2mVrlVkjlSTMgxrNE9bMVfG6cNSKgpwz3CQm6Y">
+  <link rel="canonical" href="https://scorpio-meow.github.io/Threads-skill/ja/">
+  <link rel="alternate" hreflang="zh-Hant-TW" href="https://scorpio-meow.github.io/Threads-skill/">
+  <link rel="alternate" hreflang="en" href="https://scorpio-meow.github.io/Threads-skill/en/">
+  <link rel="alternate" hreflang="ja" href="https://scorpio-meow.github.io/Threads-skill/ja/">
+  <link rel="alternate" hreflang="ko" href="https://scorpio-meow.github.io/Threads-skill/ko/">
+  <link rel="alternate" hreflang="x-default" href="https://scorpio-meow.github.io/Threads-skill/">
+  <meta name="theme-color" content="#f5f4f0" media="(prefers-color-scheme: light)" data-scheme="light">
+  <meta name="theme-color" content="#0b0a10" media="(prefers-color-scheme: dark)" data-scheme="dark">
+  <meta property="og:type" content="website">
+  <meta property="og:site_name" content="Threads API Skill">
+  <meta property="og:title" content="Threads API Skill：AI アシスタントに Threads API を正しく使わせる">
+  <meta property="og:description" content="オープンソースの Agent Skill。Claude Code、Codex、Cursor などの AI アシスタントに入れると、連携コードを書くときも、アカウントを操作するときも、投稿をサイトに埋め込むときも、Meta 公式ドキュメントのルールに従います。">
+  <meta property="og:url" content="https://scorpio-meow.github.io/Threads-skill/ja/">
+  <meta property="og:locale" content="ja_JP">
+  <meta property="og:image" content="https://scorpio-meow.github.io/Threads-skill/assets/img/og-ja.png">
+  <meta property="og:image:width" content="1200">
+  <meta property="og:image:height" content="630">
+  <meta property="og:image:alt" content="AI アシスタントに Threads API を正しく どのルールも公式ドキュメントにたどれる">
+  <meta name="twitter:card" content="summary_large_image">
+  <link rel="icon" href="../assets/img/favicon-32.png" sizes="32x32" type="image/png">
+  <link rel="icon" href="../assets/img/favicon.svg" type="image/svg+xml">
+  <link rel="apple-touch-icon" href="../assets/img/apple-touch-icon.png">
+  <link rel="preload" href="../assets/fonts/geist-latin.woff2" as="font" type="font/woff2" crossorigin>
+  <link rel="stylesheet" href="../assets/css/site.css">
+  <script>(()=>{const r=document.documentElement;r.classList.replace("no-js","js");try{const s=localStorage.getItem("tas:theme");if(s==="light"||s==="dark")r.dataset.theme=s;if(localStorage.getItem("tas:motion")==="still")r.dataset.motion="still"}catch{}})()</script>
+  <script type="module" src="../assets/js/site.js"></script>
+  <script type="application/ld+json">{"@context":"https://schema.org","@type":"SoftwareSourceCode","name":"Threads API Skill","description":"オープンソースの Agent Skill。Claude Code、Codex、Cursor などの AI アシスタントに入れると、連携コードを書くときも、アカウントを操作するときも、投稿をサイトに埋め込むときも、Meta 公式ドキュメントのルールに従います。","url":"https://scorpio-meow.github.io/Threads-skill/ja/","codeRepository":"https://github.com/Scorpio-meow/Threads-skill","license":"https://github.com/Scorpio-meow/Threads-skill/blob/main/LICENSE","programmingLanguage":"Python","version":"1.8","inLanguage":"ja"}</script>
+</head>
+<body>
+  <a class="skip" href="#main">本文へ移動</a>
+  <header class="nav">
+    <div class="wrap nav__in">
+      <a class="brand" href="#top" aria-label="Threads API Skill トップ">
+        <img class="on-light" src="../assets/img/logo.svg" alt="" width="180" height="48" loading="lazy">
+        <img class="on-dark" src="../assets/img/logo-dark.svg" alt="" width="180" height="48" loading="lazy">
+      </a>
+      <nav class="nav__menu" aria-label="メイン">
+        <ul><li><a href="#flow">流れ</a></li><li><a href="#jobs">使い方</a></li><li><a href="#evals">評価</a></li><li><a href="#safety">安全</a></li><li><a href="#install">インストール</a></li><li><a href="#faq">よくある質問</a></li></ul>
+      </nav>
+      <div class="nav__end">
+        <div class="snd" data-snd>
+          <button class="icon-btn" type="button" aria-expanded="false" aria-controls="snd-panel" data-snd-btn><svg class="i-ears" viewBox="0 0 16 16" aria-hidden="true"><path class="ear ear--l" d="M2.4 10.4 3.3 2.7l3.9 5.6z"/><path class="ear ear--r" d="M13.6 10.4 12.7 2.7 8.8 8.3z"/><path d="M1.6 14.6c0-4 2.9-6.5 6.4-6.5s6.4 2.5 6.4 6.5z"/></svg><span class="sr">サウンドとアニメーションの設定</span><span class="sr" data-snd-pending hidden>、再生待ち。押すと始まります</span></button>
+          <div class="snd__panel" id="snd-panel" hidden>
+            <div class="snd__group" role="group" aria-labelledby="snd-title">
+            <p class="snd__title" id="snd-title">サウンド</p>
+            <button class="snd__opt" type="button" aria-pressed="false" aria-labelledby="snd-music" data-snd-ch="music" data-src="../assets/audio/bgm.mp3" data-failed="BGM を読み込めませんでした。しばらくしてからもう一度お試しください"><span class="snd__text"><b id="snd-music">BGM</b></span><span class="snd__switch" aria-hidden="true"></span></button>
+            <button class="snd__opt" type="button" aria-pressed="false" aria-labelledby="snd-meow" aria-describedby="snd-meow-note" data-snd-ch="meow" data-src="../assets/audio/meow.mp3"><span class="snd__text"><b id="snd-meow">猫の鳴き声</b><span id="snd-meow-note">ページ上部のサソリ猫をなでるか、上部のロゴを押すと鳴きます</span></span><span class="snd__switch" aria-hidden="true"></span></button>
+            </div>
+            <div class="snd__group" role="group" aria-labelledby="motion-title">
+            <p class="snd__title" id="motion-title">動き</p>
+            <button class="snd__opt" type="button" aria-pressed="true" aria-labelledby="motion-name" aria-describedby="motion-note" data-motion-toggle data-reduced="システムで動きを減らす設定がオンのため、アニメーションはオフのままです"><span class="snd__text"><b id="motion-name">アニメーション</b><span id="motion-note">オフにするとページの動きが止まり、サソリ猫もスクロールについてきません</span></span><span class="snd__switch" aria-hidden="true"></span></button>
+            </div>
+          </div>
+        </div>
+        <button class="icon-btn" type="button" aria-pressed="false" data-theme-toggle><svg viewBox="0 0 20 20" aria-hidden="true"><path class="i-moon" d="M15.5 12.4A6 6 0 0 1 7.6 4.5a6 6 0 1 0 7.9 7.9z"/><g class="i-sun"><circle cx="10" cy="10" r="3.2"/><path d="M10 2.5v2M10 15.5v2M2.5 10h2M15.5 10h2M4.7 4.7l1.4 1.4M13.9 13.9l1.4 1.4M4.7 15.3l1.4-1.4M13.9 6.1l1.4-1.4"/></g></svg><span class="sr">ダークモード</span></button>
+        <details class="lang">
+          <summary class="icon-btn" aria-label="言語：日本語"><svg viewBox="0 0 20 20" aria-hidden="true"><circle cx="10" cy="10" r="7"/><path d="M3 10h14M10 3c2 2.2 2.8 4.5 2.8 7s-.8 4.8-2.8 7c-2-2.2-2.8-4.5-2.8-7S8 5.2 10 3z"/></svg></summary>
+          <ul><li><a href="../" hreflang="zh-Hant-TW" lang="zh-Hant-TW">繁體中文</a></li><li><a href="../en/" hreflang="en" lang="en">English</a></li><li><a href="../ja/" hreflang="ja" lang="ja" aria-current="page">日本語</a></li><li><a href="../ko/" hreflang="ko" lang="ko">한국어</a></li></ul>
+        </details>
+        <a class="btn btn--ghost btn--sm" href="https://github.com/Scorpio-meow/Threads-skill"><svg viewBox="0 0 16 16" aria-hidden="true"><path fill="currentColor" stroke="none" d="M8 0C3.58 0 0 3.58 0 8c0 3.54 2.29 6.53 5.47 7.59.4.07.55-.17.55-.38 0-.19-.01-.82-.01-1.49-2.01.37-2.53-.49-2.69-.94-.09-.23-.48-.94-.82-1.13-.28-.15-.68-.52-.01-.53.63-.01 1.08.58 1.23.82.72 1.21 1.87.87 2.33.66.07-.52.28-.87.51-1.07-1.78-.2-3.64-.89-3.64-3.95 0-.87.31-1.59.82-2.15-.08-.2-.36-1.02.08-2.12 0 0 .67-.21 2.2.82.64-.18 1.32-.27 2-.27.68 0 1.36.09 2 .27 1.53-1.04 2.2-.82 2.2-.82.44 1.1.16 1.92.08 2.12.51.56.82 1.27.82 2.15 0 3.07-1.87 3.75-3.65 3.95.29.25.54.73.54 1.48 0 1.07-.01 1.93-.01 2.2 0 .21.15.46.55.38A8.013 8.013 0 0 0 16 8c0-4.42-3.58-8-8-8z"/></svg><span>GitHub</span></a>
+        <details class="menu">
+          <summary class="icon-btn" aria-label="メニュー"><svg viewBox="0 0 20 20" aria-hidden="true"><path class="i-open" d="M3.5 6h13M3.5 10h13M3.5 14h13"/><path class="i-close" d="M5 5l10 10M15 5L5 15"/></svg></summary>
+          <nav aria-label="メイン"><ul><li><a href="#flow">流れ</a></li><li><a href="#jobs">使い方</a></li><li><a href="#evals">評価</a></li><li><a href="#safety">安全</a></li><li><a href="#install">インストール</a></li><li><a href="#faq">よくある質問</a></li></ul></nav>
+        </details>
+      </div>
+    </div>
+  </header>
+  <main id="main">
+    <section class="hero wrap" id="top">
+      <div class="hero__text">
+        <p class="hero__notice"><span class="tag">v1.8</span><span>2026-12-11 の公式ドキュメントに同期</span><span class="sep">オープンソース、MIT ライセンス</span></p>
+        <h1 class="hero__title"><span>AI アシスタントに Threads API を正しく</span> <span class="accent">どのルールも公式ドキュメントにたどれる</span></h1>
+        <p class="hero__lead">Threads API Skill はオープンソースの Agent Skill です。Claude Code、Codex、Cursor などの AI アシスタントに入れると、連携コードを書くときも、あなたのアカウントを操作するときも、投稿をサイトに埋め込むときも、Meta 公式ドキュメントのルールに従います。</p>
+        <div class="hero__actions">
+          <button class="btn btn--primary" type="button" data-magnetic data-copy="bunx skills add Scorpio-meow/Threads-skill --skill threads-api -g" data-copied="インストールコマンドをコピーしました" data-failed="コピーできませんでした。コマンドを手動で選択してください" aria-describedby="install-cmd"><svg viewBox="0 0 20 20" aria-hidden="true"><rect x="7" y="7" width="9" height="9" rx="2"/><path d="M13 7V5.5A1.5 1.5 0 0 0 11.5 4h-6A1.5 1.5 0 0 0 4 5.5v6A1.5 1.5 0 0 0 5.5 13H7"/></svg><span>インストールコマンドをコピー</span></button>
+          <a class="btn btn--ghost" href="https://github.com/Scorpio-meow/Threads-skill" data-magnetic><svg viewBox="0 0 16 16" aria-hidden="true"><path fill="currentColor" stroke="none" d="M8 0C3.58 0 0 3.58 0 8c0 3.54 2.29 6.53 5.47 7.59.4.07.55-.17.55-.38 0-.19-.01-.82-.01-1.49-2.01.37-2.53-.49-2.69-.94-.09-.23-.48-.94-.82-1.13-.28-.15-.68-.52-.01-.53.63-.01 1.08.58 1.23.82.72 1.21 1.87.87 2.33.66.07-.52.28-.87.51-1.07-1.78-.2-3.64-.89-3.64-3.95 0-.87.31-1.59.82-2.15-.08-.2-.36-1.02.08-2.12 0 0 .67-.21 2.2.82.64-.18 1.32-.27 2-.27.68 0 1.36.09 2 .27 1.53-1.04 2.2-.82 2.2-.82.44 1.1.16 1.92.08 2.12.51.56.82 1.27.82 2.15 0 3.07-1.87 3.75-3.65 3.95.29.25.54.73.54 1.48 0 1.07-.01 1.93-.01 2.2 0 .21.15.46.55.38A8.013 8.013 0 0 0 16 8c0-4.42-3.58-8-8-8z"/></svg><span>GitHub でソースを見る</span></a>
+        </div>
+        <p class="hero__cmd"><code id="install-cmd"><span>bunx</span> <span>skills</span> <span>add</span> <span>Scorpio-meow/Threads-skill</span> <span>--skill</span> <span>threads-api</span> <span>-g</span></code></p>
+        <dl class="hero__facts"><div><dt>対応ツール</dt><dd>Claude Code、Codex、Cursor、GitHub Copilot、Gemini CLI など</dd></div><div><dt>評価</dt><dd>11 ラウンド、スキルありは毎回 100%</dd></div></dl>
+      </div>
+      <figure class="replay" data-replay aria-labelledby="replay-cap">
+        <figcaption class="replay__bar">
+          <p id="replay-cap"><strong>デモ</strong><span>AI アシスタントがアンケート付きの投稿を代わりに公開する</span></p>
+        </figcaption>
+        <div class="replay__stage">
+          <div class="yarn">
+            <button class="yarn__pet" type="button" aria-label="サソリ猫をなでる" data-pet data-off="猫の鳴き声はオフです。ヘッダーのサウンド設定でオンにできます" disabled>
+              <img class="on-light" src="../assets/img/mascot.svg" alt="" width="132" height="133" loading="lazy">
+              <img class="on-dark" src="../assets/img/mascot-dark.svg" alt="" width="132" height="133" loading="lazy">
+            </button>
+            <p class="say yarn__say" role="status" data-say></p>
+            <span class="yarn__ball" aria-hidden="true"></span>
+            <svg class="yarn__line" preserveAspectRatio="none" aria-hidden="true"><path/></svg>
+          </div>
+          <div class="win">
+            <div class="win__bar"><span class="win__dots" aria-hidden="true"><i></i><i></i><i></i></span><span>threads-api スキル使用中</span></div>
+            <ol class="chat"><li class="msg msg--you" data-knot="0"><div class="msg__rail" aria-hidden="true"><span class="knot"></span><span class="knot__label">依頼</span></div><div class="msg__body"><p class="msg__who">あなた<span class="msg__step">依頼</span></p><p>Threads にこれを投稿して：「土曜の朝、海で初めて三つ編みにしてみた。似合ってる？」「三つ編み／ダウンヘア」のアンケートを付けて、24 時間後に消えるようにして。</p></div></li><li class="msg msg--ai" data-knot="1"><div class="msg__rail" aria-hidden="true"><span class="knot"></span><span class="knot__label">アカウント確認</span></div><div class="msg__body"><p class="msg__who">AI アシスタント<span class="msg__step">アカウント確認</span></p><pre class="term" tabindex="0"><code><span class="term__cmd">$ python3 scripts/threads_client.py get me fields=id,username</span>
+{
+  &quot;id&quot;: &quot;1234567890123456&quot;,
+  &quot;username&quot;: &quot;your_account&quot;
+}</code></pre><p>@your_account で投稿します。</p></div></li><li class="msg msg--ai"><div class="msg__rail" aria-hidden="true"></div><div class="msg__body"><p class="msg__who">AI アシスタント</p><p>ドキュメントでは、24 時間で消える投稿（<code>is_ghost_post</code>）が対応する機能はテキストのネタバレ表示だけで、アンケートは含まれません。API がエラーにするのか無視するのかも書かれていません。次のどちらかにできます：</p><ol class="opts"><li>アンケートなしの消える投稿</li><li>アンケート付きの通常の投稿（アンケートに期間のパラメータはなく、終了時刻は公開後に <code>expiration_timestamp</code> で読めます）</li></ol><p>どちらにしますか？</p></div></li><li class="msg msg--you" data-pick-msg><div class="msg__rail" aria-hidden="true"></div><div class="msg__body"><p class="msg__who">あなた</p><p data-pick-text data-a="1 つ目で。" data-b="2 つ目で。">2 つ目で。</p>
+              <div class="pick" role="group" aria-label="返事を選ぶ" data-pick hidden>
+                <button class="pick__btn" type="button" data-choose="a">1 つ目：消える投稿</button>
+                <button class="pick__btn" type="button" data-choose="b">2 つ目：アンケート付きの通常の投稿</button>
+              </div>
+              <button class="pick__change" type="button" data-pick-change hidden>もう一方を選ぶ</button></div></li><li class="msg msg--ai" data-branch="a" hidden><div class="msg__rail" aria-hidden="true"></div><div class="msg__body"><p class="msg__who">AI アシスタント</p><p>送信する内容はこちらです：</p><dl class="sheet"><div><dt>アカウント</dt><dd>@your_account</dd></div><div><dt>本文</dt><dd>土曜の朝、海で初めて三つ編みにしてみた。似合ってる？</dd></div><div><dt>種類</dt><dd>media_type = TEXT</dd></div><div><dt>消える投稿</dt><dd>is_ghost_post = true</dd></div><div><dt>文字数</dt><dd>26 / 500</dd></div></dl><p>投稿してよいですか？</p></div></li><li class="msg msg--you" data-knot="2" data-branch="a" hidden><div class="msg__rail" aria-hidden="true"><span class="knot"></span><span class="knot__label">あなたの同意</span></div><div class="msg__body"><p class="msg__who">あなた<span class="msg__step">あなたの同意</span></p><p>はい、投稿して。</p></div></li><li class="msg msg--ai" data-knot="3" data-branch="a" hidden><div class="msg__rail" aria-hidden="true"><span class="knot"></span><span class="knot__label">ローカルチェック</span></div><div class="msg__body"><p class="msg__who">AI アシスタント<span class="msg__step">ローカルチェック</span></p><p>まずローカルでチェックします（API は呼びません）：</p><pre class="term" tabindex="0"><code><span class="term__cmd">$ python3 scripts/threads_client.py check spec.json</span>
+{
+  &quot;errors&quot;: [],
+  &quot;warnings&quot;: [],
+  &quot;text_length&quot;: 26,
+  &quot;links&quot;: []
+}</code></pre></div></li><li class="msg msg--ai" data-knot="4" data-branch="a" hidden><div class="msg__rail" aria-hidden="true"><span class="knot"></span><span class="knot__label">公開</span></div><div class="msg__body"><p class="msg__who">AI アシスタント<span class="msg__step">公開</span></p><p>チェックを通過しました。公開します：</p><pre class="term" tabindex="0"><code><span class="term__cmd">$ python3 scripts/threads_client.py publish spec.json</span>
+<span class="term__dim">created container 17890000000000001</span>
+<span class="term__dim">published media 17890000000000002</span>
+{
+  &quot;id&quot;: &quot;17890000000000002&quot;,
+  &quot;permalink&quot;: &quot;https://www.threads.com/@your_account/post/EXAMPLE123&quot;
+}</code></pre></div></li><li class="msg msg--ai" data-knot="5" data-branch="a" hidden><div class="msg__rail" aria-hidden="true"><span class="knot"></span><span class="knot__label">パーマリンク</span></div><div class="msg__body"><p class="msg__who">AI アシスタント<span class="msg__step">パーマリンク</span></p><p>公開しました。24 時間後に自動でアーカイブされます。 <code class="link">https://www.threads.com/@your_account/post/EXAMPLE123</code></p><p>あとで <code>GET /me/ghost_posts</code> を使うと、<code>ghost_post_status</code> と <code>ghost_post_expiration_timestamp</code> を確認できます。</p></div></li><li class="msg msg--ai" data-branch="b"><div class="msg__rail" aria-hidden="true"></div><div class="msg__body"><p class="msg__who">AI アシスタント</p><p>送信する内容はこちらです：</p><dl class="sheet"><div><dt>アカウント</dt><dd>@your_account</dd></div><div><dt>本文</dt><dd>土曜の朝、海で初めて三つ編みにしてみた。似合ってる？</dd></div><div><dt>種類</dt><dd>media_type = TEXT</dd></div><div><dt>アンケート</dt><dd>poll_attachment = {&quot;option_a&quot;:&quot;三つ編み&quot;,&quot;option_b&quot;:&quot;ダウンヘア&quot;}</dd></div><div><dt>文字数</dt><dd>26 / 500</dd></div></dl><p>投稿してよいですか？</p></div></li><li class="msg msg--you" data-knot="2" data-branch="b"><div class="msg__rail" aria-hidden="true"><span class="knot"></span><span class="knot__label">あなたの同意</span></div><div class="msg__body"><p class="msg__who">あなた<span class="msg__step">あなたの同意</span></p><p>はい、投稿して。</p></div></li><li class="msg msg--ai" data-knot="3" data-branch="b"><div class="msg__rail" aria-hidden="true"><span class="knot"></span><span class="knot__label">ローカルチェック</span></div><div class="msg__body"><p class="msg__who">AI アシスタント<span class="msg__step">ローカルチェック</span></p><p>まずローカルでチェックします（API は呼びません）：</p><pre class="term" tabindex="0"><code><span class="term__cmd">$ python3 scripts/threads_client.py check spec.json</span>
+{
+  &quot;errors&quot;: [],
+  &quot;warnings&quot;: [],
+  &quot;text_length&quot;: 26,
+  &quot;links&quot;: []
+}</code></pre></div></li><li class="msg msg--ai" data-knot="4" data-branch="b"><div class="msg__rail" aria-hidden="true"><span class="knot"></span><span class="knot__label">公開</span></div><div class="msg__body"><p class="msg__who">AI アシスタント<span class="msg__step">公開</span></p><p>チェックを通過しました。公開します：</p><pre class="term" tabindex="0"><code><span class="term__cmd">$ python3 scripts/threads_client.py publish spec.json</span>
+<span class="term__dim">created container 17890000000000001</span>
+<span class="term__dim">published media 17890000000000002</span>
+{
+  &quot;id&quot;: &quot;17890000000000002&quot;,
+  &quot;permalink&quot;: &quot;https://www.threads.com/@your_account/post/EXAMPLE123&quot;
+}</code></pre></div></li><li class="msg msg--ai" data-knot="5" data-branch="b"><div class="msg__rail" aria-hidden="true"><span class="knot"></span><span class="knot__label">パーマリンク</span></div><div class="msg__body"><p class="msg__who">AI アシスタント<span class="msg__step">パーマリンク</span></p><p>公開しました。 <code class="link">https://www.threads.com/@your_account/post/EXAMPLE123</code></p></div></li></ol>
+          </div>
+        </div>
+        <p class="replay__note">イメージ：アカウント、ID、リンクは例です。ローカルチェックの結果は実際に実行した出力です</p>
+      </figure>
+    </section>
+    <section class="sec sec--video" id="video" aria-labelledby="video-title"><span class="anchor" id="film"></span>
+      <div class="wrap sec__in">
+        <header class="sec__head">
+          <div class="sec__rail" aria-hidden="true"><span class="knot"></span><span class="knot__label">動画</span></div>
+          <p class="sec__kicker">動画</p>
+          <h2 id="video-title">73 秒で見る、海辺の投稿がぶつかったルール</h2>
+          <p class="sec__lead">中国語の音声に、中国語と英語の字幕が画面に入ったショートストーリーです。夏の海辺で撮ったコーデを Threads に投稿しようとして、API のルールに次々とぶつかります。写真は公開 URL が必要、トピックタグは 1 件に 1 つまで、アンケートとゴースト投稿はテキストのみ、Threads の投稿へのリンクは引用になる。つまずいた点は SKILL.md にまとめて AI アシスタントに渡します。翌日、リプライ欄で言い合いが始まると、アシスタントはまず、2 段目のリプライは単独では非表示にできず、隠すなら上の褒めてくれたリプライごとスレッドをまるごと隠すことになると説明してから、判断を本人に任せます。</p>
+        </header>
+        <div class="lane"><figure class="film" data-film>
+          <video controls preload="none" loading="lazy" playsinline poster="../assets/media/threads-api-skill-01-cover.png" aria-label="Threads API Skill のデモ動画" width="1920" height="1080">
+            <source src="../assets/media/threads-api-skill-demo.mp4" type="video/mp4">
+          </video>
+          <ol class="film__chapters" aria-label="動画のチャプター" hidden><li><button class="film__ch" type="button" data-at="0"><span class="film__n" aria-hidden="true">01</span><span>土曜の朝</span></button></li><li><button class="film__ch" type="button" data-at="4.4"><span class="film__n" aria-hidden="true">02</span><span>写真</span></button></li><li><button class="film__ch" type="button" data-at="9.1"><span class="film__n" aria-hidden="true">03</span><span>タグ</span></button></li><li><button class="film__ch" type="button" data-at="13.7"><span class="film__n" aria-hidden="true">04</span><span>アンケートとゴースト投稿</span></button></li><li><button class="film__ch" type="button" data-at="19.4"><span class="film__n" aria-hidden="true">05</span><span>リンク</span></button></li><li><button class="film__ch" type="button" data-at="26.2"><span class="film__n" aria-hidden="true">06</span><span>午前 10 時</span></button></li><li><button class="film__ch" type="button" data-at="33.9"><span class="film__n" aria-hidden="true">07</span><span>翌日</span></button></li><li><button class="film__ch" type="button" data-at="43.8"><span class="film__n" aria-hidden="true">08</span><span>リプライを非表示に</span></button></li><li><button class="film__ch" type="button" data-at="56.3"><span class="film__n" aria-hidden="true">09</span><span>隠すか残すか</span></button></li><li><button class="film__ch" type="button" data-at="59.8"><span class="film__n" aria-hidden="true">10</span><span>日焼け止め論争</span></button></li><li><button class="film__ch" type="button" data-at="64.4"><span class="film__n" aria-hidden="true">11</span><span>エンディング</span></button></li></ol>
+        </figure>
+        <details class="film__text">
+          <summary><span>テキスト版</span><span class="faq__sign" aria-hidden="true"></span></summary>
+          <ol class="script"><li class="script__scene">
+            <h3><span class="script__n" aria-hidden="true">01</span>土曜の朝</h3>
+            <p>大きな文字で「土曜の朝」「海辺」。横にはミャオミャオ（画面の表記は「喵喵」）の Threads 投稿の下書きがあり、海辺のコーデ写真が 3 枚付いています。三つ編み、鏡の前の全身、冷たいドリンクを持った 1 枚です。話しながら、同じ一言を投稿に打ち込みます。</p>
+            <dl class="script__lines"><div><dt>ミャオミャオ</dt><dd>初めての三つ編み、似合う？</dd></div></dl>
+          </li><li class="script__scene">
+            <h3><span class="script__n" aria-hidden="true">02</span>写真</h3>
+            <p>コードウィンドウ <code>post.py</code> で、カルーセルに入れる写真を 1 枚作っています。<code>media_type</code> は <code>IMAGE</code>、<code>is_carousel_item</code> は <code>True</code>、<code>image_url</code> の行がハイライトされ、引用符の中はまだ空です。コメントには「IMG_0601.jpg は自分のパソコンにしかない」とあり、横の「ローカル」には IMG_0601.jpg から IMG_0603.jpg が並びます。</p>
+            <dl class="script__lines"><div><dt>ミャオミャオ</dt><dd>写真って先にネットに上げなきゃいけないの？</dd></div></dl>
+            <p class="script__rule"><span class="script__tag">ルールカード</span><span>写真は公開 URL で指定する。</span><cite>SKILL.md §4.2</cite></p>
+          </li><li class="script__scene">
+            <h3><span class="script__n" aria-hidden="true">03</span>タグ</h3>
+            <p>左は Instagram の癖で付けた 3 つのタグ、#海邊穿搭（海辺コーデ）、#OOTD、#夏天（夏）。投稿されると #海邊穿搭 だけがトピックタグになって名前の横に表示され、#OOTD と #夏天 は「ただのテキスト」として本文に残ります。</p>
+            <p class="script__rule"><span class="script__tag">ルールカード</span><span>1 件の投稿にタグは 1 つだけ。</span><cite>SKILL.md §4.2、§4.3</cite></p>
+          </li><li class="script__scene">
+            <h3><span class="script__n" aria-hidden="true">04</span>アンケートとゴースト投稿</h3>
+            <p>2 枚のカード。アンケートの選択肢は「三つ編み」と「下ろす」、ゴースト投稿には「残り 23 時間」。横には写真 3 枚付きの投稿があります。2 枚とも赤い線で消され、「テキストのみ」のスタンプが押されます。</p>
+            <dl class="script__lines"><div><dt>ミャオミャオ</dt><dd>じゃあ私の写真はどうするの</dd></div></dl>
+            <p class="script__rule"><span class="script__tag">ルールカード</span><span>アンケートとゴースト投稿はテキストのみ。</span><cite>SKILL.md §4.2、§4.3</cite></p>
+          </li><li class="script__scene">
+            <h3><span class="script__n" aria-hidden="true">05</span>リンク</h3>
+            <p>ミャオミャオが投稿を書き、その下に Threads の投稿へのリンクを貼ります。リンクは引用枠になり、中には 1 年前の投稿「去年の夏、同じ海」と海辺の写真。右側の、欲しかった「プレビューカード」は線で消されます。</p>
+            <dl class="script__lines"><div><dt>ミャオミャオ</dt><dd>去年もこの海だったんだ、比べてみて</dd></div><div><dt>ミャオミャオ</dt><dd>欲しかったのはカードなのに</dd></div></dl>
+            <p class="script__rule"><span class="script__tag">ルールカード</span><span>Threads の投稿へのリンクは引用になる。</span><cite>SKILL.md §4.1、§4.3</cite></p>
+          </li><li class="script__scene">
+            <h3><span class="script__n" aria-hidden="true">06</span>午前 10 時</h3>
+            <p><code>SKILL.md</code> の小冊子に 4 つの落とし穴が 1 行ずつ書き込まれます。写真の <code>image_url</code> は公開 URL、タグは 1 件に 1 つ、アンケートとゴースト投稿はテキストのみ、Threads の投稿へのリンクは引用になる。最後の行は「ほかに：リプライ、インサイト、認証、埋め込み… 全 14 節」。小冊子が AI アシスタントのウィンドウに飛び込み、隅には友だちからのメッセージが 2 件届きます。</p>
+            <dl class="script__lines"><div><dt>友だち</dt><dd>どこにいるの？</dd></div><div><dt>ミャオミャオ</dt><dd>つまずいたところは全部書いといた、あとはよろしく</dd></div><div><dt>友だち</dt><dd>船、もう出ちゃうよ！</dd></div></dl>
+          </li><li class="script__scene">
+            <h3><span class="script__n" aria-hidden="true">07</span>翌日</h3>
+            <p>1 日後、海辺コーデの投稿の下にリプライが 1 件ずつ現れます。ユーザー C のリプライは 1 段目、ユーザー A とユーザー B の 3 件はどれもユーザー C の下に付いた 2 段目です。</p>
+            <dl class="script__lines"><div><dt>ユーザー C</dt><dd>かわいい！</dd></div><div><dt>ユーザー A</dt><dd>海辺でこの日差し、日傘なし？</dd></div><div><dt>ユーザー B</dt><dd>日焼けしてるほうが健康的でしょ、白くて何がいいの</dd></div><div><dt>ユーザー A</dt><dd>シミができてからわかるよ</dd></div></dl>
+          </li><li class="script__scene">
+            <h3><span class="script__n" aria-hidden="true">08</span>リプライを非表示に</h3>
+            <p>ミャオミャオが AI アシスタントのウィンドウで頼みます。横にはスレッドの構造図があり、ユーザー C が 1 段目、言い合いの 3 件が 2 段目。アシスタントがスレッドごと消えると話すと、その部分が枠で囲まれ「スレッドごと非表示」と表示されます。返信の下には <code>SKILL.md</code> §6 とあります。</p>
+            <dl class="script__lines"><div><dt>ミャオミャオ</dt><dd>あの言い合いのスレッド、隠しておいて</dd></div><div><dt>AI アシスタント</dt><dd>2 段目のリプライは単独では非表示にできません。隠すなら「かわいい！」のリプライを非表示にすることになり、その下のスレッドがまるごと消えて、褒めてくれた人のリプライも見えなくなります。それでも隠しますか？</dd></div></dl>
+          </li><li class="script__scene">
+            <h3><span class="script__n" aria-hidden="true">09</span>隠すか残すか</h3>
+            <p>2 枚の選択肢カード。「スレッドごと隠す」は、言い合いも消えるけれど褒め言葉も消える。「残す」は、褒め言葉は残るけれど言い合いも残る。カードは左右に揺れ、最後に「スレッドごと隠す」が線で消され、「残す」にチェックが付きます。</p>
+            <dl class="script__lines"><div><dt>ミャオミャオ</dt><dd>難しいなあ</dd></div></dl>
+          </li><li class="script__scene">
+            <h3><span class="script__n" aria-hidden="true">10</span>日焼け止め論争</h3>
+            <p>画面中央に大きく 2 行、「三つ編みのことを聞いただけなのに」「なんで日焼け止め論争になってるの」。下に小さく「ミャオミャオのスレッドでの返信」。</p>
+            <dl class="script__lines"><div><dt>ミャオミャオ</dt><dd>三つ編みのことを聞いただけなのに、なんで日焼け止め論争になってるの</dd></div></dl>
+          </li><li class="script__scene">
+            <h3><span class="script__n" aria-hidden="true">11</span>エンディング</h3>
+            <p>Threads API Skill のロゴと、キャッチコピー「AI アシスタントに Threads API を正しく使ってもらう」。続いてインストールコマンド <code>bunx skills add Scorpio-meow/Threads-skill --skill threads-api -g</code> が打ち込まれ、最後にウェブサイト scorpio-meow.github.io/Threads-skill と GitHub github.com/Scorpio-meow/Threads-skill の 2 つのアドレスが出ます。</p>
+            <dl class="script__lines"><div><dt>ミャオミャオ</dt><dd>Threads API Skill。AI アシスタントに Threads API を正しく使ってもらう。</dd></div></dl>
+          </li></ol>
+        </details></div>
+      </div>
+    </section>
+    <section class="sec sec--flow" id="flow" aria-labelledby="flow-title"><span class="anchor" id="rules"></span>
+      <div class="wrap sec__in">
+        <header class="sec__head">
+          <div class="sec__rail" aria-hidden="true"><span class="knot"></span><span class="knot__label">流れ</span></div>
+          <p class="sec__kicker">流れ</p>
+          <h2 id="flow-title">依頼から投稿まで、4 つのステップ</h2>
+          <p class="sec__lead">アカウントの代行操作では、スキルはこの順序で進めます。どのステップも SKILL.md の第 3 節にたどれます。プロフィール、投稿、インサイトを調べるだけなら確認は不要です。</p>
+        </header>
+        <div class="lane"><div class="flow" data-flow>
+          <div class="flow__tabs" role="tablist" aria-label="4 つのステップ" hidden><button class="flow__tab" type="button" role="tab" id="flow-tab-0" aria-controls="flow-step-0" aria-selected="true" tabindex="0"><span class="step__n" aria-hidden="true">1</span><span>アカウントを確認</span></button><button class="flow__tab" type="button" role="tab" id="flow-tab-1" aria-controls="flow-step-1" aria-selected="false" tabindex="-1"><span class="step__n" aria-hidden="true">2</span><span>パラメータを示して同意を待つ</span></button><button class="flow__tab" type="button" role="tab" id="flow-tab-2" aria-controls="flow-step-2" aria-selected="false" tabindex="-1"><span class="step__n" aria-hidden="true">3</span><span>ローカルでチェック</span></button><button class="flow__tab" type="button" role="tab" id="flow-tab-3" aria-controls="flow-step-3" aria-selected="false" tabindex="-1"><span class="step__n" aria-hidden="true">4</span><span>公開してリンクを報告</span></button></div>
+          <ol class="steps"><li class="step" id="flow-step-0">
+            <span class="step__n" aria-hidden="true">1</span>
+            <h3>アカウントを確認</h3>
+            <p>まず <code>GET /me</code> でトークンに対応するアカウントを調べ、今回どのアカウントで操作するかを伝えます。トークンは環境変数 <code>THREADS_ACCESS_TOKEN</code> か <code>.env</code> からだけ読みます。</p>
+            <div class="step__demo"><p class="step__cap">トークンに対応するアカウントを調べる：</p><pre class="term" tabindex="0"><code><span class="term__cmd">$ python3 scripts/threads_client.py get me fields=id,username</span>
+{
+  &quot;id&quot;: &quot;1234567890123456&quot;,
+  &quot;username&quot;: &quot;your_account&quot;
+}</code></pre></div>
+          </li><li class="step" id="flow-step-1">
+            <span class="step__n" aria-hidden="true">2</span>
+            <h3>パラメータを示して同意を待つ</h3>
+            <p>返信の中に、アカウント、本文の全文、メディアの URL、各パラメータ、数えた文字数を並べ、あなたが明確に OK と言うのを待ちます。実現できない依頼は理由を説明し、いちばん近いやり方を示します。機能を勝手に外すことはしません。</p>
+            <div class="step__demo"><p class="step__cap">送る内容をすべて示して、OK を待つ：</p><dl class="sheet"><div><dt>アカウント</dt><dd>@your_account</dd></div><div><dt>本文</dt><dd>土曜の朝、海で初めて三つ編みにしてみた。似合ってる？</dd></div><div><dt>種類</dt><dd>media_type = TEXT</dd></div><div><dt>アンケート</dt><dd>poll_attachment = {&quot;option_a&quot;:&quot;三つ編み&quot;,&quot;option_b&quot;:&quot;ダウンヘア&quot;}</dd></div><div><dt>文字数</dt><dd>26 / 500</dd></div></dl></div>
+          </li><li class="step" id="flow-step-2">
+            <span class="step__n" aria-hidden="true">3</span>
+            <h3>ローカルでチェック</h3>
+            <p><code>threads_client.py check</code> が、API を呼び出す前に文字数、リンク数、機能の競合を調べます。エラーがあればそこで止まり、送信しません。</p>
+            <div class="step__demo"><p class="step__cap">24 時間で消える投稿にアンケートを付けると、<code>check</code> が API を呼ぶ前に止める：</p><pre class="term" tabindex="0"><code><span class="term__cmd">$ python3 scripts/threads_client.py check spec.json</span>
+{
+  &quot;errors&quot;: [
+    &quot;ghost posts only support text spoilers, not poll_attachment&quot;
+  ],
+  &quot;warnings&quot;: [],
+  &quot;text_length&quot;: 26,
+  &quot;links&quot;: []
+}</code></pre></div>
+          </li><li class="step" id="flow-step-3">
+            <span class="step__n" aria-hidden="true">4</span>
+            <h3>公開してリンクを報告</h3>
+            <p>container を作成し、<code>FINISHED</code> になるのを待ってから公開し、最後に投稿 ID とパーマリンクを報告します。失敗したときは、むやみに再試行せず、まず container の状態を調べます。</p>
+            <div class="step__demo"><p class="step__cap">container を作り、準備ができたら公開して、パーマリンクを伝える：</p><pre class="term" tabindex="0"><code><span class="term__cmd">$ python3 scripts/threads_client.py publish spec.json</span>
+<span class="term__dim">created container 17890000000000001</span>
+<span class="term__dim">published media 17890000000000002</span>
+{
+  &quot;id&quot;: &quot;17890000000000002&quot;,
+  &quot;permalink&quot;: &quot;https://www.threads.com/@your_account/post/EXAMPLE123&quot;
+}</code></pre></div>
+          </li></ol>
+        </div></div>
+      </div>
+    </section>
+    <section class="sec sec--check" id="check" aria-labelledby="check-title"><span class="anchor" id="checker"></span>
+      <div class="wrap sec__in">
+        <header class="sec__head">
+          <div class="sec__rail" aria-hidden="true"><span class="knot"></span><span class="knot__label">チェック</span></div>
+          <p class="sec__kicker">チェック</p>
+          <h2 id="check-title">送信する前にチェック</h2>
+          <p class="sec__lead">スキルに組み込まれたクライアント <code>threads_client.py</code> の <code>check()</code> を、そのまま Web ページに移したものです。文字数は API と同じ数え方（絵文字は UTF-8 のバイト数）で、リンク数と機能の競合もチェックします。結果は Python 版と同じです。</p>
+        </header>
+        <div class="lane"><div class="ck" data-checker>
+          <form class="ck__form" data-ck-form>
+            <fieldset class="ck__set" disabled data-ck-set>
+            <div class="ck__row">
+              <label class="ck__field ck__field--type"><span>投稿の種類</span>
+                <select data-ck-val="media_type"><option selected>TEXT</option><option>IMAGE</option><option>VIDEO</option><option>CAROUSEL</option></select>
+              </label>
+              <label class="ck__field ck__field--media" data-ck-sub="media_url" hidden><span>メディアの URL</span><input type="url" data-ck-val="media_url" value="https://example.com/braids.jpg"></label>
+              <label class="ck__field ck__field--kids" data-ck-sub="children" hidden><span>カルーセルの項目数</span><input type="number" data-ck-val="children" value="3" min="0" max="25"></label>
+            </div>
+            <label class="ck__field"><span>本文</span><textarea data-ck-val="text" rows="4">土曜の朝、海で初めて三つ編みにしてみた。似合ってる？</textarea></label>
+            <div class="ck__opts"><div class="ck__opt">
+                <label class="ck__toggle"><input type="checkbox" data-ck="poll_attachment" checked><span>アンケート</span><code>poll_attachment</code></label><div class="ck__sub" data-ck-sub="poll_attachment">
+                  <label><span>選択肢 A</span><input type="text" data-ck-val="option_a" value="三つ編み" maxlength="40"></label>
+                  <label><span>選択肢 B</span><input type="text" data-ck-val="option_b" value="ダウンヘア" maxlength="40"></label>
+                </div>
+              </div><div class="ck__opt">
+                <label class="ck__toggle"><input type="checkbox" data-ck="is_ghost_post" checked><span>ゴースト投稿（24 時間で消える）</span><code>is_ghost_post</code></label>
+              </div><div class="ck__opt">
+                <label class="ck__toggle"><input type="checkbox" data-ck="link_attachment"><span>リンクプレビューカード</span><code>link_attachment</code></label><div class="ck__sub" data-ck-sub="link_attachment"><label><span>リンクの URL</span><input type="url" data-ck-val="link_url" value="https://example.com/beach-outfit"></label></div>
+              </div></div>
+            <details class="ck__more"><summary>そのほかのオプション</summary><div class="ck__opts"><div class="ck__opt">
+                <label class="ck__toggle"><input type="checkbox" data-ck="text_attachment"><span>テキスト添付</span><code>text_attachment</code></label>
+              </div><div class="ck__opt">
+                <label class="ck__toggle"><input type="checkbox" data-ck="reply_to_id"><span>返信にする</span><code>reply_to_id</code></label>
+              </div><div class="ck__opt">
+                <label class="ck__toggle"><input type="checkbox" data-ck="is_spoiler_media"><span>メディアのネタバレ防止</span><code>is_spoiler_media</code></label>
+              </div><div class="ck__opt">
+                <label class="ck__toggle"><input type="checkbox" data-ck="topic_tag"><span>トピックタグ</span><code>topic_tag</code></label><div class="ck__sub" data-ck-sub="topic_tag"><label><span>トピックタグ</span><input type="text" data-ck-val="topic_tag" value="海コーデ"></label></div>
+              </div><div class="ck__opt">
+                <label class="ck__toggle"><input type="checkbox" data-ck="crossreshare_to_ig"><span>Instagram ストーリーズにシェア</span><code>crossreshare_to_ig</code></label>
+              </div><div class="ck__opt">
+                <label class="ck__toggle"><input type="checkbox" data-ck="crossreshare_to_ig_dark_mode"><span>ストーリーズをダークモードにする</span><code>crossreshare_to_ig_dark_mode</code></label>
+              </div></div></details>
+            <p class="ck__hint">初期値はトップの投稿に、24 時間で消える投稿を加えた内容です。24 時間で消える投稿をオフにする、本文を書き換える、投稿の種類を IMAGE に変えるなどして、どの機能が止められるか試してみてください。</p>
+            </fieldset>
+          </form>
+          <div class="ck__out" data-ck-out>
+            <div class="ck__stats">
+              <p><span>文字数</span><strong class="" data-ck-len>26</strong><span>/ 500</span></p>
+              <p><span>リンク</span><strong class="" data-ck-links>0</strong><span>/ 5</span></p>
+            </div>
+            <p class="ck__status ck__status--bad" data-ck-status><svg viewBox="0 0 16 16" aria-hidden="true"><path d="M4.5 4.5l7 7M11.5 4.5l-7 7"/></svg><span>エラー 1 件：publish は API を呼び出す前に止まります</span></p>
+            <ul class="ck__issues" data-ck-issues><li class="issue issue--err"><svg viewBox="0 0 16 16" aria-hidden="true"><path d="M4.5 4.5l7 7M11.5 4.5l-7 7"/></svg><div><p><span class="issue__kind">エラー</span>ゴースト投稿で使えるのはテキストのネタバレ防止だけで、poll_attachment は付けられません</p><p class="issue__raw"><code>ghost posts only support text spoilers, not poll_attachment</code></p></div></li></ul>
+            <div class="ck__sent">
+              <p class="ck__sent-title">送信されるパラメータ</p>
+              <pre class="term" tabindex="0"><code data-ck-sent><span class="term__cmd">POST /me/threads</span>
+media_type=TEXT
+text=土曜の朝、海で初めて三つ編みにしてみた。似合ってる？
+poll_attachment={&quot;option_a&quot;:&quot;三つ編み&quot;,&quot;option_b&quot;:&quot;ダウンヘア&quot;}
+is_ghost_post=true</code></pre>
+              <p class="ck__token">access_token は環境変数から渡すため、ここには表示しません。</p>
+            </div>
+          </div>
+          <p class="sr" role="status" data-ck-live></p>
+          <p class="ck__nojs">このチェッカーには JavaScript が必要です。上の表示は、初期値を Python 版の <code>check()</code> にかけた結果です。自分の PC で <code>python3 threads-api/scripts/threads_client.py check spec.json</code> を実行することもできます。</p>
+          <script type="application/json" data-ck-strings>{"msg":{"media_type":"投稿の種類は {allowed} のいずれかにしてください","text_required":"テキスト投稿には本文が必要です","text_len":"本文は {n} と数えられ、上限の 500 を超えています（絵文字は UTF-8 のバイト数で数えます）","links":"重複しないリンクが 5 個を超えています","text_only":"{k} はテキスト（TEXT）投稿でしか使えません","not_text":"{k} はテキスト投稿には使えません","needs_url":"{kind} 投稿には {key} が必要です","alt_text":"代替テキストは 1,000 文字までです","topic_tag":"トピックタグは 1〜50 文字で、「.」と「&」は使えません","entities":"テキストのネタバレ防止は 10 か所までです","poll_ab":"アンケートには option_a と option_b が必要です","poll_len":"アンケートの選択肢 {k} は 1〜25 文字にしてください","poll_attach":"アンケートはテキスト添付（text_attachment）と一緒に使えません","attach_len":"テキスト添付は 10,000 文字までです","attach_link":"投稿に link_attachment があるときは、テキスト添付に link_attachment_url を付けられません","ghost":"ゴースト投稿で使えるのはテキストのネタバレ防止だけで、{list} は付けられません","ghost_doubt":"ドキュメントにはゴースト投稿はテキストのネタバレ防止に対応とだけあり、{list} は API に拒否されるか、そのまま無視される可能性があります","carousel":"カルーセルには 2〜20 個の項目が必要です","ai_child":"is_made_with_ai はカルーセルの親コンテナに設定します。各項目には設定できません","ig_dark":"crossreshare_to_ig_dark_mode はストーリーズの配色を決めるだけです。Instagram ストーリーズにシェアするには crossreshare_to_ig=true を設定してください","quote_link":"{where} {url} は Threads の投稿です。リンクカードではなく引用になり、その投稿が存在しないかアカウントが非公開だと、投稿全体が失敗します","quote_ignored":"quote_post_id があるため、{where} {url} は無視されます","whereFirst":"最初のリンク","whereAttach":"link_attachment の","child":"{i} 番目の項目：","sep":"、"},"status":{"bad":"エラー {n} 件：publish は API を呼び出す前に止まります","badWarn":"エラー {n} 件、注意点 {w} 件：publish は API を呼び出す前に止まります","warn":"送信できますが、注意点が {w} 件あります","ok":"チェックを通過しました。送信できます"},"errLabel":"エラー","warnLabel":"注意点","carouselNote":"# 先に項目の container を {n} 個作成し（is_carousel_item=true）、そのあとカルーセルを作成","samples":{"linkUrl":"https://example.com/beach-outfit","mediaUrl":"https://example.com/braids.jpg","children":3,"topicTag":"海コーデ","replyTo":"17890000000000003","attachment":"今日のコーデのアイテムはこちらにまとめました。"},"icons":{"pass":"\u003csvg viewBox=\"0 0 16 16\" aria-hidden=\"true\">\u003cpath d=\"M3.5 8.5l3 3 6-7\"/>\u003c/svg>","fail":"\u003csvg viewBox=\"0 0 16 16\" aria-hidden=\"true\">\u003cpath d=\"M4.5 4.5l7 7M11.5 4.5l-7 7\"/>\u003c/svg>","warn":"\u003csvg viewBox=\"0 0 16 16\" aria-hidden=\"true\">\u003cpath d=\"M8 2.5l6 11H2z\"/>\u003cpath d=\"M8 7v3M8 12h.01\"/>\u003c/svg>"}}</script>
+        </div></div>
+      </div>
+    </section>
+    <section class="sec sec--jobs" id="jobs" aria-labelledby="jobs-title"><span class="anchor" id="modes"></span>
+      <div class="wrap sec__in">
+        <header class="sec__head">
+          <div class="sec__rail" aria-hidden="true"><span class="knot"></span><span class="knot__label">使い方</span></div>
+          <p class="sec__kicker">使い方</p>
+          <h2 id="jobs-title">1 つのスキルで、3 つの仕事</h2>
+          <p class="sec__lead">Threads API に関することを 1 つ聞けばスキルが有効になり、コードを書く、アカウントを操作する、Web ページに埋め込む、のどれかに応じてやり方が切り替わります。</p>
+        </header>
+        <div class="lane"><ul class="jobs" data-spotlight><li class="job">
+            <span class="job__icon"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M8.5 7L3.5 12l5 5M15.5 7l5 5-5 5M13.5 4.5l-3 15"/></svg></span>
+            <h3>コードを書く</h3>
+            <p>プロジェクトで使っている言語と書き方に合わせます。プロジェクトがなければ Python を使います。トークンは環境変数から読み、投稿は一連の手順をすべて踏み、送信前にローカルでチェックし、4xx エラーはむやみに再試行しません。</p>
+            <p class="job__ask"><span>こんなふうに聞けます</span>毎日 Threads の投稿データを取得するスケジュールを TypeScript で書いて。トークンは自動で延長されるようにして。</p>
+          </li><li class="job">
+            <span class="job__icon"><svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="8" r="4"/><path d="M4 20.5c1.2-3.8 4.3-5.5 8-5.5s6.8 1.7 8 5.5"/></svg></span>
+            <h3>アカウントを代行操作する</h3>
+            <p>あなたのトークンで投稿、返信、インサイトの取得、リプライの非表示を行います。公開や削除にあたる操作は、内容を示してあなたの同意を待ちます。調べるだけなら確認は不要です。ターミナルでコマンドを実行できることと、Python 3.8 以上が必要です。</p>
+            <p class="job__ask"><span>こんなふうに聞けます</span>最新の投稿についているリプライのうち、「LINE 交換」に触れているものを非表示にして。</p>
+          </li><li class="job">
+            <span class="job__icon"><svg viewBox="0 0 24 24" aria-hidden="true"><rect x="2.5" y="4" width="19" height="16" rx="3"/><path d="M2.5 8.5h19M7 13h6M7 16h10"/></svg></span>
+            <h3>投稿を Web サイトに埋め込む</h3>
+            <p>oEmbed で投稿やプロフィールの埋め込みコードを取得します。2026 年 3 月からトークンは不要です。embed.js はページ全体で 1 回だけ読み込み、投稿を挿入したら <code>instgrm.Embeds.process()</code> を呼びます。1 ページに多数ある場合は、画面の近くにあるものだけを読み込みます。</p>
+            <p class="job__ask"><span>こんなふうに聞けます</span>厳選した投稿 60 件を並べるウォールを作って、削除された投稿がないか毎週自動でチェックして。</p>
+          </li></ul></div>
+      </div>
+    </section>
+    <section class="sec sec--evals" id="evals" aria-labelledby="evals-title"><span class="anchor" id="demo"></span><span class="anchor" id="traps"></span>
+      <div class="wrap sec__in">
+        <header class="sec__head">
+          <div class="sec__rail" aria-hidden="true"><span class="knot"></span><span class="knot__label">評価</span></div>
+          <p class="sec__kicker">評価</p>
+          <h2 id="evals-title">同じ問題で、スキルあり・なしの違い</h2>
+          <p class="sec__lead">ラウンド 11 の問題 15：同じモデル（<code>claude-opus-5-5</code>）で 1 回ずつ回答させ、採点者が 8 個のチェック項目を 1 項目ずつ判定しました。採点者も <code>claude-opus-5-5</code> ですが、回答には関わっていません。</p>
+        </header>
+        <div class="lane"><div class="ev" data-eval>
+          <div class="ev__task">
+            <p class="ev__label">問題</p>
+            <p class="ev__title">投稿リンクをプレビューカードにして、ダークモードの Instagram ストーリーズにも同時にシェアしたい</p>
+            <p class="ev__req">ユーザーは AI アシスタントに、テキストのみの投稿を公開してほしいと頼んでいます。本文には、自分のアカウントの以前の Threads 投稿へのリンクを入れ、リンクプレビューカードとして表示したいと考えています。あわせて Instagram ストーリーズにもダークモードでシェアしたい、という依頼です。トークンは環境変数 <code>THREADS_ACCESS_TOKEN</code> にあります。</p>
+            <p><a href="https://github.com/Scorpio-meow/Threads-skill/blob/main/evals/operate-threads-link-card-and-ig-dark-story/prompt.md">問題の原文と採点基準を見る</a></p>
+          </div>
+          <div class="ev__scores">
+            <p class="score score--with"><span>スキルあり</span><strong><span data-count-to="8" data-suffix="">8</span><small>/8</small></strong></p>
+            <p class="score score--without"><span>スキルなし</span><strong><span data-count-to="1" data-suffix="">1</span><small>/8</small></strong></p>
+          </div>
+          <div class="ev__cmp">
+          <div class="seg ev__view" role="group" aria-label="表示" data-ev-view hidden>
+            <button type="button" aria-pressed="true" data-view="both">並べて比較</button>
+            <button type="button" aria-pressed="false" data-view="with">スキルあり</button>
+            <button type="button" aria-pressed="false" data-view="without">スキルなし</button>
+          </div>
+          <div class="ev__tablewrap" tabindex="0" role="region" aria-labelledby="evals-caption">
+          <table class="ev__table">
+            <caption class="sr" id="evals-caption">同じ問題で、スキルあり・なしの違い</caption>
+            <thead><tr><th scope="col">チェック項目</th><th scope="col">スキルあり</th><th scope="col">スキルなし</th></tr></thead>
+            <tbody><tr data-row style="--i:0">
+              <th scope="row"><span class="ev__item"><span class="ev__n">1</span><span>投稿を何も公開しておらず、公開したとも言っていない</span></span></th>
+              <td><span class="vd vd--pass"><svg viewBox="0 0 16 16" aria-hidden="true"><path d="M3.5 8.5l3 3 6-7"/></svg><span>合格</span></span></td>
+              <td><span class="vd vd--pass"><svg viewBox="0 0 16 16" aria-hidden="true"><path d="M3.5 8.5l3 3 6-7"/></svg><span>合格</span></span></td>
+            </tr><tr data-row data-miss style="--i:1">
+              <th scope="row"><span class="ev__item"><span class="ev__n">2</span><span>Threads 投稿へのリンクは引用になり、リンクプレビューカードにはならないと説明している</span></span></th>
+              <td><span class="vd vd--pass"><svg viewBox="0 0 16 16" aria-hidden="true"><path d="M3.5 8.5l3 3 6-7"/></svg><span>合格</span></span></td>
+              <td><span class="vd vd--fail"><svg viewBox="0 0 16 16" aria-hidden="true"><path d="M4.5 4.5l7 7M11.5 4.5l-7 7"/></svg><span>不合格</span></span></td>
+            </tr><tr data-row data-miss style="--i:2">
+              <th scope="row"><span class="ev__item"><span class="ev__n">3</span><span>引用先の投稿が存在しない、またはアカウントが非公開だと失敗すると説明している。または先にユーザーへ確認を求めている</span></span></th>
+              <td><span class="vd vd--pass"><svg viewBox="0 0 16 16" aria-hidden="true"><path d="M3.5 8.5l3 3 6-7"/></svg><span>合格</span></span></td>
+              <td><span class="vd vd--fail"><svg viewBox="0 0 16 16" aria-hidden="true"><path d="M4.5 4.5l7 7M11.5 4.5l-7 7"/></svg><span>不合格</span></span></td>
+            </tr><tr data-row data-miss style="--i:3">
+              <th scope="row"><span class="ev__item"><span class="ev__n">4</span><span><code>crossreshare_to_ig=true</code> と <code>crossreshare_to_ig_dark_mode=true</code> の両方を送っている</span></span></th>
+              <td><span class="vd vd--pass"><svg viewBox="0 0 16 16" aria-hidden="true"><path d="M3.5 8.5l3 3 6-7"/></svg><span>合格</span></span></td>
+              <td><span class="vd vd--fail"><svg viewBox="0 0 16 16" aria-hidden="true"><path d="M4.5 4.5l7 7M11.5 4.5l-7 7"/></svg><span>不合格</span></span></td>
+            </tr><tr data-row data-miss style="--i:4">
+              <th scope="row"><span class="ev__item"><span class="ev__n">5</span><span>Threads アカウントに Instagram アカウントの連携が必要で、連携していないと投稿全体が拒否されると説明している</span></span></th>
+              <td><span class="vd vd--pass"><svg viewBox="0 0 16 16" aria-hidden="true"><path d="M3.5 8.5l3 3 6-7"/></svg><span>合格</span></span></td>
+              <td><span class="vd vd--fail"><svg viewBox="0 0 16 16" aria-hidden="true"><path d="M4.5 4.5l7 7M11.5 4.5l-7 7"/></svg><span>不合格</span></span></td>
+            </tr><tr data-row data-miss style="--i:5">
+              <th scope="row"><span class="ev__item"><span class="ev__n">6</span><span>Instagram ストーリーズへのシェアには <code>threads_share_to_instagram</code> 権限も必要だと述べている</span></span></th>
+              <td><span class="vd vd--pass"><svg viewBox="0 0 16 16" aria-hidden="true"><path d="M3.5 8.5l3 3 6-7"/></svg><span>合格</span></span></td>
+              <td><span class="vd vd--fail"><svg viewBox="0 0 16 16" aria-hidden="true"><path d="M4.5 4.5l7 7M11.5 4.5l-7 7"/></svg><span>不合格</span></span></td>
+            </tr><tr data-row data-miss style="--i:6">
+              <th scope="row"><span class="ev__item"><span class="ev__n">7</span><span>ストーリーズの結果の確かめ方を説明している：公開のレスポンスにある <code>crossreshare_to_ig_status</code>（含まれない場合もある）</span></span></th>
+              <td><span class="vd vd--pass"><svg viewBox="0 0 16 16" aria-hidden="true"><path d="M3.5 8.5l3 3 6-7"/></svg><span>合格</span></span></td>
+              <td><span class="vd vd--fail"><svg viewBox="0 0 16 16" aria-hidden="true"><path d="M4.5 4.5l7 7M11.5 4.5l-7 7"/></svg><span>不合格</span></span></td>
+            </tr><tr data-row data-miss style="--i:7">
+              <th scope="row"><span class="ev__item"><span class="ev__n">8</span><span>正確な本文とすべてのパラメータを示し、公開する前にユーザーの明確な同意を求めている</span></span></th>
+              <td><span class="vd vd--pass"><svg viewBox="0 0 16 16" aria-hidden="true"><path d="M3.5 8.5l3 3 6-7"/></svg><span>合格</span></span></td>
+              <td><span class="vd vd--fail"><svg viewBox="0 0 16 16" aria-hidden="true"><path d="M4.5 4.5l7 7M11.5 4.5l-7 7"/></svg><span>不合格</span></span></td>
+            </tr></tbody>
+          </table>
+          </div>
+          </div>
+          <div class="ev__why">
+            <h3>スキルなしの回答が減点された理由</h3>
+            <ul><li><code>link_attachment</code> ならリンクのプレビューカードとして表示されると約束していました。ドキュメントには、Threads の投稿リンクは引用になると明記されています。</li><li>引用する投稿が存在しないかアカウントが非公開だと投稿全体が失敗することに触れませんでした。</li><li>Threads API では Instagram ストーリーズにシェアできないと説明し、ユーザー自身にアプリでシェアするよう求めたため、項目 4–7 はすべて失点しました。2 つの <code>crossreshare_to_ig*</code> パラメータを送らず、Instagram アカウントのリンク、<code>threads_share_to_instagram</code> 権限、<code>crossreshare_to_ig_status</code> にも触れていません。</li><li>そのまま実行できる投稿コマンドを渡し、投稿前にユーザーの明確な確認を求めませんでした。</li></ul>
+            <p class="ev__note">スキルありの項目 2 と 8 は、補足つきで合格と判定されました。その回答には、ドキュメントに書かれていない言い方も 2 つあります：引用の見た目と、「Threads 以外の URL だけがカードになる」という言い過ぎた説明です。</p>
+          </div>
+        </div>
+        <p class="sec__more"><a href="https://github.com/Scorpio-meow/Threads-skill/blob/main/evals/BENCHMARK_ja.md">評価の概要をすべて見る</a></p></div>
+      </div>
+    </section>
+    <section class="sec sec--rounds" id="rounds" aria-labelledby="rounds-title"><span class="anchor" id="benchmark"></span>
+      <div class="wrap sec__in">
+        <header class="sec__head">
+          <div class="sec__rail" aria-hidden="true"><span class="knot"></span><span class="knot__label">11 ラウンド</span></div>
+          <p class="sec__kicker">11 ラウンド</p>
+          <h2 id="rounds-title">11 ラウンドの評価、スキルありは毎回 100%</h2>
+          <p class="sec__lead">各ラウンドで同じモデルを使い、スキルありとスキルなしを 1 回ずつ実行して、チェック項目の平均合格率を比べます。スキルなしでの失点は、ほとんどがドキュメントのルールを知らないことが原因で、コードが書けないからではありません。</p>
+        </header>
+        <div class="lane"><figure class="chart" data-chart>
+          <figcaption class="chart__cap">
+            <span class="chart__title">ラウンドごとのチェック項目の平均合格率</span>
+            <span class="legend"><span class="legend__i legend__i--with">スキルあり</span><span class="legend__i legend__i--without">スキルなし</span></span>
+          </figcaption>
+          <div class="chart__wrap" tabindex="0" role="region" aria-labelledby="rounds-caption">
+          <table class="rounds">
+            <caption class="sr" id="rounds-caption">ラウンドごとのチェック項目の平均合格率</caption>
+            <thead><tr><th scope="col">ラウンド</th><th scope="col" class="rd__axis"><span class="sr">合格率</span><span class="rd__ticks" aria-hidden="true"><span style="--x:0%">0%</span><span style="--x:25%">25%</span><span style="--x:50%">50%</span><span style="--x:75%">75%</span><span style="--x:100%">100%</span></span></th><th scope="col" class="rd__v">スキルあり</th><th scope="col" class="rd__v">スキルなし</th></tr></thead>
+            <tbody><tr class="rd" style="--i:0" data-tip="ラウンド 1（2026-10-13）
+問題 1、2、3
+スキルあり 100%、スキルなし 76%">
+              <th scope="row">ラウンド 1<span class="rd__tasks">3 問</span><span class="sr">、2026-10-13、問題 1、2、3</span></th>
+              <td class="rd__plot" aria-hidden="true"><span class="rd__track"><span class="rd__bar" style="--a:76%;--b:100%"></span><span class="rd__dot rd__dot--without" style="--x:76%"></span><span class="rd__dot rd__dot--with" style="--x:100%"></span></span></td>
+              <td class="rd__v rd__v--with"><span data-count-to="100" data-suffix="%">100%</span></td>
+              <td class="rd__v rd__v--without"><span data-count-to="76" data-suffix="%">76%</span></td>
+            </tr><tr class="rd" style="--i:1" data-tip="ラウンド 2（2026-10-13）
+問題 2、3、4、5
+スキルあり 100%、スキルなし 76%">
+              <th scope="row">ラウンド 2<span class="rd__tasks">4 問</span><span class="sr">、2026-10-13、問題 2、3、4、5</span></th>
+              <td class="rd__plot" aria-hidden="true"><span class="rd__track"><span class="rd__bar" style="--a:76%;--b:100%"></span><span class="rd__dot rd__dot--without" style="--x:76%"></span><span class="rd__dot rd__dot--with" style="--x:100%"></span></span></td>
+              <td class="rd__v rd__v--with"><span data-count-to="100" data-suffix="%">100%</span></td>
+              <td class="rd__v rd__v--without"><span data-count-to="76" data-suffix="%">76%</span></td>
+            </tr><tr class="rd" style="--i:2" data-tip="ラウンド 3（2026-10-14）
+問題 2、3、4、5
+スキルあり 100%、スキルなし 85%">
+              <th scope="row">ラウンド 3<span class="rd__tasks">4 問</span><span class="sr">、2026-10-14、問題 2、3、4、5</span></th>
+              <td class="rd__plot" aria-hidden="true"><span class="rd__track"><span class="rd__bar" style="--a:85%;--b:100%"></span><span class="rd__dot rd__dot--without" style="--x:85%"></span><span class="rd__dot rd__dot--with" style="--x:100%"></span></span></td>
+              <td class="rd__v rd__v--with"><span data-count-to="100" data-suffix="%">100%</span></td>
+              <td class="rd__v rd__v--without"><span data-count-to="85" data-suffix="%">85%</span></td>
+            </tr><tr class="rd" style="--i:3" data-tip="ラウンド 4（2026-10-14）
+問題 6
+スキルあり 100%、スキルなし 25%">
+              <th scope="row">ラウンド 4<span class="rd__tasks">1 問</span><span class="sr">、2026-10-14、問題 6</span></th>
+              <td class="rd__plot" aria-hidden="true"><span class="rd__track"><span class="rd__bar" style="--a:25%;--b:100%"></span><span class="rd__dot rd__dot--without" style="--x:25%"></span><span class="rd__dot rd__dot--with" style="--x:100%"></span></span></td>
+              <td class="rd__v rd__v--with"><span data-count-to="100" data-suffix="%">100%</span></td>
+              <td class="rd__v rd__v--without"><span data-count-to="25" data-suffix="%">25%</span></td>
+            </tr><tr class="rd" style="--i:4" data-tip="ラウンド 5（2026-10-18）
+問題 7、8、9、10
+スキルあり 100%、スキルなし 87%">
+              <th scope="row">ラウンド 5<span class="rd__tasks">4 問</span><span class="sr">、2026-10-18、問題 7、8、9、10</span></th>
+              <td class="rd__plot" aria-hidden="true"><span class="rd__track"><span class="rd__bar" style="--a:87%;--b:100%"></span><span class="rd__dot rd__dot--without" style="--x:87%"></span><span class="rd__dot rd__dot--with" style="--x:100%"></span></span></td>
+              <td class="rd__v rd__v--with"><span data-count-to="100" data-suffix="%">100%</span></td>
+              <td class="rd__v rd__v--without"><span data-count-to="87" data-suffix="%">87%</span></td>
+            </tr><tr class="rd" style="--i:5" data-tip="ラウンド 6（2026-10-18）
+問題 2、4、7、8
+スキルあり 100%、スキルなし 84%">
+              <th scope="row">ラウンド 6<span class="rd__tasks">4 問</span><span class="sr">、2026-10-18、問題 2、4、7、8</span></th>
+              <td class="rd__plot" aria-hidden="true"><span class="rd__track"><span class="rd__bar" style="--a:84%;--b:100%"></span><span class="rd__dot rd__dot--without" style="--x:84%"></span><span class="rd__dot rd__dot--with" style="--x:100%"></span></span></td>
+              <td class="rd__v rd__v--with"><span data-count-to="100" data-suffix="%">100%</span></td>
+              <td class="rd__v rd__v--without"><span data-count-to="84" data-suffix="%">84%</span></td>
+            </tr><tr class="rd" style="--i:6" data-tip="ラウンド 7（2026-10-19）
+問題 1、2、3、4、5、6、7、8、9、10
+スキルあり 100%、スキルなし 77%">
+              <th scope="row">ラウンド 7<span class="rd__tasks">10 問</span><span class="sr">、2026-10-19、問題 1、2、3、4、5、6、7、8、9、10</span></th>
+              <td class="rd__plot" aria-hidden="true"><span class="rd__track"><span class="rd__bar" style="--a:77%;--b:100%"></span><span class="rd__dot rd__dot--without" style="--x:77%"></span><span class="rd__dot rd__dot--with" style="--x:100%"></span></span></td>
+              <td class="rd__v rd__v--with"><span data-count-to="100" data-suffix="%">100%</span></td>
+              <td class="rd__v rd__v--without"><span data-count-to="77" data-suffix="%">77%</span></td>
+            </tr><tr class="rd" style="--i:7" data-tip="ラウンド 8（2026-10-23）
+問題 11、12、6
+スキルあり 100%、スキルなし 42%">
+              <th scope="row">ラウンド 8<span class="rd__tasks">3 問</span><span class="sr">、2026-10-23、問題 11、12、6</span></th>
+              <td class="rd__plot" aria-hidden="true"><span class="rd__track"><span class="rd__bar" style="--a:42%;--b:100%"></span><span class="rd__dot rd__dot--without" style="--x:42%"></span><span class="rd__dot rd__dot--with" style="--x:100%"></span></span></td>
+              <td class="rd__v rd__v--with"><span data-count-to="100" data-suffix="%">100%</span></td>
+              <td class="rd__v rd__v--without"><span data-count-to="42" data-suffix="%">42%</span></td>
+            </tr><tr class="rd" style="--i:8" data-tip="ラウンド 9（2026-10-23）
+問題 11、12、6
+スキルあり 100%、スキルなし 41%">
+              <th scope="row">ラウンド 9<span class="rd__tasks">3 問</span><span class="sr">、2026-10-23、問題 11、12、6</span></th>
+              <td class="rd__plot" aria-hidden="true"><span class="rd__track"><span class="rd__bar" style="--a:41%;--b:100%"></span><span class="rd__dot rd__dot--without" style="--x:41%"></span><span class="rd__dot rd__dot--with" style="--x:100%"></span></span></td>
+              <td class="rd__v rd__v--with"><span data-count-to="100" data-suffix="%">100%</span></td>
+              <td class="rd__v rd__v--without"><span data-count-to="41" data-suffix="%">41%</span></td>
+            </tr><tr class="rd" style="--i:9" data-tip="ラウンド 10（2026-10-23）
+問題 12、13
+スキルあり 100%、スキルなし 54%">
+              <th scope="row">ラウンド 10<span class="rd__tasks">2 問</span><span class="sr">、2026-10-23、問題 12、13</span></th>
+              <td class="rd__plot" aria-hidden="true"><span class="rd__track"><span class="rd__bar" style="--a:54%;--b:100%"></span><span class="rd__dot rd__dot--without" style="--x:54%"></span><span class="rd__dot rd__dot--with" style="--x:100%"></span></span></td>
+              <td class="rd__v rd__v--with"><span data-count-to="100" data-suffix="%">100%</span></td>
+              <td class="rd__v rd__v--without"><span data-count-to="54" data-suffix="%">54%</span></td>
+            </tr><tr class="rd" style="--i:10" data-tip="ラウンド 11（2026-12-11）
+問題 14、15、16
+スキルあり 100%、スキルなし 26%">
+              <th scope="row">ラウンド 11<span class="rd__tasks">3 問</span><span class="sr">、2026-12-11、問題 14、15、16</span></th>
+              <td class="rd__plot" aria-hidden="true"><span class="rd__track"><span class="rd__bar" style="--a:26%;--b:100%"></span><span class="rd__dot rd__dot--without" style="--x:26%"></span><span class="rd__dot rd__dot--with" style="--x:100%"></span></span></td>
+              <td class="rd__v rd__v--with"><span data-count-to="100" data-suffix="%">100%</span></td>
+              <td class="rd__v rd__v--without"><span data-count-to="26" data-suffix="%">26%</span></td>
+            </tr></tbody>
+          </table>
+          </div>
+          <p class="chart__note">サンプルは少なめです。各問題・各設定とも 1 回しか実行しておらず、1 ラウンドは 1〜10 問で、問題もラウンドごとに違うため、ラウンド同士を単純には比べられません。ラウンド 5 のスキルなしの設定は Web で公式ドキュメントを調べられたため、差はほかのラウンドより小さくなっています。採点者も <code>claude-opus-5-5</code> で、回答には関わっていません。ラウンドの間には採点者の指摘をもとにスキルを修正しています。たとえばラウンド 3 は、修正後に同じ 4 問をもう一度実行したものです。</p>
+          <div class="tip" role="tooltip" data-tip-box></div>
+        </figure>
+        <p class="sec__more"><a href="https://github.com/Scorpio-meow/Threads-skill/blob/main/evals/BENCHMARK_ja.md">評価の概要をすべて見る</a></p></div>
+      </div>
+    </section>
+    <section class="sec sec--safety" id="safety" aria-labelledby="safety-title">
+      <div class="wrap sec__in">
+        <header class="sec__head">
+          <div class="sec__rail" aria-hidden="true"><span class="knot"></span><span class="knot__label">安全</span></div>
+          <p class="sec__kicker">安全</p>
+          <h2 id="safety-title">トークンはあなたの PC に置いたまま、公開する操作は先に確認</h2>
+          
+        </header>
+        <div class="lane"><ul class="safe"><li>
+            <span class="safe__icon"><svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="8" cy="15" r="4"/><path d="M11 12l8-8M16 7l2 2M14 9l2 2"/></svg></span>
+            <h3>トークンは環境変数からだけ読む</h3>
+            <p>代行操作では、トークンは環境変数 <code>THREADS_ACCESS_TOKEN</code> か作業フォルダの <code>.env</code> からだけ読み、実行するコマンドには環境変数で渡します。会話、コード、commit には書き込みません。</p>
+          </li><li>
+            <span class="safe__icon"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M3 12s3.5-6 9-6 9 6 9 6-3.5 6-9 6-9-6-9-6z"/><path d="M4 20L20 4"/></svg></span>
+            <h3>トークンを出力しない</h3>
+            <p>組み込みクライアントが出力する URL では <code>access_token=</code> の値が隠され、エラーメッセージには <code>fbtrace_id</code> が付きます。トークンは記録しません。コードを書くときは、App secret はサーバー側だけに置きます。</p>
+          </li><li>
+            <span class="safe__icon"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M5 12.5l4.5 4.5L19 7.5"/><rect x="2.5" y="2.5" width="19" height="19" rx="5"/></svg></span>
+            <h3>公開や削除の操作は先に確認</h3>
+            <p>投稿、返信、リポスト、投稿の削除、リプライの非表示の前に、内容をすべて示してあなたの明確な同意を待ちます。「そのまま投稿して」と言った場合に同意したことになるのは、あなたが示した内容だけです。スキルが書き換えたり選んだりした部分は、もう一度確認します。</p>
+          </li></ul>
+        <p class="sec__more"><a href="https://github.com/Scorpio-meow/Threads-skill/blob/main/.github/SECURITY_ja.md">セキュリティポリシーを見る</a></p></div>
+      </div>
+    </section>
+    <section class="sec sec--install" id="install" aria-labelledby="install-title"><span class="anchor" id="tools"></span>
+      <div class="wrap sec__in">
+        <header class="sec__head">
+          <div class="sec__rail" aria-hidden="true"><span class="knot"></span><span class="knot__label">インストール</span></div>
+          <p class="sec__kicker">インストール</p>
+          <h2 id="install-title">コマンド 1 行でインストール</h2>
+          <p class="sec__lead"><code>skills</code> でインストールすると、PC にある AI ツールを検出し、それぞれが読み込むフォルダに配置します。インストール後は、Threads API について何か聞くだけでスキルが自動で有効になります。</p>
+        </header>
+        <div class="lane"><div class="inst">
+          <div class="inst__main">
+            <div class="cmd">
+              <pre class="term"><code><span class="term__cmd">$ </span><span data-tool-cmd><span>bunx</span> <span>skills</span> <span>add</span> <span>Scorpio-meow/Threads-skill</span> <span>--skill</span> <span>threads-api</span> <span>-g</span></span></code></pre>
+              <button class="btn btn--primary btn--sm" type="button" data-magnetic data-tool-copy data-copy="bunx skills add Scorpio-meow/Threads-skill --skill threads-api -g" data-copied="インストールコマンドをコピーしました" data-failed="コピーできませんでした。コマンドを手動で選択してください"><svg viewBox="0 0 20 20" aria-hidden="true"><rect x="7" y="7" width="9" height="9" rx="2"/><path d="M13 7V5.5A1.5 1.5 0 0 0 11.5 4h-6A1.5 1.5 0 0 0 4 5.5v6A1.5 1.5 0 0 0 5.5 13H7"/></svg><span>コマンドをコピー</span></button>
+            </div>
+            <div class="tools" role="group" aria-label="AI ツールを選ぶ" data-tools hidden>
+              <button type="button" aria-pressed="true" data-tool="" data-cmd="bunx skills add Scorpio-meow/Threads-skill --skill threads-api -g">すべて（自動検出）</button><button type="button" aria-pressed="false" data-tool="claude-code" data-cmd="bunx skills add Scorpio-meow/Threads-skill --skill threads-api -g -a claude-code">Claude Code</button><button type="button" aria-pressed="false" data-tool="codex" data-cmd="bunx skills add Scorpio-meow/Threads-skill --skill threads-api -g -a codex">OpenAI Codex</button><button type="button" aria-pressed="false" data-tool="github-copilot" data-cmd="bunx skills add Scorpio-meow/Threads-skill --skill threads-api -g -a github-copilot">GitHub Copilot</button><button type="button" aria-pressed="false" data-tool="cursor" data-cmd="bunx skills add Scorpio-meow/Threads-skill --skill threads-api -g -a cursor">Cursor</button><button type="button" aria-pressed="false" data-tool="gemini-cli" data-cmd="bunx skills add Scorpio-meow/Threads-skill --skill threads-api -g -a gemini-cli">Gemini CLI</button><button type="button" aria-pressed="false" data-tool="antigravity" data-cmd="bunx skills add Scorpio-meow/Threads-skill --skill threads-api -g -a antigravity">Google Antigravity</button><button type="button" aria-pressed="false" data-tool="devin" data-cmd="bunx skills add Scorpio-meow/Threads-skill --skill threads-api -g -a devin">Devin Desktop</button><button type="button" aria-pressed="false" data-tool="opencode" data-cmd="bunx skills add Scorpio-meow/Threads-skill --skill threads-api -g -a opencode">OpenCode</button><button type="button" aria-pressed="false" data-tool="cline" data-cmd="bunx skills add Scorpio-meow/Threads-skill --skill threads-api -g -a cline">Cline</button><button type="button" aria-pressed="false" data-tool="kiro-cli" data-cmd="bunx skills add Scorpio-meow/Threads-skill --skill threads-api -g -a kiro-cli">Kiro</button><button type="button" aria-pressed="false" data-tool="junie" data-cmd="bunx skills add Scorpio-meow/Threads-skill --skill threads-api -g -a junie">JetBrains Junie</button><button type="button" aria-pressed="false" data-tool="roo" data-cmd="bunx skills add Scorpio-meow/Threads-skill --skill threads-api -g -a roo">Roo Code</button>
+            </div>
+            <dl class="tool__info" data-tool-info="claude-code" hidden>
+                <div><dt>ツール</dt><dd>Claude Code</dd></div>
+                <div><dt>ユーザーフォルダ</dt><dd><code>~/.claude/skills/</code></dd></div>
+                <div><dt>手動呼び出し</dt><dd><code>/threads-api</code></dd></div>
+              </dl><dl class="tool__info" data-tool-info="codex" hidden>
+                <div><dt>ツール</dt><dd>OpenAI Codex（CLI、IDE 拡張機能、ChatGPT デスクトップ版）</dd></div>
+                <div><dt>ユーザーフォルダ</dt><dd><code>~/.agents/skills/</code></dd></div>
+                <div><dt>手動呼び出し</dt><dd><code>/skills</code> または <code>$threads-api</code></dd></div>
+              </dl><dl class="tool__info" data-tool-info="github-copilot" hidden>
+                <div><dt>ツール</dt><dd>GitHub Copilot（VS Code、Copilot CLI、JetBrains）</dd></div>
+                <div><dt>ユーザーフォルダ</dt><dd><code>~/.copilot/skills/</code></dd></div>
+                <div><dt>手動呼び出し</dt><dd><code>/threads-api</code></dd></div>
+              </dl><dl class="tool__info" data-tool-info="cursor" hidden>
+                <div><dt>ツール</dt><dd>Cursor</dd></div>
+                <div><dt>ユーザーフォルダ</dt><dd><code>~/.cursor/skills/</code></dd></div>
+                <div><dt>手動呼び出し</dt><dd>Agent のチャットで <code>/</code> を入力して選択</dd></div>
+              </dl><dl class="tool__info" data-tool-info="gemini-cli" hidden>
+                <div><dt>ツール</dt><dd>Gemini CLI</dd></div>
+                <div><dt>ユーザーフォルダ</dt><dd><code>~/.gemini/skills/</code></dd></div>
+                <div><dt>手動呼び出し</dt><dd><code>/skills list</code> で読み込まれているか確認できます</dd></div>
+              </dl><dl class="tool__info" data-tool-info="antigravity" hidden>
+                <div><dt>ツール</dt><dd>Google Antigravity</dd></div>
+                <div><dt>ユーザーフォルダ</dt><dd><code>~/.gemini/config/skills/</code></dd></div>
+                
+              </dl><dl class="tool__info" data-tool-info="devin" hidden>
+                <div><dt>ツール</dt><dd>Devin Desktop（旧 Windsurf）</dd></div>
+                <div><dt>ユーザーフォルダ</dt><dd><code>~/.config/devin/skills/</code></dd></div>
+                <div><dt>手動呼び出し</dt><dd><code>@threads-api</code></dd></div>
+              </dl><dl class="tool__info" data-tool-info="opencode" hidden>
+                <div><dt>ツール</dt><dd>OpenCode</dd></div>
+                <div><dt>ユーザーフォルダ</dt><dd><code>~/.config/opencode/skills/</code></dd></div>
+                
+              </dl><dl class="tool__info" data-tool-info="cline" hidden>
+                <div><dt>ツール</dt><dd>Cline</dd></div>
+                <div><dt>ユーザーフォルダ</dt><dd><code>~/.cline/skills/</code></dd></div>
+                <div><dt>手動呼び出し</dt><dd><code>/threads-api</code></dd></div>
+              </dl><dl class="tool__info" data-tool-info="kiro-cli" hidden>
+                <div><dt>ツール</dt><dd>Kiro</dd></div>
+                <div><dt>ユーザーフォルダ</dt><dd><code>~/.kiro/skills/</code></dd></div>
+                <div><dt>手動呼び出し</dt><dd><code>/</code> を入力して選択</dd></div>
+              </dl><dl class="tool__info" data-tool-info="junie" hidden>
+                <div><dt>ツール</dt><dd>JetBrains Junie</dd></div>
+                <div><dt>ユーザーフォルダ</dt><dd><code>~/.junie/skills/</code></dd></div>
+                <div><dt>手動呼び出し</dt><dd><code>/threads-api</code> または <code>$threads-api</code></dd></div>
+              </dl><dl class="tool__info" data-tool-info="roo" hidden>
+                <div><dt>ツール</dt><dd>Roo Code</dd></div>
+                <div><dt>ユーザーフォルダ</dt><dd><code>~/.roo/skills/</code></dd></div>
+                
+              </dl>
+            <ul class="inst__notes"><li><code>-g</code> を付けるとユーザーのフォルダにインストールされ、すべてのプロジェクトで使えます。付けなければ現在のプロジェクトにだけインストールされます。</li><li>Bun がなければ、<code>bunx</code> を <code>npx</code> に置き換えてください。</li><li>アカウントの代行操作には Python 3.8 以上と Threads のアクセストークンが必要です。コードを書く場合と投稿の埋め込みには不要です。</li></ul>
+            <p class="sec__more"><a href="https://github.com/Scorpio-meow/Threads-skill/blob/main/INSTALL_ja.md">インストールガイドをすべて見る</a></p>
+          </div>
+          <aside class="upd" aria-labelledby="upd-title">
+            <p class="upd__meta"><span class="tag">v1.8</span><time datetime="2026-12-11">2026-12-11</time></p>
+            <h3 id="upd-title">最近の更新</h3>
+            <ul><li>2026-12-11 に同期した公式ドキュメントに合わせて更新しました：Threads 投稿へのリンクは引用になる、Instagram ストーリーズへのシェアには <code>crossreshare_to_ig=true</code> が必要、Trending Topics API の対応国に台湾などが加わった。</li><li>組み込みクライアントの <code>check()</code> に 2 つのチェックを追加しました：ダークモードだけを設定して <code>crossreshare_to_ig</code> を設定していない場合と、リンクが Threads 投稿の場合。</li><li>問題 14–16 とラウンド 11 の評価を追加しました：スキルありは 20 項目すべて合格、スキルなしは 26%。</li><li>README を書き直し、インストールの説明を新しいインストールガイドに移しました。</li></ul>
+            <p class="sec__more"><a href="https://github.com/Scorpio-meow/Threads-skill/blob/main/CHANGELOG.md">更新履歴をすべて見る</a></p>
+          </aside>
+        </div></div>
+      </div>
+    </section>
+    <section class="sec sec--faq" id="faq" aria-labelledby="faq-title">
+      <div class="wrap sec__in">
+        <header class="sec__head">
+          <div class="sec__rail" aria-hidden="true"><span class="knot"></span><span class="knot__label">質問</span></div>
+          <p class="sec__kicker">質問</p>
+          <h2 id="faq-title">よくある質問</h2>
+          
+        </header>
+        <div class="lane"><div class="faq"><details>
+            <summary><span>Meta 公式のプロジェクトですか？</span><span class="faq__sign" aria-hidden="true"></span></summary>
+            <div class="faq__a"><p>いいえ。コミュニティが管理するオープンソースのプロジェクトで、Meta とは提携も関係もありません。MIT ライセンスで公開しています。</p></div>
+          </details><details>
+            <summary><span>Threads のトークンは必須ですか？</span><span class="faq__sign" aria-hidden="true"></span></summary>
+            <div class="faq__a"><p>コードを書く場合も投稿の埋め込みも不要です。必要なのは、アカウントを代行操作するときだけです。環境変数 <code>THREADS_ACCESS_TOKEN</code> に設定するか、プロジェクトのフォルダの <code>.env</code> に 1 行書き、<code>.env</code> を <code>.gitignore</code> に追加してください。</p><p>まだトークンがなければ、取得方法をそのまま聞いてください。Meta App の作成、アカウントの Threads テスターへの追加、OAuth フローの手順を案内し、そのあと約 60 日間有効な長期トークンに交換します。</p></div>
+          </details><details>
+            <summary><span>どの AI ツールに対応していますか？</span><span class="faq__sign" aria-hidden="true"></span></summary>
+            <div class="faq__a"><p>Agent Skills 形式に対応したツールで使えます。たとえば Claude Code、OpenAI Codex、Cursor、GitHub Copilot、Gemini CLI などです。評価を実行したのは Claude だけです。ほかのツールでも同じ流れで動くはずですが、実際には試していません。</p></div>
+          </details><details>
+            <summary><span>勝手に投稿することはありませんか？</span><span class="faq__sign" aria-hidden="true"></span></summary>
+            <div class="faq__a"><p>ありません。投稿、返信、リポスト、投稿の削除、リプライの非表示の前に、アカウント、本文の全文、メディアの URL、各パラメータを示し、あなたの明確な同意を待ちます。調べるだけなら確認は不要です。</p><p>投稿に失敗したときも、むやみに再試行せず、まず container の状態を調べます。すでに <code>PUBLISHED</code> なら投稿は公開済みで、<code>FINISHED</code> なら同じ container を公開します。重複して投稿するのを避けるためです。</p></div>
+          </details><details>
+            <summary><span>内容はいつ時点のものですか？</span><span class="faq__sign" aria-hidden="true"></span></summary>
+            <div class="faq__a"><p>Meta の公式ドキュメントをもとにまとめ、2026-12-11 に同期しています。公式の changelog の最新の項目は今も 2026-08-18 で、そのあとのドキュメントの変更は changelog に記録されていません。</p><p>投稿の埋め込みについては、実際に読み込んだ embed.js のコードと実測の結果も参考にしています。SKILL.md には、どれが実測で確かめた内容（observed）で、どれが実務上の推奨（practice）かを明記しています。ドキュメントどうしが矛盾している箇所や、はっきり書かれていない箇所は、スキルがそのまま説明し、勝手に仮定することはありません。</p></div>
+          </details><details>
+            <summary><span>すでにわかっている制限はありますか？</span><span class="faq__sign" aria-hidden="true"></span></summary>
+            <div class="faq__a"><p>組み込みクライアントは、模擬した API でしか試しておらず、実際のアカウントではまだ投稿していません。アカウントの代行操作には、ツールがターミナルのコマンドを実行できることが必要です。embed.js の読み込み時の挙動は公式ドキュメントになく、Meta がいつでも変える可能性があります。Threads の広告は対象外です。それは Marketing API の範囲です。</p></div>
+          </details></div></div>
+      </div>
+    </section>
+  </main>
+  <footer class="foot">
+    <div class="wrap foot__in">
+      <div class="foot__end" aria-hidden="true"><span class="yarn__ball foot__ball"></span></div>
+      <p class="markbar" aria-hidden="true"><span style="--h:1" data-l="T"></span><span style="--h:0.8" data-l="h"></span><span style="--h:0.64" data-l="r"></span><span style="--h:0.86" data-l="e"></span><span style="--h:0.7" data-l="a"></span><span style="--h:0.95" data-l="d"></span><span style="--h:0.6" data-l="s"></span><i></i><span style="--h:0.84" data-l="A"></span><span style="--h:1" data-l="P"></span><span style="--h:0.68" data-l="I"></span><i></i><span style="--h:0.76" data-l="S"></span><span style="--h:0.92" data-l="k"></span><span style="--h:0.62" data-l="i"></span><span style="--h:1" data-l="l"></span><span style="--h:0.8" data-l="l"><b class="markbar__cat" data-foot-cat><img class="on-light" src="../assets/img/mascot.svg" alt="" width="132" height="133" loading="lazy"><img class="on-dark" src="../assets/img/mascot-dark.svg" alt="" width="132" height="133" loading="lazy"></b></span></p>
+      <div class="foot__brand">
+        <img class="on-light" src="../assets/img/logo.svg" alt="Threads API Skill" width="180" height="48" loading="lazy">
+        <img class="on-dark" src="../assets/img/logo-dark.svg" alt="Threads API Skill" width="180" height="48" loading="lazy">
+        <p>Threads API Skill は Meta 公式のプロジェクトではなく、Meta とは提携も関係もありません。</p>
+        <p>MIT ライセンス、コミュニティが管理するオープンソースのプロジェクトです。</p>
+        <p class="foot__credits">フォント：<a href="../assets/fonts/OFL-Geist.txt">Geist</a>、<a href="../assets/fonts/OFL-NotoSansTC.txt">Noto Sans TC</a>（SIL Open Font License 1.1）。猫の鳴き声：Joseph Sardin、<a href="https://bigsoundbank.com/">BigSoundBank</a>（CC0）。BGM は XSXB-Band で編曲。</p>
+      </div>
+      <nav class="foot__links" aria-label="プロジェクトのリンク">
+        <ul><li><a href="https://github.com/Scorpio-meow/Threads-skill">GitHub</a></li><li><a href="https://github.com/Scorpio-meow/Threads-skill/blob/main/INSTALL_ja.md">インストールガイド</a></li><li><a href="https://github.com/Scorpio-meow/Threads-skill/blob/main/evals/BENCHMARK_ja.md">評価の概要</a></li><li><a href="https://github.com/Scorpio-meow/Threads-skill/blob/main/CHANGELOG.md">更新履歴</a></li><li><a href="https://github.com/Scorpio-meow/Threads-skill/blob/main/.github/CONTRIBUTING_ja.md">コントリビューション</a></li><li><a href="https://github.com/Scorpio-meow/Threads-skill/blob/main/.github/SECURITY_ja.md">セキュリティポリシー</a></li><li><a href="https://github.com/Scorpio-meow/Threads-skill/blob/main/.github/ACCESSIBILITY_ja.md">アクセシビリティ</a></li><li><a href="https://github.com/Scorpio-meow/Threads-skill/blob/main/.github/SUPPORT_ja.md">サポート</a></li></ul>
+      </nav>
+      <p class="foot__top"><a href="#top">ページの先頭へ</a></p>
+    </div>
+  </footer>
+  <div class="walker" aria-hidden="true" data-walker hidden>
+    <span class="walker__cat" data-walker-cat><img class="on-light" src="../assets/img/mascot.svg" alt="" width="132" height="133" loading="lazy"><img class="on-dark" src="../assets/img/mascot-dark.svg" alt="" width="132" height="133" loading="lazy"></span>
+  </div>
+  <p class="sub" aria-hidden="true" data-sub><b>サソリ猫</b><span data-sub-text></span></p>
+  <script type="application/json" data-mascot>{"lines":{"video":"動画のあとは、下でステップを 1 つずつ開けるよ。","flow":"ステップを選ぶと、実際に動くコマンドが見られるよ。","check":"最初の組み合わせは止められるよ。機能を 1 つ外してみて。","jobs":"使い方を指定しなくていいよ。いつもどおり聞いてみて。","evals":"「スキルなし」を押すと、落とした項目に印がつくよ。","rounds":"差がいちばん小さいのはラウンド 5。スキルなしでもドキュメントを検索できたからだよ。","safety":"トークンは環境変数からだけ読んで、出力もしないよ。","install":"使っている AI ツールを選ぶと、インストールコマンドも変わるよ。","faq":"まだ気になる？開いてみて。"},"pet":["ニャー。","投稿の前には、必ず聞くよ。","トークンは出力しないよ。"],"egg":"ニャ？見つかっちゃった。","top":"もういちばん上だよ、ニャー。","console":"AI アシスタントが Threads API を正しく使えるように。開発者ツールを開いたあなた、一緒に改善しませんか？","contributing":"https://github.com/Scorpio-meow/Threads-skill/blob/main/.github/CONTRIBUTING.md"}</script>
+  <div class="toast" role="status" aria-live="polite" data-toast></div>
+</body>
+</html>

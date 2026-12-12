@@ -23,7 +23,7 @@ issue와 PR은 번체 중국어, 영어, 일본어, 한국어 중 어느 언어�
 | [`threads-api/SKILL.md`](/threads-api/SKILL.md) | 스킬 본체. 영어, 총 14개 섹션 |
 | [`threads-api/scripts/threads_client.py`](/threads-api/scripts/threads_client.py) | 참고 클라이언트. 사용법은 SKILL.md 14절 |
 | [`evals/`](/evals/) | 평가. 1–13번 문제는 `evals.json`에 있고, 14번 문제부터는 문제마다 폴더 하나(`prompt.md`, `case.yaml`, `graders/`). `BENCHMARK*.md`는 요약(4개 언어), `benchmark.json`은 항목별 판정 |
-| [`docs/`](/docs/) | 소개 사이트. `main`의 `/docs`에서 GitHub Pages로 게시 |
+| [`docs/`](/docs/) | 소개 사이트. [`.github/workflows/pages.yml`](/.github/workflows/pages.yml)이 GitHub Pages로 배포(`docs/_src` 제외). `sitemap.xml`은 배포할 때 만들며 저장소에는 두지 않음 |
 | `README*.md` | 프로젝트 설명(4개 언어) |
 | `INSTALL*.md` | 설치 가이드(4개 언어) |
 | [`CHANGELOG.md`](/CHANGELOG.md) | 변경 이력(번체 중국어만) |
@@ -35,7 +35,7 @@ issue와 PR은 번체 중국어, 영어, 일본어, 한국어 중 어느 언어�
 - 공식 문서에 근거한 내용은 원래 의미대로 적으세요. 문서에 없는 엔지니어링 경험에 따른 권장 사항에는 *(practice)*를, 문서에는 없지만 실제 테스트에서 확인한 동작에는 *(observed)*를 붙이고 확인한 연월도 적어 주세요.
 - 공식 문서끼리 서로 맞지 않거나 분명하지 않은 부분은 추측으로 채우지 말고 그대로 적으세요.
 - 참고 클라이언트 `threads-api/scripts/threads_client.py`는 Python 표준 라이브러리만 사용하며, Python 3.8 이상에서 동작해야 합니다. 명령어나 spec 형식을 바꾸면 14절의 사용법도 함께 고치세요.
-- 사이트의 "보내기 전에 먼저 검사"는 `threads_client.py`의 `check()`를 JS로 옮긴 것([`docs/assets/js/client.js`](/docs/assets/js/client.js))입니다. `check()`를 바꾸면 JS 버전도 함께 수정하고, 같은 spec에 대해 오류, 경고, 글자 수, 링크 수가 양쪽에서 같게 나오는지 확인하세요.
+- 사이트의 "보내기 전에 먼저 검사"는 `threads_client.py`의 `check()`를 JS로 옮긴 것([`docs/assets/js/client.js`](/docs/assets/js/client.js))입니다. `check()`를 바꾸면 JS 버전도 함께 수정하고, `docs/_src`에서 `PYTHON`(Python 3.8 이상 인터프리터)을 설정하고 `bun run test`를 실행해 같은 spec에 대해 오류, 경고, 글자 수, 링크 수가 양쪽에서 같게 나오는지 확인하세요. 새 검사의 케이스는 [`check-parity.test.ts`](/docs/_src/test/check-parity.test.ts)에 추가하세요.
 - 스킬 내용(`scripts/` 포함)을 바꾸면 SKILL.md 프런트매터의 `metadata.version`을 올리세요(예: 1.1 → 1.2). 변경 이력과 Agensi에서도 같은 번호를 씁니다.
 
 ## 평가 다시 실행하기
@@ -46,9 +46,13 @@ issue와 PR은 번체 중국어, 영어, 일본어, 한국어 중 어느 언어�
 
 ## 사이트 수정하기
 
-- 빌드 단계가 없는 정적 사이트입니다. 브라우저에서 `docs/index.html`을 열면 미리 볼 수 있고, 저장소 루트에서 `bunx serve docs`를 실행해도 됩니다.
-- 번체 중국어 텍스트는 `docs/index.html`에 직접 들어 있고, 영어·일본어·한국어 텍스트는 `docs/assets/js/lang/{en,ja,ko}.js`에 `data-i18n` 키로 대응되어 있습니다. 스크립트가 만드는 번체 중국어 메시지는 `docs/assets/js/lang/zh.js`에 있습니다.
-- 사이트에도 테스트 결과, 문서 동기화 날짜, 각 섹션의 주요 수치가 실려 있으니 바뀌면 함께 업데이트하세요. 공식 문서를 다시 동기화하면 README 상단의 "docs synced" 배지 날짜도 바꾸세요.
+- 네 언어의 페이지(`docs/index.html`, `docs/en/`, `docs/ja/`, `docs/ko/`)는 [`docs/_src`](/docs/_src/)의 빌드 스크립트가 만듭니다. 이 HTML은 직접 고치지 마세요. 템플릿이나 텍스트를 바꾼 뒤 `docs/_src`에서 `bun install`, 이어서 `bun run build`를 실행하고, 생성된 파일도 함께 커밋하세요.
+- 빌드에는 환경 변수 두 개가 필요합니다. `PYTHON`은 `threads_client.py check`를 실행할 Python 3.8 이상 인터프리터이고, `NOTO_SANS_TC`는 Noto Sans TC 글꼴 파일 경로입니다. 빌드할 때 페이지에 쓰인 글자만 서브셋으로 만들어 `docs/assets/fonts/noto-sans-tc.woff2`에 저장합니다.
+- 텍스트는 `docs/_src/site/strings/{zh,en,ja,ko}.json`, 레이아웃은 `docs/_src/site/page.ts`와 `sections.ts`, 스타일과 스크립트는 `docs/assets/css/site.css`와 `docs/assets/js/site.js`에 있습니다. 네 언어 파일의 키는 같아야 하며, 빠지거나 남는 키가 있으면 빌드가 실패합니다.
+- 버전, 문서 동기화 날짜, 평가 결과, 라운드별 통과율, 설치 명령은 빌드할 때 SKILL.md, CHANGELOG.md, `evals/benchmark.json`, `evals/BENCHMARK*.md`, README에서 읽어 옵니다. 이 파일들이 바뀌면 다시 빌드하세요. "최근 업데이트" 목록은 직접 쓰며, 버전은 CHANGELOG의 최신 버전과 같아야 합니다. 다르면 빌드가 실패합니다. 공식 문서를 다시 동기화하면 README 상단의 "docs synced" 배지 날짜도 바꾸세요.
+- 첫 화면 대화의 검사 결과는 빌드할 때 실제로 `threads_client.py check`를 실행해 얻은 것입니다. 보내기 전 검사의 기본 내용도 Python과 JS로 각각 검사하며, 결과가 다르면 빌드가 실패합니다.
+- 공유용 OG 이미지는 `CHROME_PATH=<Chrome 또는 Chromium 실행 파일> bun run og`로, 로고와 파비콘은 `bun run logo`로 만듭니다.
+- 미리 보려면 저장소 루트에서 `bunx serve docs`를 실행하세요.
 - 사이트를 수정할 때 [ACCESSIBILITY.md](/.github/ACCESSIBILITY_ko.md)에 적힌 지원 항목이 후퇴하지 않게 해 주세요.
 
 ## 문서와 번역
