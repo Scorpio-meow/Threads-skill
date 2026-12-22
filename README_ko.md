@@ -22,7 +22,7 @@ AI 어시스턴트가 Meta Threads API를 제대로 다룰 수 있게 해 줍니
 
 > 이 프로젝트는 Meta 공식 프로젝트가 아닙니다.
 
-스킬은 [Agent Skills](https://agentskills.io) 오픈 형식(폴더 하나와 `SKILL.md` 파일 하나)을 따르므로 Claude Code, Claude 앱, ChatGPT, OpenAI Codex, GitHub Copilot, Cursor, Gemini CLI, Devin Desktop(구 Windsurf), OpenCode 등 10가지가 넘는 도구에 설치할 수 있습니다. 내용은 Meta 공식 문서(2026-12-11 동기화)와 embed.js 실측을 바탕으로 정리했습니다. 스킬 자체는 영어로 작성되어 있지만 AI 어시스턴트는 여러분의 언어로 답하며, 아래에서는 Claude를 예로 듭니다.
+스킬은 [Agent Skills](https://agentskills.io) 오픈 형식(폴더 하나와 `SKILL.md` 파일 하나)을 따르므로 Claude Code, Claude 앱, ChatGPT, OpenAI Codex, GitHub Copilot, Cursor, Gemini CLI, Devin Desktop(구 Windsurf), OpenCode 등 10가지가 넘는 도구에 설치할 수 있습니다. 내용은 Meta 공식 문서(2026-12-22 동기화)와 embed.js 실측을 바탕으로 정리했습니다. 스킬 자체는 영어로 작성되어 있지만 AI 어시스턴트는 여러분의 언어로 답하며, 아래에서는 Claude를 예로 듭니다.
 
 https://github.com/user-attachments/assets/155e8ce8-7eba-47c2-a654-95406041771c
 
@@ -81,7 +81,7 @@ Claude는 다음 순서로 진행합니다.
 
 Claude는 이렇게 처리합니다.
 
-- 임베드 코드는 oEmbed로 가져오거나(2026년 3월부터 토큰 불필요; 게시물과 프로필 모두 임베드할 수 있고, 라이트, 다크, 자동 중에서 고를 수 있음), 검증된 URL로 임베드 마크업을 직접 만듭니다. 저장해 둔 HTML을 innerHTML로 넣지 않으며, 비교와 중복 제거에는 게시물 단축 코드를 씁니다.
+- 임베드 코드는 oEmbed로 가져오거나(2026년 3월부터 토큰 불필요; 게시물과 프로필 모두 임베드할 수 있고, 라이트, 다크, 자동 중에서 고를 수 있음), 검증된 URL로 임베드 마크업을 직접 만듭니다. 저장해 둔 HTML을 innerHTML로 넣지 않습니다. `threads.com/share/` 공유 링크는 먼저 oEmbed로 게시물 URL로 바꾸고, 비교와 중복 제거에는 게시물 단축 코드를 씁니다.
 - embed.js는 페이지에서 한 번만 로드하고, 게시물을 추가한 뒤 `window.instgrm.Embeds.process()`를 호출합니다. CSP에서 `https://www.threads.com`을 허용해야 한다는 점도 알려 줍니다.
 - embed.js를 로드할 수 없는 곳(엄격한 CSP, Chrome 확장 프로그램 페이지)에서는 iframe으로 `/embed/`를 직접 임베드하고, 임베드 페이지가 보고하는 순수 숫자 높이에 맞춰 크기를 조정합니다. 다크 테마에는 `?theme=dark`를 붙입니다.
 - 대량으로 임베드할 때는 화면 근처의 게시물만 순서대로 불러옵니다. 이렇게 해서 레이트 리밋을 피하고, 화면 밖의 임베드가 높이를 0으로 보고하고 사라지는 것도 막습니다. 실패한 게시물은 원문 링크가 있는 대체 카드로 바꾸고, 실패가 이어지면 잠시 멈춥니다.
@@ -197,8 +197,8 @@ python3 threads-api/scripts/threads_client.py delete <media-id>           # 게�
 - 테스트는 Claude에서만 진행했으며, 다른 도구에서는 실제로 검증하지 않았습니다.
 - 공식 문서에는 서로 모순되거나 불분명한 부분이 몇 군데 있습니다. 예를 들어 oEmbed에 토큰이 필요한지, 고스트 게시물에 지원하지 않는 기능을 붙이면 API가 오류를 내는지 그냥 무시하는지, webhook에 App Review가 필요한지 등입니다.
 - embed.js의 로딩 동작과 임베드 페이지의 높이 보고는 공식 문서에 없으며, 2026년 10–11월에 embed.js를 읽고 직접 테스트한 결과와 실제 프로젝트 두 개의 경험에서 나온 것입니다. Meta가 언제든 바꿀 수 있습니다.
-- 1.6, 1.7 버전의 변경 사항 중 일부(`is_made_with_ai`, 프로필 임베드, `theme`, 높이 0의 원인과 재시도 방법, 이미지 축소 규칙)는 아직 평가를 다시 실행하지 않았습니다. 11라운드는 1.8 변경 사항의 대부분과 Trending Topics API를 다뤘고, `Authorization` 헤더와 위치 검색의 변경 사항에는 해당하는 문제가 없습니다. 이 새 내용은 모두 아직 실제로 호출해 보지 않았습니다.
-- 공식 문서는 2026-12-11에 동기화했고, changelog의 최신 항목은 여전히 2026-08-18입니다. Meta는 changelog에 기록하지 않고 문서를 고치기도 하므로, 이후 변경 사항은 [공식 changelog](https://developers.facebook.com/documentation/threads/changelog)와 각 페이지의 문서를 따르세요.
+- 1.6, 1.7 버전의 변경 사항 중 일부(`is_made_with_ai`, 프로필 임베드, `theme`, 높이 0의 원인과 재시도 방법, 이미지 축소 규칙)는 아직 평가를 다시 실행하지 않았습니다. 11라운드는 1.8 변경 사항의 대부분과 Trending Topics API를 다뤘고, `Authorization` 헤더와 위치 검색의 변경 사항에는 해당하는 문제가 없습니다. 이 새 내용은 모두 아직 실제로 호출해 보지 않았습니다. 1.9의 공유 링크 규칙은 oEmbed와 embed.js로 실제로 시험해 봤지만, 아직 평가 문제는 없습니다.
+- 공식 문서는 2026-12-22에 동기화했고, changelog의 최신 항목은 여전히 2026-08-18입니다. Meta는 changelog에 기록하지 않고 문서를 고치기도 하므로, 이후 변경 사항은 [공식 changelog](https://developers.facebook.com/documentation/threads/changelog)와 각 페이지의 문서를 따르세요.
 - 공식 문서에 실렸던 Threads MCP server 페이지는 제목만 있는 상태로 2026-12-11 기준 `llms.txt`에서 빠졌습니다. 스킬은 이런 서버가 있다는 점만 알립니다.
 - Threads 광고(Marketing API에 속함)는 다루지 않습니다.
 

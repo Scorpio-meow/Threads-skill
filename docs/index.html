@@ -34,7 +34,7 @@
   <link rel="stylesheet" href="assets/css/site.css">
   <script>(()=>{const r=document.documentElement;r.classList.replace("no-js","js");try{const s=localStorage.getItem("tas:theme");if(s==="light"||s==="dark")r.dataset.theme=s;if(localStorage.getItem("tas:motion")==="still")r.dataset.motion="still"}catch{}})()</script>
   <script type="module" src="assets/js/site.js"></script>
-  <script type="application/ld+json">{"@context":"https://schema.org","@type":"SoftwareSourceCode","name":"Threads API Skill","description":"開源的 Agent Skill。裝進 Claude Code、Codex、Cursor 等 AI 助理後，寫串接程式、代你操作帳號、把貼文嵌入網站，每條規則都對得回 Meta 官方文件。","url":"https://scorpio-meow.github.io/Threads-skill/","codeRepository":"https://github.com/Scorpio-meow/Threads-skill","license":"https://github.com/Scorpio-meow/Threads-skill/blob/main/LICENSE","programmingLanguage":"Python","version":"1.8","inLanguage":"zh-Hant-TW"}</script>
+  <script type="application/ld+json">{"@context":"https://schema.org","@type":"SoftwareSourceCode","name":"Threads API Skill","description":"開源的 Agent Skill。裝進 Claude Code、Codex、Cursor 等 AI 助理後，寫串接程式、代你操作帳號、把貼文嵌入網站，每條規則都對得回 Meta 官方文件。","url":"https://scorpio-meow.github.io/Threads-skill/","codeRepository":"https://github.com/Scorpio-meow/Threads-skill","license":"https://github.com/Scorpio-meow/Threads-skill/blob/main/LICENSE","programmingLanguage":"Python","version":"1.9","inLanguage":"zh-Hant-TW"}</script>
 </head>
 <body>
   <a class="skip" href="#main">跳到主要內容</a>
@@ -78,7 +78,7 @@
   <main id="main">
     <section class="hero wrap" id="top">
       <div class="hero__text">
-        <p class="hero__notice"><span class="tag">v1.8</span><span>同步 2026-12-11 官方文件</span><span class="sep">開源，MIT 授權</span></p>
+        <p class="hero__notice"><span class="tag">v1.9</span><span>同步 2026-12-22 官方文件</span><span class="sep">開源，MIT 授權</span></p>
         <h1 class="hero__title"><span>讓 AI 助理用對 Threads API</span> <span class="accent">每條規則<wbr>都對得回<wbr>官方文件</span></h1>
         <p class="hero__lead">Threads API Skill 是開源的 Agent Skill。裝進 Claude Code、Codex、Cursor 等 AI 助理後，不管是寫串接程式、代你操作帳號，還是把貼文嵌入網站，都照 Meta 官方文件的規則來。</p>
         <div class="hero__actions">
@@ -326,7 +326,7 @@ is_ghost_post=true</code></pre>
           </div>
           <p class="sr" role="status" data-ck-live></p>
           <p class="ck__nojs">這個檢查工具需要 JavaScript。上面是預設內容在 Python 版 <code>check()</code> 的結果；也可以在自己的電腦執行 <code>python3 threads-api/scripts/threads_client.py check spec.json</code>。</p>
-          <script type="application/json" data-ck-strings>{"msg":{"media_type":"貼文類型必須是 {allowed}","text_required":"純文字貼文一定要有內文","text_len":"內文算起來是 {n}，超過上限 500（emoji 依 UTF-8 位元組計算）","links":"不重複的連結超過 5 個","text_only":"{k} 只能用在純文字（TEXT）貼文","not_text":"{k} 不能用在純文字貼文","needs_url":"{kind} 貼文要有 {key}","alt_text":"替代文字最多 1,000 字","topic_tag":"主題標籤要 1–50 字，不能有「.」或「&」","entities":"文字防雷最多 10 段","poll_ab":"投票一定要有 option_a 和 option_b","poll_len":"投票選項 {k} 要 1–25 字","poll_attach":"投票不能和文字附件（text_attachment）一起用","attach_len":"文字附件最多 10,000 字","attach_link":"貼文已有 link_attachment，文字附件就不能再帶 link_attachment_url","ghost":"限時貼文只支援文字防雷，不能加 {list}","ghost_doubt":"文件只說限時貼文支援文字防雷，{list} 可能被 API 拒絕，也可能直接被忽略","carousel":"輪播要有 2–20 個項目","ai_child":"is_made_with_ai 要設在輪播的父容器，不能設在項目上","ig_dark":"crossreshare_to_ig_dark_mode 只決定限時動態的配色，要分享到 IG 限時動態得設 crossreshare_to_ig=true","quote_link":"{where} {url} 是 Threads 貼文：會變成引用，不會顯示連結卡片；貼文不存在或帳號是私人時，整則發文會失敗","quote_ignored":"已設 quote_post_id，{where} {url} 會被忽略","whereFirst":"第一個連結","whereAttach":"link_attachment 的","child":"第 {i} 個項目：","sep":"、"},"status":{"bad":"{n} 個錯誤，publish 會在呼叫 API 前停下","badWarn":"{n} 個錯誤、{w} 個提醒，publish 會在呼叫 API 前停下","warn":"可以送出，但有 {w} 個提醒","ok":"檢查通過，可以送出"},"errLabel":"錯誤","warnLabel":"提醒","carouselNote":"# 先建立 {n} 個項目 container（is_carousel_item=true），再建立輪播","samples":{"linkUrl":"https://example.com/beach-outfit","mediaUrl":"https://example.com/braids.jpg","children":3,"topicTag":"海邊穿搭","replyTo":"17890000000000003","attachment":"今天這套的單品清單都在這裡。"},"icons":{"pass":"\u003csvg viewBox=\"0 0 16 16\" aria-hidden=\"true\">\u003cpath d=\"M3.5 8.5l3 3 6-7\"/>\u003c/svg>","fail":"\u003csvg viewBox=\"0 0 16 16\" aria-hidden=\"true\">\u003cpath d=\"M4.5 4.5l7 7M11.5 4.5l-7 7\"/>\u003c/svg>","warn":"\u003csvg viewBox=\"0 0 16 16\" aria-hidden=\"true\">\u003cpath d=\"M8 2.5l6 11H2z\"/>\u003cpath d=\"M8 7v3M8 12h.01\"/>\u003c/svg>"}}</script>
+          <script type="application/json" data-ck-strings>{"msg":{"media_type":"貼文類型必須是 {allowed}","text_required":"純文字貼文一定要有內文","text_len":"內文算起來是 {n}，超過上限 500（emoji 依 UTF-8 位元組計算）","links":"不重複的連結超過 5 個","text_only":"{k} 只能用在純文字（TEXT）貼文","not_text":"{k} 不能用在純文字貼文","needs_url":"{kind} 貼文要有 {key}","alt_text":"替代文字最多 1,000 字","topic_tag":"主題標籤要 1–50 字，不能有「.」或「&」","entities":"文字防雷最多 10 段","poll_ab":"投票一定要有 option_a 和 option_b","poll_len":"投票選項 {k} 要 1–25 字","poll_attach":"投票不能和文字附件（text_attachment）一起用","attach_len":"文字附件最多 10,000 字","attach_link":"貼文已有 link_attachment，文字附件就不能再帶 link_attachment_url","ghost":"限時貼文只支援文字防雷，不能加 {list}","ghost_doubt":"文件只說限時貼文支援文字防雷，{list} 可能被 API 拒絕，也可能直接被忽略","carousel":"輪播要有 2–20 個項目","ai_child":"is_made_with_ai 要設在輪播的父容器，不能設在項目上","ig_dark":"crossreshare_to_ig_dark_mode 只決定限時動態的配色，要分享到 IG 限時動態得設 crossreshare_to_ig=true","quote_link":"{where} {url} 是 Threads 貼文：會變成引用，不會顯示連結卡片；貼文不存在或無法引用（例如帳號是私人）時，整則發文會失敗","quote_ignored":"已設 quote_post_id，{where} {url} 會被忽略","whereFirst":"第一個連結","whereAttach":"link_attachment 的","child":"第 {i} 個項目：","sep":"、"},"status":{"bad":"{n} 個錯誤，publish 會在呼叫 API 前停下","badWarn":"{n} 個錯誤、{w} 個提醒，publish 會在呼叫 API 前停下","warn":"可以送出，但有 {w} 個提醒","ok":"檢查通過，可以送出"},"errLabel":"錯誤","warnLabel":"提醒","carouselNote":"# 先建立 {n} 個項目 container（is_carousel_item=true），再建立輪播","samples":{"linkUrl":"https://example.com/beach-outfit","mediaUrl":"https://example.com/braids.jpg","children":3,"topicTag":"海邊穿搭","replyTo":"17890000000000003","attachment":"今天這套的單品清單都在這裡。"},"icons":{"pass":"\u003csvg viewBox=\"0 0 16 16\" aria-hidden=\"true\">\u003cpath d=\"M3.5 8.5l3 3 6-7\"/>\u003c/svg>","fail":"\u003csvg viewBox=\"0 0 16 16\" aria-hidden=\"true\">\u003cpath d=\"M4.5 4.5l7 7M11.5 4.5l-7 7\"/>\u003c/svg>","warn":"\u003csvg viewBox=\"0 0 16 16\" aria-hidden=\"true\">\u003cpath d=\"M8 2.5l6 11H2z\"/>\u003cpath d=\"M8 7v3M8 12h.01\"/>\u003c/svg>"}}</script>
         </div></div>
       </div>
     </section>
@@ -627,9 +627,9 @@ is_ghost_post=true</code></pre>
             <p class="sec__more"><a href="https://github.com/Scorpio-meow/Threads-skill/blob/main/INSTALL.md">看完整的安裝指南</a></p>
           </div>
           <aside class="upd" aria-labelledby="upd-title">
-            <p class="upd__meta"><span class="tag">v1.8</span><time datetime="2026-12-11">2026-12-11</time></p>
+            <p class="upd__meta"><span class="tag">v1.9</span><time datetime="2026-12-22">2026-12-22</time></p>
             <h3 id="upd-title">最近更新</h3>
-            <ul><li>依 2026-12-11 同步的官方文件更新：Threads 貼文的連結會變成引用、分享到 IG 限時動態要送 <code>crossreshare_to_ig=true</code>，Trending Topics 支援的國家加入台灣等地。</li><li>內建用戶端的 <code>check()</code> 新增兩項檢查：只設深色模式卻沒設 <code>crossreshare_to_ig</code>，以及連結是 Threads 貼文。</li><li>新增第 14–16 題和第 11 輪評測：有技能 20 項全部通過，沒技能 26%。</li><li>README 改版，安裝說明搬到新的安裝指南。</li></ul>
+            <ul><li>依 2026-12-22 同步的官方文件更新：oEmbed 可以直接用 <code>threads.com/share/</code> 分享連結；自己組嵌入標記時，要先換成貼文網址才會顯示。</li><li>官方把引用失敗的條件改寫成「貼文不存在或無法引用」，技能和 <code>check()</code> 的提示跟著更新。</li><li>網站和示範影片重做：四種語言各有自己的網址，影片有中英字幕和四語文字版。</li></ul>
             <p class="sec__more"><a href="https://github.com/Scorpio-meow/Threads-skill/blob/main/CHANGELOG.md">看完整的變更記錄</a></p>
           </aside>
         </div></div>
@@ -657,7 +657,7 @@ is_ghost_post=true</code></pre>
             <div class="faq__a"><p>不會。發文、回覆、轉發、刪文、隱藏留言之前，它會列出帳號、完整內文、媒體網址和每個參數，等你明確同意。只是查資料不需要確認。</p><p>發文失敗時不會盲目重試，會先查 container 的狀態：已經是 <code>PUBLISHED</code> 就代表發出去了，<code>FINISHED</code> 就發佈同一個 container，避免重複發文。</p></div>
           </details><details>
             <summary><span>內容新到什麼時候？</span><span class="faq__sign" aria-hidden="true"></span></summary>
-            <div class="faq__a"><p>整理自 Meta 官方文件，同步到 2026-12-11。官方 changelog 最新一筆仍是 2026-08-18，之後的文件修改沒有記進 changelog。</p><p>嵌入貼文的部分另外參考實際讀取的 embed.js 程式碼和實測結果。SKILL.md 會標出哪些是實測觀察（observed）、哪些是實務建議（practice）；文件互相矛盾或沒寫清楚的地方，技能會照實說明，不會自行假設。</p></div>
+            <div class="faq__a"><p>整理自 Meta 官方文件，同步到 2026-12-22。官方 changelog 最新一筆仍是 2026-08-18，之後的文件修改沒有記進 changelog。</p><p>嵌入貼文的部分另外參考實際讀取的 embed.js 程式碼和實測結果。SKILL.md 會標出哪些是實測觀察（observed）、哪些是實務建議（practice）；文件互相矛盾或沒寫清楚的地方，技能會照實說明，不會自行假設。</p></div>
           </details><details>
             <summary><span>有哪些已知限制？</span><span class="faq__sign" aria-hidden="true"></span></summary>
             <div class="faq__a"><p>內建用戶端只在模擬的 API 上測過，還沒有對真實帳號發文。代你操作帳號需要工具能執行終端機指令。embed.js 的載入行為官方沒有文件，Meta 可能隨時改變。不涵蓋 Threads 廣告，那屬於 Marketing API。</p></div>

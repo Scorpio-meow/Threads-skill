@@ -22,7 +22,7 @@ AI アシスタントが Meta Threads API を使いこなせるようにしま�
 
 > Meta 公式のプロジェクトではありません。
 
-スキルは [Agent Skills](https://agentskills.io) オープン形式（フォルダ 1 つと `SKILL.md` 1 ファイル）を採用しているので、Claude Code、Claude アプリ、ChatGPT、OpenAI Codex、GitHub Copilot、Cursor、Gemini CLI、Devin Desktop（旧 Windsurf）、OpenCode など 10 種類以上のツールにインストールできます。内容は Meta の公式ドキュメント（2026-12-11 に同期）と embed.js の実測をもとにまとめたものです。スキル本体は英語で書かれていますが、AI アシスタントはあなたの言語で返答します。以下では Claude を例にします。
+スキルは [Agent Skills](https://agentskills.io) オープン形式（フォルダ 1 つと `SKILL.md` 1 ファイル）を採用しているので、Claude Code、Claude アプリ、ChatGPT、OpenAI Codex、GitHub Copilot、Cursor、Gemini CLI、Devin Desktop（旧 Windsurf）、OpenCode など 10 種類以上のツールにインストールできます。内容は Meta の公式ドキュメント（2026-12-22 に同期）と embed.js の実測をもとにまとめたものです。スキル本体は英語で書かれていますが、AI アシスタントはあなたの言語で返答します。以下では Claude を例にします。
 
 https://github.com/user-attachments/assets/155e8ce8-7eba-47c2-a654-95406041771c
 
@@ -81,7 +81,7 @@ Claude は次の順に進めます。
 
 Claude は次のように対応します。
 
-- 埋め込みコードは oEmbed で取得するか（2026 年 3 月からトークン不要。投稿もプロフィールも埋め込め、ライト、ダーク、自動を選べます）、検証済みの URL から埋め込み用のマークアップを組み立てます。保存しておいた HTML を innerHTML で挿入することはしません。照合や重複排除には投稿のショートコードを使います。
+- 埋め込みコードは oEmbed で取得するか（2026 年 3 月からトークン不要。投稿もプロフィールも埋め込め、ライト、ダーク、自動を選べます）、検証済みの URL から埋め込み用のマークアップを組み立てます。保存しておいた HTML を innerHTML で挿入することはしません。`threads.com/share/` の共有リンクは、先に oEmbed で投稿の URL に直します。照合や重複排除には投稿のショートコードを使います。
 - embed.js はページで 1 回だけ読み込み、投稿を追加したら `window.instgrm.Embeds.process()` を呼びます。CSP で `https://www.threads.com` を許可する必要があることも伝えます。
 - embed.js を読み込めない場所（厳しい CSP、Chrome 拡張機能のページ）では iframe で `/embed/` を直接埋め込み、埋め込みページが数値だけで報告する高さに合わせてサイズを調整します。ダークテーマには `?theme=dark` を付けます。
 - 大量に埋め込むときは、画面の近くにある投稿だけを順番に読み込み、レート制限を避けるとともに、画面外の埋め込みが高さ 0 を報告して消えてしまうのを防ぎます。失敗した投稿は元の投稿へのリンク付きの代替カードに差し替え、失敗が続いたらしばらく一時停止します。
@@ -197,8 +197,8 @@ python3 threads-api/scripts/threads_client.py delete <media-id>           # 投�
 - テストは Claude でしか実行しておらず、ほかのツールでは検証していません。
 - 公式ドキュメントには、互いに矛盾していたりあいまいだったりする箇所がいくつかあります。たとえば、oEmbed にトークンが必要かどうか、ゴースト投稿に非対応の機能を付けたときに API がエラーを返すのか無視するのか、webhook に App Review が必要かどうか、などです。
 - embed.js の読み込みの挙動と埋め込みページの高さの報告は公式ドキュメントに書かれておらず、2026 年 10–11 月に embed.js のコードを読んだ結果、実測、2 つの実際のプロジェクトでの経験に基づいています。Meta がいつ変更してもおかしくありません。
-- バージョン 1.6・1.7 の変更の一部（`is_made_with_ai`、プロフィールの埋め込み、`theme`、高さ 0 の原因と再試行の方法、画像の縮小ルール）は、まだ評価を再実行していません。ラウンド 11 は 1.8 の変更の大部分と Trending Topics API を扱っていますが、`Authorization` ヘッダーと場所の検索の変更に対応する問題はありません。これらの新しい内容はいずれもまだ実際には呼び出していません。
-- 公式ドキュメントは 2026-12-11 に同期しており、changelog の最新の項目は引き続き 2026-08-18 のものです。Meta は changelog に記載せずにドキュメントを変更することもあるため、それ以降の変更は[公式 changelog](https://developers.facebook.com/documentation/threads/changelog) と各ページのドキュメントを参照してください。
+- バージョン 1.6・1.7 の変更の一部（`is_made_with_ai`、プロフィールの埋め込み、`theme`、高さ 0 の原因と再試行の方法、画像の縮小ルール）は、まだ評価を再実行していません。ラウンド 11 は 1.8 の変更の大部分と Trending Topics API を扱っていますが、`Authorization` ヘッダーと場所の検索の変更に対応する問題はありません。これらの新しい内容はいずれもまだ実際には呼び出していません。1.9 の共有リンクのルールは oEmbed と embed.js で実際に試しましたが、対応する評価の問題はまだありません。
+- 公式ドキュメントは 2026-12-22 に同期しており、changelog の最新の項目は引き続き 2026-08-18 のものです。Meta は changelog に記載せずにドキュメントを変更することもあるため、それ以降の変更は[公式 changelog](https://developers.facebook.com/documentation/threads/changelog) と各ページのドキュメントを参照してください。
 - 公式ドキュメントには Threads MCP server のページが載っていましたが、タイトルしかないまま、2026-12-11 の時点で `llms.txt` から外れています。スキルはこれがあることを伝えるだけです。
 - Threads 広告（Marketing API の範囲）は対象外です。
 

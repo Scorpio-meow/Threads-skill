@@ -68,7 +68,7 @@ function check(spec, child = false) {
     const card = first ? (textUrls(text)[0] || "") : String(att);
     if (THREADS_POST.test(card)) {
       if (truthy(spec.quote_post_id)) add(w, "quote_ignored", `${where} ${card} is ignored: quote_post_id is quoted instead`, { url: card, first });
-      else add(w, "quote_link", `${where} ${card} is a Threads post: it is quoted instead of shown as a link card, and the request fails if the post is missing or private`, { url: card, first });
+      else add(w, "quote_link", `${where} ${card} is a Threads post: it is quoted instead of shown as a link card, and the request fails if the post is missing or can't be quoted`, { url: card, first });
     }
   }
   if (truthy(spec.is_ghost_post)) {

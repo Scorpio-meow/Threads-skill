@@ -176,7 +176,7 @@ def check(spec, child=False):
             w.append(f"{where} {card} is ignored: quote_post_id is quoted instead"
                      if spec.get("quote_post_id") else
                      f"{where} {card} is a Threads post: it is quoted instead of shown "
-                     "as a link card, and the request fails if the post is missing or private")
+                     "as a link card, and the request fails if the post is missing or can't be quoted")
     if spec.get("is_ghost_post"):
         bad = [k for k in GHOST_BLOCKED if spec.get(k)]
         if bad:

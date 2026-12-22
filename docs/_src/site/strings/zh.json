@@ -385,7 +385,7 @@
       "carousel": "輪播要有 2–20 個項目",
       "ai_child": "is_made_with_ai 要設在輪播的父容器，不能設在項目上",
       "ig_dark": "crossreshare_to_ig_dark_mode 只決定限時動態的配色，要分享到 IG 限時動態得設 crossreshare_to_ig=true",
-      "quote_link": "{where} {url} 是 Threads 貼文：會變成引用，不會顯示連結卡片；貼文不存在或帳號是私人時，整則發文會失敗",
+      "quote_link": "{where} {url} 是 Threads 貼文：會變成引用，不會顯示連結卡片；貼文不存在或無法引用（例如帳號是私人）時，整則發文會失敗",
       "quote_ignored": "已設 quote_post_id，{where} {url} 會被忽略",
       "whereFirst": "第一個連結",
       "whereAttach": "link_attachment 的",
@@ -492,12 +492,11 @@
     ],
     "guide": "看完整的安裝指南",
     "updateTitle": "最近更新",
-    "updateVersion": "1.8",
+    "updateVersion": "1.9",
     "updateItems": [
-      "依 2026-12-11 同步的官方文件更新：Threads 貼文的連結會變成引用、分享到 IG 限時動態要送 `crossreshare_to_ig=true`，Trending Topics 支援的國家加入台灣等地。",
-      "內建用戶端的 `check()` 新增兩項檢查：只設深色模式卻沒設 `crossreshare_to_ig`，以及連結是 Threads 貼文。",
-      "新增第 14–16 題和第 11 輪評測：有技能 20 項全部通過，沒技能 26%。",
-      "README 改版，安裝說明搬到新的安裝指南。"
+      "依 2026-12-22 同步的官方文件更新：oEmbed 可以直接用 `threads.com/share/` 分享連結；自己組嵌入標記時，要先換成貼文網址才會顯示。",
+      "官方把引用失敗的條件改寫成「貼文不存在或無法引用」，技能和 `check()` 的提示跟著更新。",
+      "網站和示範影片重做：四種語言各有自己的網址，影片有中英字幕和四語文字版。"
     ],
     "changelog": "看完整的變更記錄",
     "toolsLabel": "選擇 AI 工具",

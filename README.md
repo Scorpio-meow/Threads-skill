@@ -22,7 +22,7 @@
 
 > 本專案不是 Meta 的官方專案。
 
-技能採用 [Agent Skills](https://agentskills.io) 開放格式（一個資料夾加一份 `SKILL.md`），Claude Code、Claude 應用程式、ChatGPT、OpenAI Codex、GitHub Copilot、Cursor、Gemini CLI、Devin Desktop（原 Windsurf）、OpenCode 等十多種工具都能安裝。內容整理自 Meta 官方文件（2026-12-11 同步）和 embed.js 的實測。技能本身用英文撰寫，AI 助理會用你的語言回覆；下文以 Claude 為例。
+技能採用 [Agent Skills](https://agentskills.io) 開放格式（一個資料夾加一份 `SKILL.md`），Claude Code、Claude 應用程式、ChatGPT、OpenAI Codex、GitHub Copilot、Cursor、Gemini CLI、Devin Desktop（原 Windsurf）、OpenCode 等十多種工具都能安裝。內容整理自 Meta 官方文件（2026-12-22 同步）和 embed.js 的實測。技能本身用英文撰寫，AI 助理會用你的語言回覆；下文以 Claude 為例。
 
 https://github.com/user-attachments/assets/155e8ce8-7eba-47c2-a654-95406041771c
 
@@ -81,7 +81,7 @@ Claude 會依序：
 
 Claude 會：
 
-- 用 oEmbed 取得嵌入碼（2026 年 3 月起不需要 token；貼文和個人檔案都能嵌入，可選淺色、深色或自動），或從驗證過的網址組出嵌入標記，不把存下來的 HTML 用 innerHTML 塞進頁面；比對和去重用貼文短碼。
+- 用 oEmbed 取得嵌入碼（2026 年 3 月起不需要 token；貼文和個人檔案都能嵌入，可選淺色、深色或自動），或從驗證過的網址組出嵌入標記，不把存下來的 HTML 用 innerHTML 塞進頁面；`threads.com/share/` 分享連結先用 oEmbed 換成貼文網址；比對和去重用貼文短碼。
 - 整頁只載入一次 embed.js，新增貼文後呼叫 `window.instgrm.Embeds.process()`，並提醒 CSP 要允許 `https://www.threads.com`。
 - 不能載入 embed.js 的地方（嚴格的 CSP、Chrome 擴充功能頁面）直接用 iframe 嵌 `/embed/`，依嵌入頁回報的純數字高度調整大小，深色主題加 `?theme=dark`。
 - 大量嵌入時只依序載入畫面附近的貼文，避免被限流，也避免畫面外的嵌入回報高度 0 而消失；失敗的換成連到原文的備援卡片，連續失敗就暫停一段時間。
@@ -197,8 +197,8 @@ python3 threads-api/scripts/threads_client.py delete <media-id>           # 刪�
 - 測試只在 Claude 上跑過，其他工具沒有實測。
 - 官方文件有幾處互相矛盾或沒說清楚，例如 oEmbed 要不要帶 token、限時貼文加上不支援的功能時 API 會報錯還是直接忽略、webhook 需不需要 App Review。
 - embed.js 的載入行為和嵌入頁的高度回報官方沒有文件，是 2026 年 10–11 月讀取 embed.js、實測和兩個實際專案的經驗，Meta 可能隨時改變。
-- 1.6、1.7 版的部分修改（`is_made_with_ai`、個人檔案嵌入、`theme`、高度 0 的原因與重試方式、圖片的縮放規則）還沒有重跑評測。第 11 輪涵蓋了 1.8 的大部分修改和 Trending Topics API，`Authorization` header 和地點搜尋的修改沒有對應的題目；這些新內容都還沒有實際呼叫過。
-- 官方文件在 2026-12-11 同步，changelog 最新一筆仍是 2026-08-18。Meta 也會改文件卻不記進 changelog，之後的變動以[官方 changelog](https://developers.facebook.com/documentation/threads/changelog) 和各頁文件為準。
+- 1.6、1.7 版的部分修改（`is_made_with_ai`、個人檔案嵌入、`theme`、高度 0 的原因與重試方式、圖片的縮放規則）還沒有重跑評測。第 11 輪涵蓋了 1.8 的大部分修改和 Trending Topics API，`Authorization` header 和地點搜尋的修改沒有對應的題目；這些新內容都還沒有實際呼叫過。1.9 的分享連結規則實際用 oEmbed 和 embed.js 試過，還沒有評測題目。
+- 官方文件在 2026-12-22 同步，changelog 最新一筆仍是 2026-08-18。Meta 也會改文件卻不記進 changelog，之後的變動以[官方 changelog](https://developers.facebook.com/documentation/threads/changelog) 和各頁文件為準。
 - 官方文件曾列出 Threads MCP server，但各頁一直只有標題，2026-12-11 已從 `llms.txt` 移除；技能只提醒它存在。
 - 不涵蓋 Threads 廣告（屬於 Marketing API）。
 

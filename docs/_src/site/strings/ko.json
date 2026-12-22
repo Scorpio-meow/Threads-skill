@@ -385,7 +385,7 @@
       "carousel": "캐러셀에는 항목이 2–20개 있어야 합니다",
       "ai_child": "is_made_with_ai는 캐러셀 부모 컨테이너에 설정해야 하며, 각 항목에는 설정할 수 없습니다",
       "ig_dark": "crossreshare_to_ig_dark_mode는 스토리 색상만 정합니다. Instagram 스토리에 공유하려면 crossreshare_to_ig=true를 설정하세요",
-      "quote_link": "{where} {url}은(는) Threads 게시물입니다. 링크 카드가 아니라 인용으로 표시되며, 그 게시물이 없거나 계정이 비공개면 게시 전체가 실패합니다",
+      "quote_link": "{where} {url}은(는) Threads 게시물입니다. 링크 카드가 아니라 인용으로 표시되며, 그 게시물이 없거나 인용할 수 없으면(예: 비공개 계정) 게시 전체가 실패합니다",
       "quote_ignored": "quote_post_id가 있으므로 {where} {url}은(는) 무시됩니다",
       "whereFirst": "첫 번째 링크",
       "whereAttach": "link_attachment의",
@@ -492,12 +492,11 @@
     ],
     "guide": "설치 가이드 전체 보기",
     "updateTitle": "최근 업데이트",
-    "updateVersion": "1.8",
+    "updateVersion": "1.9",
     "updateItems": [
-      "2026-12-11에 동기화한 공식 문서에 맞춰 업데이트했습니다: Threads 게시물 링크는 인용이 되고, Instagram 스토리에 공유하려면 `crossreshare_to_ig=true`를 보내야 하며, Trending Topics가 지원하는 국가에 대만 등이 추가되었습니다.",
-      "내장 클라이언트의 `check()`에 검사 두 가지를 추가했습니다: 다크 모드만 설정하고 `crossreshare_to_ig`는 설정하지 않은 경우, 그리고 링크가 Threads 게시물인 경우입니다.",
-      "14–16번 문제와 11라운드 평가를 추가했습니다: 스킬 있음은 20개 항목 모두 통과, 스킬 없음은 26%입니다.",
-      "README를 개편하고, 설치 설명을 새 설치 가이드로 옮겼습니다."
+      "2026-12-22에 동기화한 공식 문서에 맞춰 업데이트했습니다: oEmbed는 `threads.com/share/` 공유 링크를 그대로 받지만, 임베드 마크업을 직접 만들 때는 게시물 URL로 바꿔야 표시됩니다.",
+      "공식 문서에서 인용이 실패하는 조건이 '게시물이 없거나 인용할 수 없는 경우'로 바뀌어, 스킬과 `check()`의 경고 문구도 맞췄습니다.",
+      "웹사이트와 데모 영상을 새로 만들었습니다: 네 언어마다 URL이 따로 있고, 영상에는 중국어·영어 자막과 네 언어 텍스트 버전이 있습니다."
     ],
     "changelog": "변경 이력 전체 보기",
     "toolsLabel": "AI 도구 선택",
