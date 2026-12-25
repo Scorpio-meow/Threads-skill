@@ -8,4 +8,4 @@
 | 規則有誤、安裝失敗、技能沒有啟用、網站問題 | [開 issue](https://github.com/Scorpio-meow/Threads-skill/issues/new/choose)，選對應的表單 |
 | 資安漏洞 | **不要開 issue**，照[安全政策](/.github/SECURITY.md)私下回報 |
 
-提問前可以先看 [README](/README.md) 和[安裝指南](/INSTALL.md)。不論在哪裡發言，都不要貼出 token、App secret 或任何私人資料。
+提問前可以先看 [README](/README.md) 和[安裝指南](/INSTALL.md)。不要貼出 token、App secret 或任何私人資料。

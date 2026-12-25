@@ -8,4 +8,4 @@
 | 규칙 오류, 설치 실패, 스킬이 활성화되지 않음, 사이트 문제 | [issue 열기](https://github.com/Scorpio-meow/Threads-skill/issues/new/choose) 후 해당 양식 선택 |
 | 보안 취약점 | **issue를 열지 말고** [보안 정책](/.github/SECURITY_ko.md)에 따라 비공개로 제보 |
 
-질문하기 전에 [README](/README_ko.md)와 [설치 가이드](/INSTALL_ko.md)를 확인해 주세요. 어디에 글을 쓰든 토큰, App secret, 개인 정보는 올리지 마세요.
+질문하기 전에 [README](/README_ko.md)와 [설치 가이드](/INSTALL_ko.md)를 확인해 주세요. 토큰, App secret, 개인 정보는 올리지 마세요.

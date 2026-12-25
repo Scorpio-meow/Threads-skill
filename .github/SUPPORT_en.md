@@ -8,4 +8,4 @@
 | Wrong rules, failed installs, the skill not activating, site problems | [Open an issue](https://github.com/Scorpio-meow/Threads-skill/issues/new/choose) and pick the matching form |
 | Security vulnerabilities | **Don't open an issue**; report privately as described in the [Security Policy](/.github/SECURITY_en.md) |
 
-Before asking, check the [README](/README_en.md) and the [installation guide](/INSTALL_en.md). Wherever you post, never include tokens, App secrets or any personal data.
+Before asking, check the [README](/README_en.md) and the [installation guide](/INSTALL_en.md). Never include tokens, App secrets or any personal data.

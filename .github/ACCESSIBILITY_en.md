@@ -2,47 +2,54 @@
 
 [繁體中文](/.github/ACCESSIBILITY.md) | **English** | [日本語](/.github/ACCESSIBILITY_ja.md) | [한국어](/.github/ACCESSIBILITY_ko.md)
 
-We want everyone to be able to read the [project site](https://scorpio-meow.github.io/Threads-skill/) and use its tools, whatever device, input method or assistive technology they use. The site uses WCAG 2.2 AA as its reference standard; the issues that remain are listed below.
+We want everyone to be able to use the [project site](https://scorpio-meow.github.io/Threads-skill/), whatever device, input method or assistive technology they use. The site uses WCAG 2.2 AA as its reference standard.
 
-## Scope
-
-This statement covers the project site (`docs/`). The skill itself (`threads-api/SKILL.md`), the READMEs and the other documents are plain Markdown shown on GitHub or inside AI tools, so their accessibility depends on those platforms.
+This statement covers only the project site (`docs/`). SKILL.md, the READMEs and the other documents are plain Markdown, so their accessibility depends on GitHub or the AI tool showing them.
 
 ## What's supported
 
-- **Keyboard**: every interactive element works with the keyboard. The first Tab stop is a “Skip to main content” link. The language menu, the sound and motion settings and the navigation menu on narrow screens close with Esc and return focus to their button. Code blocks, the eval table and the eleven-round chart that need horizontal scrolling can take focus with Tab and then scroll with the arrow keys; once the eleven-round chart has focus, the up and down arrow keys show each round's date and task numbers, and Esc closes them. The four steps are tabs you can switch with the arrow keys, Home and End, and steps that aren't showing can still be found with the browser's find-in-page, which switches to that step; after you pick a reply in the hero conversation, focus moves to “Pick the other one”. After you follow an in-page link (the navigation, “Back to top”, “Skip to main content”), focus moves to the target section.
+- **Keyboard**
+  - Every interactive element works with the keyboard. The first Tab stop is a “Skip to main content” link.
+  - Menus close with Esc and return focus to their button; after you follow an in-page link, focus moves to the target section.
+  - Code blocks, the eval table and the eleven-round chart can take focus with Tab and then scroll with the arrow keys. With the chart focused, the up and down arrow keys show each round's date and task numbers.
+  - The four steps switch with the arrow keys, Home and End, and steps that aren't showing can still be found with find-in-page.
 - **Focus**: every control has a solid 2 px focus outline.
-- **Contrast**: body text, secondary text, links, button text and error messages are at least 4.5:1 in both the light and dark themes; input borders and the chart's dots and lines are at least 3:1. Text on the dried-rose highlight behind the second line of the hero headline is 11.68:1 (11.47:1 in the dark theme), and the milk-tea nude lines between sections are at least 4.99:1 against the background.
-- **Not color alone**: in “Check before you send”, errors and warnings use different icons and text labels, and the status line states the number of errors; every cell of the eval table says “Pass” or “Fail” with an icon; the eleven-round chart tells with-skill and without-skill apart with filled and hollow dots, and lists the values in columns on the right. Dried rose and milk-tea nude look close to the red used for errors under green-blindness, so they only appear in decoration such as the yarn ball, the headline highlight, the lines, card borders and the bar wordmark in the footer: buttons are ink black (off-white in the dark theme), links are always underlined, and errors use only scorpion red together with an icon and text.
-- **Light and dark**: the site follows the operating system setting by default, and the button in the header switches it; the choice is remembered. Switching back to the same scheme as the operating system goes back to following it, and other open tabs switch too.
-- **Motion and autoplay**: the conversation in the hero appears one message at a time as you scroll, and messages stay once they have appeared. Nothing plays on its own, and there is no sound. Moving keyboard focus to a message that hasn't appeared yet shows it and the ones before it right away. As you scroll down, the scorpion cat walks in the margin left of the line, where it doesn't cover content and can't be clicked; when you stop, it shows a short hint as a caption at the bottom of the screen. At the footer it jumps onto the T at the left of the “Threads API Skill” bar wordmark and hops right one bar at a time until it stands on the last l (on narrow screens, where the wordmark wraps to two lines, it crouches on the s at the end of the first line, leaps over the first line to the A that starts the second and carries on from there); only one scorpion cat is on screen at a time. These lines are decoration only, screen readers don't read them, and the same content is in each section. The eval scores and the eleven-round values count up from 0 when they scroll into view; screen readers only get the final number. When the system's “reduce motion” setting is on, the whole conversation is shown at once, and the line that grows as you scroll, the walking scorpion cat, the row-by-row reveal of the eval table, the count-up, the chart's slide-in, buttons and cards moving with the pointer and smooth scrolling for in-page links are all turned off, and the scorpion cat in the footer stands on the last l without hopping. You can also turn off “Animation” in the sound and motion settings in the header for the same effect; the choice is remembered, and while the system setting is on, the switch stays off. Background music and meows are off by default and only play after you turn them on in the sound and motion settings in the header; meows only sound when you pet the scorpion cat in the hero or click the logo at the top of the page. The choice is remembered: on your next visit the sound button is marked as waiting to play and starts only when you press it. Background music pauses while the video plays; the video does not autoplay.
-- **Semantics**: there are header, navigation, main and footer landmarks, and heading levels don't skip. Each language has its own URL with the matching `<html lang>`, and the pages link to each other with `hreflang`; form fields have labels; tables have captions and mark their row and column headers with `scope`.
-- **Status messages**: “Check before you send” announces only its one-line result (for example “1 error(s)”), about 0.7 seconds after you stop typing and only when the result changes; copying the install command, a failure to load the background music, the hint shown the first time you pet the scorpion cat with meows turned off, and what the scorpion cat in the hero says are announced with `role="status"`. The theme button uses a pressed state to show whether dark mode is on.
-- **Zoom and reflow**: at a width of 320 CSS px none of the four languages needs horizontal scrolling; code blocks and tables scroll only inside their own box. Nothing overflows with the WCAG 1.4.12 text spacing settings applied. Font sizes use rem, so they follow the browser's text size setting.
-- **Touch**: the icon buttons in the header are 38 px, and 40 px on narrow screens; other buttons are at least 34 px and input fields at least 44 px tall, all meeting the WCAG 2.5.8 minimum size.
-- **No third-party resources**: fonts (Geist), images, audio and video are hosted on the site itself, and Chinese, Japanese and Korean text uses the device's built-in fonts. Loading the pages made no requests to other sites in testing.
-- **Without JavaScript**: all text content can be read, including the full conversation in the hero (showing the second reply, a regular post with the poll) and the check result for the default content; the four steps are all listed at once, without each step's sample output; buttons that need JavaScript are hidden, the scorpion cat in the hero can't be pressed, and the “Check before you send” form becomes inactive with an explanation shown instead.
-- **Printing**: the header, controls and the checker form are not printed; the full conversation in the hero (the second reply if you haven't picked one), the four steps with their sample output, the eval table, the FAQ answers and the video's text version are.
+- **Contrast**: text is at least 4.5:1 in both the light and dark themes; input borders and the chart's dots and lines are at least 3:1.
+- **Not color alone**: errors, warnings and eval results have icons and text labels, the chart tells with-skill and without-skill apart with filled and hollow dots, and links are always underlined.
+- **Light and dark**: the site follows the operating system by default, and the button in the header switches it; the choice is remembered.
+- **Motion**
+  - When the system's “reduce motion” setting is on, or “Animation” is turned off under sound and motion in the header, the hero conversation is shown all at once, and the scrolling, scorpion cat, number, chart and button animations are disabled.
+  - The hero conversation appears one message at a time as you scroll; it doesn't play on its own.
+  - The scorpion cat is decoration and doesn't cover content; the hints it gives are also written in each section, and screen readers don't read them.
+  - For numbers that count up from 0, screen readers only get the final value.
+- **Sound and video**: the video doesn't autoplay. Background music and meows are off by default. Turning them on is remembered, but on your next visit they play only after you press the button. Background music pauses while the video plays.
+- **Semantics**: there are header, navigation, main and footer landmarks, and heading levels don't skip. Each language has its own URL and `<html lang>`; form fields have labels, and tables have captions and `scope`.
+- **Status messages**: the check result is announced as a one-line summary only, about 0.7 seconds after you stop typing and only when the result changes. The result of copying a command, a failure to load the background music, and what the scorpion cat in the hero says are announced with `role="status"`.
+- **Zoom and reflow**: at a width of 320 CSS px no horizontal scrolling is needed, and nothing overflows with the WCAG 1.4.12 text spacing settings applied. Font sizes use rem, so they follow the browser's settings.
+- **Touch**: buttons are at least 34 px, header icon buttons on narrow screens 40 px, and input fields at least 44 px tall, all meeting the WCAG 2.5.8 minimum size.
+- **No third-party resources**: loading the pages made no requests to other sites in testing.
+- **Without JavaScript**: all text content can be read, and the four steps are all listed at once (without the sample output); buttons that can't work are hidden, and “Check before you send” shows an explanation instead.
+- **Printing**: the full hero conversation, the four steps with their sample output, the eval table, the FAQ answers and the video's text version are printed; the header and controls aren't.
 
 ## How it was tested
 
-Tested in December 2026 and rechecked after fixes:
+Tested in December 2026:
 
-- **Hands-on**: Chrome 159 driven by Playwright on Windows 11. Window sizes 1440×900, 1280×800, 640×400, 390×844, 320×640 and 320×256; light and dark, including switching by hand; all four languages; Tab and Esc; text spacing settings applied; JavaScript turned off. Printing, reduced motion and forced colors (Windows high contrast) were checked with the browser's emulation.
+- **Hands-on**: Chrome 159 driven by Playwright on Windows 11, with six window sizes (1440×900 to 320×256), light and dark, all four languages, keyboard operation, text spacing settings and JavaScript turned off. Printing, reduced motion and forced colors (Windows high contrast) were checked with the browser's emulation.
 - **Contrast**: calculated from the color values in the CSS, not measured from on-screen pixels.
-- **Automated**: Lighthouse 13.7 scores all four language pages 100 on accessibility in both its mobile and desktop settings, and every audit in the agentic browsing category passes. Automated checks find only some problems and don't replace the hands-on testing above.
+- **Automated**: in Lighthouse 13.7's accessibility audit, all four languages score 100 in both the mobile and desktop settings. Automated checks find only some problems.
 - **Not yet tested**: screen readers (NVDA, JAWS, VoiceOver, TalkBack), physical mobile devices, actual printing, Firefox and Safari, and real browser zoom.
 
 ## Known limitations
 
-- **The demo video** is voiced in Mandarin, with Chinese and English subtitles burned into the picture, so they can't be turned off or resized. The closing line has no subtitle because the same words are the large slogan on screen. A text version below the video, in all four languages, gives each chapter's on-screen text, lines and rule cards, the closing line included. There is no separate captions track, Japanese or Korean subtitles, or audio description yet.
-- **Without JavaScript**, “Check before you send” can't recalculate, and the copy, theme, sound and video chapter buttons are not shown; the install command is still shown as text below the button and in the install section.
+- **The demo video** is voiced in Mandarin, with Chinese and English subtitles burned into the picture, so they can't be turned off or resized; there are also no Japanese or Korean subtitles and no audio description. A text version below the video, in four languages, gives each chapter's on-screen text, lines and rule cards.
+- **Without JavaScript**, “Check before you send” can't recalculate, and you have to select and copy the install command yourself.
 
 ## Reporting a barrier
 
 - [Open an issue](https://github.com/Scorpio-meow/Threads-skill/issues/new/choose) with “Project site issue”, choose “Accessibility barrier” as the type, and include your browser, device and any assistive technology.
 - If the issue form doesn't work for you, you can post in [Discussions](https://github.com/Scorpio-meow/Threads-skill/discussions) instead.
 
-This project is maintained by one person, who will reply as soon as possible. Fixes will be reflected in this statement and recorded in [CHANGELOG.md](/CHANGELOG.md).
+This project is maintained by one person, who will reply as soon as possible and update this statement after fixes.
 
-Last updated: 2026-12-13
+Last updated: 2026-12-26

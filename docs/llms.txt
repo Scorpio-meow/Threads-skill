@@ -1,8 +1,8 @@
 # Threads API Skill
 
-> An Agent Skill that teaches AI assistants Meta's Threads API: writing and debugging integration code, acting on the user's own account (post, reply, moderate, pull insights), and embedding Threads posts and profiles on websites. Distilled from Meta's official docs (synced 2026-12-25; the changelog's newest entry is still 2026-08-18, although Meta has revised the pages since, adding the Trending Topics API, quoting a post through its link, share links in oEmbed and the public 18+ rule from 2027-03-22 among other changes). Not an official Meta project.
+> An Agent Skill that teaches AI assistants Meta's Threads API: writing and debugging integration code, acting on the user's own account (post, reply, moderate, pull insights), and embedding Threads posts and profiles on websites. Distilled from Meta's official docs (synced 2026-12-25). Not an official Meta project.
 
-The skill is in the Agent Skills format: a `threads-api/` folder holding `SKILL.md` (English Markdown), `references/embedding.md` (embedding details, read when needed) and `scripts/threads_client.py` (the Python reference client). Statements come from Meta's docs unless tagged *(practice)* (engineering advice) or *(observed)* (live test results). Threads ads belong to the Marketing API and are out of scope.
+The skill is a folder in the Agent Skills format, written in English. Statements come from Meta's docs unless tagged *(practice)* (engineering advice) or *(observed)* (live test results). Threads ads belong to the Marketing API and are out of scope.
 
 Key concepts:
 
@@ -19,14 +19,14 @@ Key concepts:
 ## Usage
 
 - [README](https://raw.githubusercontent.com/Scorpio-meow/Threads-skill/main/README_en.md): Quick start with `bunx skills`; environment variables, token permissions and known limitations
-- [Installation guide](https://raw.githubusercontent.com/Scorpio-meow/Threads-skill/main/INSTALL_en.md): Installation with each tool's own installer or by hand for Claude Code, the Claude apps, ChatGPT, OpenAI Codex, GitHub Copilot, Cursor, Gemini CLI, Google Antigravity, Devin Desktop (formerly Windsurf), OpenCode, Cline, Kiro, JetBrains Junie and Roo Code, plus updating and removing
+- [Installation guide](https://raw.githubusercontent.com/Scorpio-meow/Threads-skill/main/INSTALL_en.md): Skill folders and installers for Claude Code, the Claude apps, ChatGPT, OpenAI Codex, GitHub Copilot, Cursor, Gemini CLI and other tools, plus updating and removing
 - [Agensi listing](https://agensi.io/skills/threads-api): The same skill on the Agensi marketplace, free; updates appear there after Agensi approves them
 
 ## Evaluation
 
 - [Benchmark summary](https://raw.githubusercontent.com/Scorpio-meow/Threads-skill/main/evals/BENCHMARK_en.md): With-skill vs without-skill results over eleven rounds, with time, token usage and the reason behind every failed check
 - [Eval set](https://raw.githubusercontent.com/Scorpio-meow/Threads-skill/main/evals/evals.json): Task prompts and the checklist items each answer is graded against
-- [Eval case folders](https://github.com/Scorpio-meow/Threads-skill/tree/main/evals): One folder per newer task (prompt.md, case.yaml, graders/), in skill-creator's case-folder format: tasks 14–16, plus the three written for version 1.10, two of which use the local mock API `mock_threads_api.py`.
+- [Eval case folders](https://github.com/Scorpio-meow/Threads-skill/tree/main/evals): One folder per newer task (prompt.md, case.yaml, graders/): tasks 14–16 and the three written for version 1.10
 
 ## Optional
 
