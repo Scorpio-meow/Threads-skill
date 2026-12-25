@@ -22,6 +22,7 @@ issue 和 PR 用繁中、英文、日文、韓文都可以。不論在哪裡發�
 |---|---|
 | [`threads-api/SKILL.md`](/threads-api/SKILL.md) | 技能本體，英文，共 14 節 |
 | [`threads-api/scripts/threads_client.py`](/threads-api/scripts/threads_client.py) | 參考用戶端，用法寫在 SKILL.md 第 14 節 |
+| [`threads-api/references/embedding.md`](/threads-api/references/embedding.md) | 嵌入貼文的細節（第 11.1–11.3 節），英文，AI 需要時才讀 |
 | [`evals/`](/evals/) | 評測：第 1–13 題在 `evals.json`，第 14 題起每題一個資料夾（`prompt.md`、`case.yaml`、`graders/`）；`BENCHMARK*.md` 是摘要（四語），`benchmark.json` 是逐條判定 |
 | [`docs/`](/docs/) | 介紹網站，由 [`.github/workflows/pages.yml`](/.github/workflows/pages.yml) 部署到 GitHub Pages（不含 `docs/_src`）；`sitemap.xml` 在部署時產生，不放進 repo |
 | `README*.md` | 專案說明（四語） |

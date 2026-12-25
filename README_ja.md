@@ -22,7 +22,7 @@ AI アシスタントが Meta Threads API を使いこなせるようにしま�
 
 > Meta 公式のプロジェクトではありません。
 
-スキルは [Agent Skills](https://agentskills.io) オープン形式（フォルダ 1 つと `SKILL.md` 1 ファイル）を採用しているので、Claude Code、Claude アプリ、ChatGPT、OpenAI Codex、GitHub Copilot、Cursor、Gemini CLI、Devin Desktop（旧 Windsurf）、OpenCode など 10 種類以上のツールにインストールできます。内容は Meta の公式ドキュメント（2026-12-22 に同期）と embed.js の実測をもとにまとめたものです。スキル本体は英語で書かれていますが、AI アシスタントはあなたの言語で返答します。以下では Claude を例にします。
+スキルは [Agent Skills](https://agentskills.io) オープン形式（フォルダ 1 つと `SKILL.md` 1 ファイル）を採用しているので、Claude Code、Claude アプリ、ChatGPT、OpenAI Codex、GitHub Copilot、Cursor、Gemini CLI、Devin Desktop（旧 Windsurf）、OpenCode など 10 種類以上のツールにインストールできます。内容は Meta の公式ドキュメント（2026-12-25 に同期）と embed.js の実測をもとにまとめたものです。スキル本体は英語で書かれていますが、AI アシスタントはあなたの言語で返答します。以下では Claude を例にします。
 
 https://github.com/user-attachments/assets/155e8ce8-7eba-47c2-a654-95406041771c
 
@@ -147,14 +147,14 @@ App Review を通過するまでは、権限は App のテスターのアカウ�
 |---|---|
 | 1 | 基本概念：API のベース URL、2 段階の投稿、container ID と media ID の違い、書き込み用と読み取り用で列挙値が異なること |
 | 2–3 | 開発モード・代行操作モードのワークフロー |
-| 4 | 投稿：投稿の種類ごとの手順、パラメータ、機能の互換性、文字数とメディアの仕様、container のステータス |
+| 4 | 投稿：投稿の種類ごとの手順と連投、パラメータ、機能の互換性、文字数とメディアの仕様、container のステータス |
 | 5 | 取得と検索：プロフィール、投稿、メンション、公開アカウント、キーワード・トピックタグ、場所、トレンドトピック、ページング |
 | 6 | リプライの管理：取得、非表示、リプライの承認 |
-| 7 | インサイト（Insights）：投稿単位とアカウント単位の指標 |
-| 8 | 権限、App Review、OAuth、トークンの延長 |
+| 7 | インサイト（Insights）：投稿単位とアカウント単位の指標、自分の最近の投稿の中央値との比較 |
+| 8 | 権限、自分のアカウントのトークンを取得する手順、App Review、OAuth、トークンの延長 |
 | 9 | クォータとレート制限 |
-| 10 | Webhook |
-| 11 | 投稿とプロフィールの埋め込み：oEmbed、embed.js、埋め込みページの高さの報告、`/embed/` の直接埋め込み、大量に埋め込むときのペース調整と失敗時の処理、Web Intents |
+| 10 | Webhook：検証、署名、実際に届くデータの形式、重複の除去 |
+| 11 | 投稿とプロフィールの埋め込み（詳細は [`references/embedding.md`](threads-api/references/embedding.md) にあり、必要なときだけ読み込みます）：oEmbed、embed.js、埋め込みページの高さの報告、`/embed/` の直接埋め込み、大量に埋め込むときのペース調整と失敗時の処理、Web Intents |
 | 12 | トラブルシューティング：よくあるエラーの原因と対処法 |
 | 13 | 公式サンプルのうちそのまま真似してはいけない箇所 |
 | 14 | リファレンスクライアントの使い方と spec の例 |
@@ -167,9 +167,11 @@ App Review を通過するまでは、権限は App のテスターのアカウ�
 
 ```bash
 python3 threads-api/scripts/threads_client.py get me fields=id,username   # アカウントを確認
+python3 threads-api/scripts/threads_client.py report limit=30             # 最近の投稿の成績を中央値と並べて表示
 python3 threads-api/scripts/threads_client.py check spec.json             # ローカルで内容をチェックするだけで、API は呼び出さない
-python3 threads-api/scripts/threads_client.py publish spec.json           # チェック → container を作成 → 処理完了を待つ → 公開 → URL を表示
+python3 threads-api/scripts/threads_client.py publish spec.json           # チェック → container を作成 → 処理完了を待つ → 公開 → URL を表示。中断しても同じ行を再実行すれば続きから
 python3 threads-api/scripts/threads_client.py delete <media-id>           # 投稿を削除（元に戻せない）
+python3 threads-api/scripts/threads_client.py refresh                     # .env の長期トークンを、表示せずに更新
 ```
 
 `spec.json` には container のパラメータを書きます。たとえばアンケート付きの投稿なら次のとおりです。
@@ -177,6 +179,8 @@ python3 threads-api/scripts/threads_client.py delete <media-id>           # 投�
 ```json
 {"media_type": "TEXT", "text": "浅煎りと深煎り、どっち？", "poll_attachment": {"option_a": "浅煎り", "option_b": "深煎り"}}
 ```
+
+ファイル全体を spec のリストにすると、それぞれが直前の投稿に返信する連投になります。`publish` は container ID を `spec.json.containers.json` に記録するので、同じ spec を再実行しても続きから進むだけで、二重に投稿されることはありません。同じ内容をあえてもう一度投稿するときは、先にこのファイルを削除します。
 
 ## テスト結果
 
@@ -198,8 +202,11 @@ python3 threads-api/scripts/threads_client.py delete <media-id>           # 投�
 - 公式ドキュメントには、互いに矛盾していたりあいまいだったりする箇所がいくつかあります。たとえば、oEmbed にトークンが必要かどうか、ゴースト投稿に非対応の機能を付けたときに API がエラーを返すのか無視するのか、webhook に App Review が必要かどうか、などです。
 - embed.js の読み込みの挙動と埋め込みページの高さの報告は公式ドキュメントに書かれておらず、2026 年 10–11 月に embed.js のコードを読んだ結果、実測、2 つの実際のプロジェクトでの経験に基づいています。Meta がいつ変更してもおかしくありません。
 - バージョン 1.6・1.7 の変更の一部（`is_made_with_ai`、プロフィールの埋め込み、`theme`、高さ 0 の原因と再試行の方法、画像の縮小ルール）は、まだ評価を再実行していません。ラウンド 11 は 1.8 の変更の大部分と Trending Topics API を扱っていますが、`Authorization` ヘッダーと場所の検索の変更に対応する問題はありません。これらの新しい内容はいずれもまだ実際には呼び出していません。1.9 の共有リンクのルールは oEmbed と embed.js で実際に試しましたが、対応する評価の問題はまだありません。
-- 公式ドキュメントは 2026-12-22 に同期しており、changelog の最新の項目は引き続き 2026-08-18 のものです。Meta は changelog に記載せずにドキュメントを変更することもあるため、それ以降の変更は[公式 changelog](https://developers.facebook.com/documentation/threads/changelog) と各ページのドキュメントを参照してください。
-- 公式ドキュメントには Threads MCP server のページが載っていましたが、タイトルしかないまま、2026-12-11 の時点で `llms.txt` から外れています。スキルはこれがあることを伝えるだけです。
+- 1.10 の変更は 4 問で 1.9 と比較しました（各バージョン 1 回ずつ）。1.10 は 34 項目すべて、1.9 は 32 項目に合格しています。最も差が出たのは Webhook で、実際の通知と同じ配列形式で試すと、1.9 で書いたエンドポイントは毎回 500 を返し、1.10 で書いたものはすべて正しく保存しました。第 11～13 問も 1.10 で実行し、埋め込みの説明を移したことによる後退がないことを確認しました。スキルなしの実行はしていないため、上の表には含めていません。`refresh`、`exchange`、予約投稿、トークンを取得する手順に対応する問題はありません。
+- 公式ドキュメントは 2026-12-25 に同期しており、changelog の最新の項目は引き続き 2026-08-18 のものです。Meta は changelog に記載せずにドキュメントを変更することもあるため、それ以降の変更は[公式 changelog](https://developers.facebook.com/documentation/threads/changelog) と各ページのドキュメントを参照してください。
+- Meta は公式の Threads MCP server を準備しています。2026-12-25 の時点で [MCP ドキュメントの索引](https://developers.facebook.com/documentation/mcp/llms.txt)にある 8 ページはまだタイトルだけなので、スキルはこれがあることを伝えるだけです。
+- 公式ドキュメントによると、2027-03-22 以降に Threads API を使えるのは、公開かつ 18 歳以上のアカウントだけです。それ以上の詳細は書かれていません。
+- Webhook の `values` が実際には配列で届くことと、署名に Threads App の secret を使うことは、2 つの公開プロジェクトが受け取った実際の通知に基づいており、公式の例とは異なります。`mentions` と `delete` の実例はまだ確認できていません。
 - Threads 広告（Marketing API の範囲）は対象外です。
 
 ## コントリビューション

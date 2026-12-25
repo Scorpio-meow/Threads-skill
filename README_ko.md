@@ -22,7 +22,7 @@ AI 어시스턴트가 Meta Threads API를 제대로 다룰 수 있게 해 줍니
 
 > 이 프로젝트는 Meta 공식 프로젝트가 아닙니다.
 
-스킬은 [Agent Skills](https://agentskills.io) 오픈 형식(폴더 하나와 `SKILL.md` 파일 하나)을 따르므로 Claude Code, Claude 앱, ChatGPT, OpenAI Codex, GitHub Copilot, Cursor, Gemini CLI, Devin Desktop(구 Windsurf), OpenCode 등 10가지가 넘는 도구에 설치할 수 있습니다. 내용은 Meta 공식 문서(2026-12-22 동기화)와 embed.js 실측을 바탕으로 정리했습니다. 스킬 자체는 영어로 작성되어 있지만 AI 어시스턴트는 여러분의 언어로 답하며, 아래에서는 Claude를 예로 듭니다.
+스킬은 [Agent Skills](https://agentskills.io) 오픈 형식(폴더 하나와 `SKILL.md` 파일 하나)을 따르므로 Claude Code, Claude 앱, ChatGPT, OpenAI Codex, GitHub Copilot, Cursor, Gemini CLI, Devin Desktop(구 Windsurf), OpenCode 등 10가지가 넘는 도구에 설치할 수 있습니다. 내용은 Meta 공식 문서(2026-12-25 동기화)와 embed.js 실측을 바탕으로 정리했습니다. 스킬 자체는 영어로 작성되어 있지만 AI 어시스턴트는 여러분의 언어로 답하며, 아래에서는 Claude를 예로 듭니다.
 
 https://github.com/user-attachments/assets/155e8ce8-7eba-47c2-a654-95406041771c
 
@@ -147,14 +147,14 @@ App Review를 통과하기 전에는 권한을 앱의 테스터 계정에만 쓸
 |---|---|
 | 1 | 핵심 개념: API 주소, 2단계 게시, container ID와 media ID의 차이, 쓰기와 읽기의 열거값이 다른 점 |
 | 2–3 | 개발 모드, 대행 모드의 작업 흐름 |
-| 4 | 게시: 게시물 유형별 흐름, 파라미터, 기능 호환성, 글자 수와 미디어 사양, container 상태 |
+| 4 | 게시: 게시물 유형별 흐름과 연속 게시, 파라미터, 기능 호환성, 글자 수와 미디어 사양, container 상태 |
 | 5 | 읽기와 검색: 프로필, 게시물, 멘션, 공개 계정, 키워드·토픽 태그, 위치, 트렌드 토픽, 페이지네이션 |
 | 6 | 답글과 답글 관리: 읽기, 숨기기, 답글 검토 |
-| 7 | 인사이트(Insights): 게시물 단위와 계정 단위 지표 |
-| 8 | 권한, App Review, OAuth, 토큰 갱신 |
+| 7 | 인사이트(Insights): 게시물 단위와 계정 단위 지표, 내 최근 게시물의 중앙값과 비교 |
+| 8 | 권한, 내 계정의 토큰을 받는 순서, App Review, OAuth, 토큰 갱신 |
 | 9 | 할당량과 레이트 리밋 |
-| 10 | Webhook |
-| 11 | 게시물과 프로필 임베드: oEmbed, embed.js, 임베드 페이지의 높이 보고, `/embed/` 직접 임베드, 대량 임베드 시 속도 조절과 실패 처리, Web Intents |
+| 10 | Webhook: 검증, 서명, 실제로 도착하는 데이터 형식, 중복 제거 |
+| 11 | 게시물과 프로필 임베드(자세한 내용은 [`references/embedding.md`](threads-api/references/embedding.md)에 있으며 필요할 때만 읽음): oEmbed, embed.js, 임베드 페이지의 높이 보고, `/embed/` 직접 임베드, 대량 임베드 시 속도 조절과 실패 처리, Web Intents |
 | 12 | 문제 해결: 자주 발생하는 오류의 원인과 해결 방법 |
 | 13 | 공식 예제 중 그대로 따라 하면 안 되는 부분 |
 | 14 | 참조 클라이언트 사용법과 spec 예시 |
@@ -167,9 +167,11 @@ App Review를 통과하기 전에는 권한을 앱의 테스터 계정에만 쓸
 
 ```bash
 python3 threads-api/scripts/threads_client.py get me fields=id,username   # 계정 확인
+python3 threads-api/scripts/threads_client.py report limit=30             # 최근 게시물의 성과를 중앙값과 함께 표시
 python3 threads-api/scripts/threads_client.py check spec.json             # 로컬에서 내용만 검사, API 호출 없음
-python3 threads-api/scripts/threads_client.py publish spec.json           # 검사 → container 생성 → 처리 완료 대기 → 게시 → URL 출력
+python3 threads-api/scripts/threads_client.py publish spec.json           # 검사 → container 생성 → 처리 완료 대기 → 게시 → URL 출력. 중단되면 같은 줄을 다시 실행해 이어서 진행
 python3 threads-api/scripts/threads_client.py delete <media-id>           # 게시물 삭제, 되돌릴 수 없음
+python3 threads-api/scripts/threads_client.py refresh                     # .env의 장기 토큰을 출력하지 않고 갱신
 ```
 
 `spec.json`에는 container 파라미터를 넣습니다. 예를 들어 투표가 붙은 게시물은 다음과 같습니다.
@@ -177,6 +179,8 @@ python3 threads-api/scripts/threads_client.py delete <media-id>           # 게�
 ```json
 {"media_type": "TEXT", "text": "라이트 로스트 vs 다크 로스트?", "poll_attachment": {"option_a": "라이트", "option_b": "다크"}}
 ```
+
+파일 전체를 spec 목록으로 쓰면 각 게시물이 바로 앞 게시물에 답글로 달리는 연속 게시물이 됩니다. `publish`는 container ID를 `spec.json.containers.json`에 기록하므로, 같은 spec을 다시 실행해도 이어서 진행할 뿐 중복으로 게시하지 않습니다. 같은 내용을 일부러 한 번 더 올리려면 먼저 이 파일을 삭제하세요.
 
 ## 테스트 결과
 
@@ -198,8 +202,11 @@ python3 threads-api/scripts/threads_client.py delete <media-id>           # 게�
 - 공식 문서에는 서로 모순되거나 불분명한 부분이 몇 군데 있습니다. 예를 들어 oEmbed에 토큰이 필요한지, 고스트 게시물에 지원하지 않는 기능을 붙이면 API가 오류를 내는지 그냥 무시하는지, webhook에 App Review가 필요한지 등입니다.
 - embed.js의 로딩 동작과 임베드 페이지의 높이 보고는 공식 문서에 없으며, 2026년 10–11월에 embed.js를 읽고 직접 테스트한 결과와 실제 프로젝트 두 개의 경험에서 나온 것입니다. Meta가 언제든 바꿀 수 있습니다.
 - 1.6, 1.7 버전의 변경 사항 중 일부(`is_made_with_ai`, 프로필 임베드, `theme`, 높이 0의 원인과 재시도 방법, 이미지 축소 규칙)는 아직 평가를 다시 실행하지 않았습니다. 11라운드는 1.8 변경 사항의 대부분과 Trending Topics API를 다뤘고, `Authorization` 헤더와 위치 검색의 변경 사항에는 해당하는 문제가 없습니다. 이 새 내용은 모두 아직 실제로 호출해 보지 않았습니다. 1.9의 공유 링크 규칙은 oEmbed와 embed.js로 실제로 시험해 봤지만, 아직 평가 문제는 없습니다.
-- 공식 문서는 2026-12-22에 동기화했고, changelog의 최신 항목은 여전히 2026-08-18입니다. Meta는 changelog에 기록하지 않고 문서를 고치기도 하므로, 이후 변경 사항은 [공식 changelog](https://developers.facebook.com/documentation/threads/changelog)와 각 페이지의 문서를 따르세요.
-- 공식 문서에 실렸던 Threads MCP server 페이지는 제목만 있는 상태로 2026-12-11 기준 `llms.txt`에서 빠졌습니다. 스킬은 이런 서버가 있다는 점만 알립니다.
+- 1.10의 변경 사항은 4개 문제로 1.9와 비교했습니다(버전마다 한 번씩 실행). 1.10은 34개 항목을 모두 통과했고 1.9는 32개를 통과했습니다. 가장 큰 차이는 Webhook이었습니다. 실제 알림과 같은 배열 형식으로 시험하면 1.9로 작성한 엔드포인트는 매번 500을 반환했고, 1.10으로 작성한 것은 모두 올바르게 저장했습니다. 11~13번 문제도 1.10으로 실행해, 임베드 설명을 옮긴 뒤 퇴보가 없음을 확인했습니다. 스킬 없이 실행한 결과가 없어 위 표에는 넣지 않았습니다. `refresh`, `exchange`, 예약 게시, 토큰을 받는 순서에 해당하는 문제는 없습니다.
+- 공식 문서는 2026-12-25에 동기화했고, changelog의 최신 항목은 여전히 2026-08-18입니다. Meta는 changelog에 기록하지 않고 문서를 고치기도 하므로, 이후 변경 사항은 [공식 changelog](https://developers.facebook.com/documentation/threads/changelog)와 각 페이지의 문서를 따르세요.
+- Meta가 공식 Threads MCP server를 준비하고 있습니다. 2026-12-25 기준 [MCP 문서 목록](https://developers.facebook.com/documentation/mcp/llms.txt)의 8개 페이지는 아직 제목만 있어서, 스킬은 이런 서버가 있다는 점만 알립니다.
+- 공식 문서에 따르면 2027-03-22부터는 공개 상태이면서 만 18세 이상인 계정만 Threads API를 쓸 수 있습니다. 그 밖의 세부 내용은 없습니다.
+- Webhook의 `values`가 실제로는 배열로 오고 서명에 Threads 앱 시크릿을 쓴다는 점은 공개 프로젝트 두 곳이 받은 실제 알림에 근거하며, 공식 예시와 다릅니다. `mentions`와 `delete`는 아직 실제 사례를 확인하지 못했습니다.
 - Threads 광고(Marketing API에 속함)는 다루지 않습니다.
 
 ## 기여하기

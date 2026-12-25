@@ -22,6 +22,7 @@ You can write issues and PRs in Traditional Chinese, English, Japanese or Korean
 |---|---|
 | [`threads-api/SKILL.md`](/threads-api/SKILL.md) | The skill itself, in English, 14 sections |
 | [`threads-api/scripts/threads_client.py`](/threads-api/scripts/threads_client.py) | The reference client; section 14 of SKILL.md explains how to run it |
+| [`threads-api/references/embedding.md`](/threads-api/references/embedding.md) | Embedding details (sections 11.1–11.3), in English; the AI reads it only when needed |
 | [`evals/`](/evals/) | Evals: tasks 1–13 are in `evals.json`, and from task 14 on each task has its own folder (`prompt.md`, `case.yaml`, `graders/`); `BENCHMARK*.md` is the summary (four languages), and `benchmark.json` holds the per-check verdicts |
 | [`docs/`](/docs/) | Project site, deployed to GitHub Pages by [`.github/workflows/pages.yml`](/.github/workflows/pages.yml) (without `docs/_src`); `sitemap.xml` is generated at deploy time and isn't kept in the repo |
 | `README*.md` | Project overview (four languages) |

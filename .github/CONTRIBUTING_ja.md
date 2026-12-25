@@ -22,6 +22,7 @@ issue や PR は繁体字中国語、英語、日本語、韓国語のどれで�
 |---|---|
 | [`threads-api/SKILL.md`](/threads-api/SKILL.md) | スキル本体。英語、全 14 節 |
 | [`threads-api/scripts/threads_client.py`](/threads-api/scripts/threads_client.py) | 参考クライアント。使い方は SKILL.md 第 14 節 |
+| [`threads-api/references/embedding.md`](/threads-api/references/embedding.md) | 埋め込みの詳細（第 11.1–11.3 節）。英語。AI が必要なときだけ読みます |
 | [`evals/`](/evals/) | 評価：問題 1–13 は `evals.json`、問題 14 以降は 1 問につき 1 フォルダ（`prompt.md`、`case.yaml`、`graders/`）。`BENCHMARK*.md` は概要（4 言語）、`benchmark.json` は項目ごとの判定 |
 | [`docs/`](/docs/) | 紹介サイト。[`.github/workflows/pages.yml`](/.github/workflows/pages.yml) が GitHub Pages にデプロイ（`docs/_src` は含めない）。`sitemap.xml` はデプロイ時に生成し、リポジトリには置かない |
 | `README*.md` | プロジェクトの説明（4 言語） |

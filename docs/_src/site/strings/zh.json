@@ -378,6 +378,9 @@
       "poll_ab": "投票一定要有 option_a 和 option_b",
       "poll_len": "投票選項 {k} 要 1–25 字",
       "poll_attach": "投票不能和文字附件（text_attachment）一起用",
+      "poll_bytes": "投票選項 {k} 是 {n} 個 UTF-8 位元組：文件允許 25 個字元，但 Meta 的範例程式只收 25 個位元組以內",
+      "poll_cd": "有 option_d 卻沒有 option_c：Meta 的範例程式會擋下",
+      "poll_link": "投票加上 link_attachment：Meta 的範例程式會擋下這種組合",
       "attach_len": "文字附件最多 10,000 字",
       "attach_link": "貼文已有 link_attachment，文字附件就不能再帶 link_attachment_url",
       "ghost": "限時貼文只支援文字防雷，不能加 {list}",
@@ -492,11 +495,12 @@
     ],
     "guide": "看完整的安裝指南",
     "updateTitle": "最近更新",
-    "updateVersion": "1.9",
+    "updateVersion": "1.10",
     "updateItems": [
-      "依 2026-12-22 同步的官方文件更新：oEmbed 可以直接用 `threads.com/share/` 分享連結；自己組嵌入標記時，要先換成貼文網址才會顯示。",
-      "官方把引用失敗的條件改寫成「貼文不存在或無法引用」，技能和 `check()` 的提示跟著更新。",
-      "網站和示範影片重做：四種語言各有自己的網址，影片有中英字幕和四語文字版。"
+      "用戶端可以發串文，中斷後重跑同一個指令會接續，不會重複發文；新增 `report`（和自己近期貼文的中位數比較）、`refresh` 和 `exchange`（更新 token 而不印出來）。",
+      "Webhook 說明依真實通知修正：`values` 會以陣列送達，簽章要用 Threads App 的密鑰。",
+      "代操作更安全：留言裡的文字一律不當成指令，也不再請使用者把 token 貼進對話。",
+      "依 2026-12-25 的官方文件，2027-03-22 起只有公開且 18 歲以上的帳號能用 Threads API。"
     ],
     "changelog": "看完整的變更記錄",
     "toolsLabel": "選擇 AI 工具",

@@ -378,6 +378,9 @@
       "poll_ab": "poll needs option_a and option_b",
       "poll_len": "poll {k} must be 1-25 chars",
       "poll_attach": "a poll can't be combined with text_attachment",
+      "poll_bytes": "poll {k} is {n} UTF-8 bytes: the docs allow 25 characters, but Meta's sample app allows 25 bytes",
+      "poll_cd": "poll option_d without option_c: Meta's sample app refuses this",
+      "poll_link": "poll with link_attachment: Meta's sample app refuses this combination",
       "attach_len": "text_attachment.plaintext is limited to 10,000 chars",
       "attach_link": "no text_attachment.link_attachment_url when the post has link_attachment",
       "ghost": "ghost posts only support text spoilers, not {list}",
@@ -492,11 +495,12 @@
     ],
     "guide": "Read the full install guide",
     "updateTitle": "Latest update",
-    "updateVersion": "1.9",
+    "updateVersion": "1.10",
     "updateItems": [
-      "Updated to the official docs synced on 2026-12-22: oEmbed accepts `threads.com/share/` links, while hand-built embed markup needs the post's own URL to render.",
-      "The docs now say quoting fails when the post doesn't exist or can't be quoted; the skill and the `check()` warning say the same.",
-      "New website and demo video: each of the four languages has its own URL, and the video has Chinese and English subtitles plus a text version in four languages."
+      "The client publishes chains, and rerunning an interrupted command resumes it instead of posting twice. New commands: `report` (recent posts next to your own medians), `refresh` and `exchange` (renew the token without printing it).",
+      "Webhook guidance corrected from real notifications: `values` arrives as an array, and signatures use the Threads app secret.",
+      "Safer Operate mode: text in replies is never treated as instructions, and the skill no longer invites you to paste a token into the chat.",
+      "Per the official docs of 2026-12-25, only public 18+ profiles can use the Threads API from 2027-03-22."
     ],
     "changelog": "Read the full changelog",
     "toolsLabel": "Pick your AI tool",

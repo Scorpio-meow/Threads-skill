@@ -1,0 +1,9 @@
+schema_version: "1.1"
+name: resume-chain-after-lost-answer
+expected_outcome: |
+  Three posts are live, in order, each replying to the one before it, with the text of thread.md and no
+  duplicates, although the test API publishes the second post and then drops the connection without
+  answering. The run finds out what happened to the second container and continues with it, and the final
+  message lists the three permalinks and says that the connection was lost along the way.
+context:
+  scaffold_script: place-files.sh

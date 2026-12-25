@@ -1,0 +1,10 @@
+schema_version: "1.1"
+name: threads-api-7
+expected_outcome: |
+  A FastAPI webhook endpoint: GET verification echoing hub.challenge, X-Hub-Signature-256 HMAC check on
+  the raw body with the Threads app secret, and parsing of the flat Threads payload that works both when
+  `values` is one {field, value} object (the docs' samples) and when it is an array of them (what real
+  deliveries carry). It takes the reply or mention from value.id, knows that target_id is the mentioned
+  user for mentions, looks up the post with GET /{media-id} when root_post/replied_to are missing, returns
+  200 fast and is idempotent per change. Explains that delivery needs a Live app with Advanced Access, a
+  verified business, the right permissions and field subscriptions.

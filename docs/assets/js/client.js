@@ -50,9 +50,14 @@ function check(spec, child = false) {
   const poll = spec.poll_attachment;
   if (truthy(poll)) {
     if (!(poll.option_a && poll.option_b)) add(p, "poll_ab", "poll needs option_a and option_b");
-    for (const k of ["option_a", "option_b", "option_c", "option_d"]) {
-      if (k in poll && !(cpLen(poll[k]) >= 1 && cpLen(poll[k]) <= 25)) add(p, "poll_len", `poll ${k} must be 1-25 chars`, { k });
+    const opts = ["option_a", "option_b", "option_c", "option_d"].filter((k) => k in poll).map((k) => [k, String(poll[k])]);
+    for (const [k, v] of opts) if (!(cpLen(v) >= 1 && cpLen(v) <= 25)) add(p, "poll_len", `poll ${k} must be 1-25 chars`, { k });
+    for (const [k, v] of opts) {
+      const n = cps(v).reduce((sum, cp) => sum + utf8(cp), 0);
+      if (cpLen(v) <= 25 && n > 25) add(w, "poll_bytes", `poll ${k} is ${n} UTF-8 bytes: the docs allow 25 characters, but Meta's sample app allows 25 bytes`, { k, n });
     }
+    if (poll.option_d && !poll.option_c) add(w, "poll_cd", "poll option_d without option_c: Meta's sample app refuses this");
+    if (truthy(spec.link_attachment)) add(w, "poll_link", "poll with link_attachment: Meta's sample app refuses this combination");
     if (truthy(spec.text_attachment)) add(p, "poll_attach", "a poll can't be combined with text_attachment");
   }
   const att = spec.text_attachment;

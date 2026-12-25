@@ -22,6 +22,7 @@ issue와 PR은 번체 중국어, 영어, 일본어, 한국어 중 어느 언어�
 |---|---|
 | [`threads-api/SKILL.md`](/threads-api/SKILL.md) | 스킬 본체. 영어, 총 14개 섹션 |
 | [`threads-api/scripts/threads_client.py`](/threads-api/scripts/threads_client.py) | 참고 클라이언트. 사용법은 SKILL.md 14절 |
+| [`threads-api/references/embedding.md`](/threads-api/references/embedding.md) | 임베드 세부 내용(11.1–11.3절). 영어. AI가 필요할 때만 읽음 |
 | [`evals/`](/evals/) | 평가. 1–13번 문제는 `evals.json`에 있고, 14번 문제부터는 문제마다 폴더 하나(`prompt.md`, `case.yaml`, `graders/`). `BENCHMARK*.md`는 요약(4개 언어), `benchmark.json`은 항목별 판정 |
 | [`docs/`](/docs/) | 소개 사이트. [`.github/workflows/pages.yml`](/.github/workflows/pages.yml)이 GitHub Pages로 배포(`docs/_src` 제외). `sitemap.xml`은 배포할 때 만들며 저장소에는 두지 않음 |
 | `README*.md` | 프로젝트 설명(4개 언어) |

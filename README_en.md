@@ -22,7 +22,7 @@ Teaches AI assistants the Meta Threads API: writing integration code, operating 
 
 > This project is not an official Meta project.
 
-The skill is built in the [Agent Skills](https://agentskills.io) open format (one folder plus a `SKILL.md`), so it installs in more than a dozen tools, including Claude Code, the Claude apps, ChatGPT, OpenAI Codex, GitHub Copilot, Cursor, Gemini CLI, Devin Desktop (formerly Windsurf) and OpenCode. Its content is distilled from Meta's official documentation (synced 2026-12-22) and live tests of embed.js. The skill itself is written in English, and the assistant replies in your language; the examples below use Claude.
+The skill is built in the [Agent Skills](https://agentskills.io) open format (one folder plus a `SKILL.md`), so it installs in more than a dozen tools, including Claude Code, the Claude apps, ChatGPT, OpenAI Codex, GitHub Copilot, Cursor, Gemini CLI, Devin Desktop (formerly Windsurf) and OpenCode. Its content is distilled from Meta's official documentation (synced 2026-12-25) and live tests of embed.js. The skill itself is written in English, and the assistant replies in your language; the examples below use Claude.
 
 https://github.com/user-attachments/assets/155e8ce8-7eba-47c2-a654-95406041771c
 
@@ -147,14 +147,14 @@ The skill itself is [`threads-api/SKILL.md`](threads-api/SKILL.md), organized in
 |---|---|
 | 1 | Core concepts: API base URL, two-step publishing, container ID vs. media ID, different enum values for writes and reads |
 | 2–3 | Build mode and Operate mode workflows |
-| 4 | Publishing: flows for each post type, parameters, feature compatibility, character and media limits, container status |
+| 4 | Publishing: flows for each post type and for chains, parameters, feature compatibility, character and media limits, container status |
 | 5 | Reading and search: profiles, posts, mentions, public profiles, keywords and topic tags, locations, trending topics, pagination |
 | 6 | Replies and moderation: reading, hiding, reply approvals |
-| 7 | Insights: per-post and account-level metrics |
-| 8 | Permissions, App Review, OAuth, token refresh |
+| 7 | Insights: per-post and account-level metrics, comparing posts with your own recent median |
+| 8 | Permissions, getting a token for your own account, App Review, OAuth, token refresh |
 | 9 | Quotas and rate limits |
-| 10 | Webhooks |
-| 11 | Embedding posts and profiles: oEmbed, embed.js, the embed page's height reports, embedding `/embed/` directly, pacing and failure handling for many embeds; Web Intents |
+| 10 | Webhooks: verification, signatures, the payload that really arrives, deduplication |
+| 11 | Embedding posts and profiles (details in [`references/embedding.md`](threads-api/references/embedding.md), read only when needed): oEmbed, embed.js, the embed page's height reports, embedding `/embed/` directly, pacing and failure handling for many embeds; Web Intents |
 | 12 | Troubleshooting: causes and fixes for common errors |
 | 13 | Things in the official examples that shouldn't be copied |
 | 14 | How to run the reference client, with spec examples |
@@ -167,9 +167,11 @@ Engineering advice is marked *(practice)* and live test results are marked *(obs
 
 ```bash
 python3 threads-api/scripts/threads_client.py get me fields=id,username   # Confirm the account
+python3 threads-api/scripts/threads_client.py report limit=30             # Insights of recent posts, next to their medians
 python3 threads-api/scripts/threads_client.py check spec.json             # Check content locally only, no API calls
-python3 threads-api/scripts/threads_client.py publish spec.json           # Check → create container → wait for processing → publish → print URL
+python3 threads-api/scripts/threads_client.py publish spec.json           # Check → create container → wait for processing → publish → print URL; rerun it to resume if it's interrupted
 python3 threads-api/scripts/threads_client.py delete <media-id>           # Delete a post; cannot be undone
+python3 threads-api/scripts/threads_client.py refresh                     # Renew the long-lived token in .env without printing it
 ```
 
 `spec.json` holds the container parameters. For example, a post with a poll:
@@ -177,6 +179,8 @@ python3 threads-api/scripts/threads_client.py delete <media-id>           # Dele
 ```json
 {"media_type": "TEXT", "text": "Light or dark roast?", "poll_attachment": {"option_a": "Light", "option_b": "Dark"}}
 ```
+
+Make the whole file a list of specs to publish a chain, each post replying to the one before it. `publish` records container IDs in `spec.json.containers.json`, so running the same spec again resumes it instead of posting twice; to post the same content again on purpose, delete that file first.
 
 ## Test results
 
@@ -198,8 +202,11 @@ Nearly every point lost without the skill came from not knowing the rules in the
 - The official docs contradict themselves or are unclear in a few places, such as whether oEmbed needs a token, whether the API errors out or silently ignores unsupported features on a ghost post, and whether webhooks require App Review.
 - embed.js's loading behavior and the embed page's height reports aren't documented; they come from reading embed.js, live tests and two real projects in October–November 2026, and Meta may change them at any time.
 - The evals haven't been rerun with some of the 1.6 and 1.7 changes (`is_made_with_ai`, profile embeds, `theme`, why embeds report a height of 0 and how to retry them, and the image scaling rules). Round 11 covers most of the 1.8 changes and the Trending Topics API, but the changes to the `Authorization` header and location search have no matching task; none of this new content has been called live yet. The 1.9 rules for share links were tried live with oEmbed and embed.js, but have no eval task yet.
-- The official docs were synced on 2026-12-22, and the changelog's newest entry is still 2026-08-18. Meta also changes the docs without recording it in the changelog, so for later changes, defer to the [official changelog](https://developers.facebook.com/documentation/threads/changelog) and the individual doc pages.
-- The official docs listed Threads MCP server pages that only ever had titles, and they were gone from `llms.txt` by 2026-12-11; the skill only mentions that the server exists.
+- The 1.10 changes were compared with 1.9 on 4 tasks, one run per version: 1.10 passed all 34 checks and 1.9 passed 32. Webhooks made the biggest difference: with the array format of real notifications, the endpoint written with 1.9 answered 500 every time, while the one written with 1.10 stored everything correctly. Tasks 11–13 were also run with 1.10 to confirm that moving the embedding guide caused no regression. There was no run without the skill, so this isn't in the table above; `refresh`, `exchange`, scheduled posting and the steps for getting a token have no matching task.
+- The official docs were synced on 2026-12-25, and the changelog's newest entry is still 2026-08-18. Meta also changes the docs without recording it in the changelog, so for later changes, defer to the [official changelog](https://developers.facebook.com/documentation/threads/changelog) and the individual doc pages.
+- Meta is preparing an official Threads MCP server: as of 2026-12-25 the eight pages in the [MCP docs index](https://developers.facebook.com/documentation/mcp/llms.txt) still have only titles, so the skill just mentions that it exists.
+- The docs say that from 2027-03-22 only public 18+ profiles will be able to use the Threads API, without further detail.
+- That a webhook's `values` arrives as an array and that the signature uses the Threads app secret comes from real notifications captured by two public projects, and differs from the official samples; no real `mentions` or `delete` notification has been seen yet.
 - Threads ads (part of the Marketing API) are not covered.
 
 ## Contributing
