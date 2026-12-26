@@ -16,17 +16,17 @@ Put the `threads-api` folder in one of the locations below, so you get `<skill f
 | Cursor | `cursor` | `~/.cursor/skills/` | `.cursor/skills/` | Type `/` in Agent chat and pick it |
 | Gemini CLI | `gemini-cli` | `~/.gemini/skills/` | `.gemini/skills/` | `/skills list` to check it loaded |
 | Google Antigravity | `antigravity` | `~/.gemini/config/skills/` | `.agents/skills/` | — |
-| Devin Desktop (formerly Windsurf) | `devin` | `~/.config/devin/skills/` | `.devin/skills/` | `@threads-api` |
+| Devin Desktop (formerly Windsurf) | `devin` | `~/.config/devin/skills/` | `.devin/skills/` | `/threads-api` |
 | OpenCode | `opencode` | `~/.config/opencode/skills/` | `.opencode/skills/` | — |
 | Cline | `cline` | `~/.cline/skills/` | `.cline/skills/` | `/threads-api` |
 | Kiro | `kiro-cli` | `~/.kiro/skills/` | `.kiro/skills/` | Type `/` and pick it |
 | JetBrains Junie | `junie` | `~/.junie/skills/` | `.junie/skills/` | `/threads-api` or `$threads-api` |
 | Roo Code | `roo` | `~/.roo/skills/` | `.roo/skills/` | — |
 
-On Windows, `~` is `%USERPROFILE%`. Every tool uses the skill automatically when the conversation calls for it; the "Invoke manually" column shows how to request it explicitly.
+On Windows, `~` is `%USERPROFILE%`, except for Devin: per the Devin CLI docs, its personal folder is `%APPDATA%\devin\skills\`. Every tool uses the skill automatically when the conversation calls for it; the "Invoke manually" column shows how to request it explicitly.
 
-- Codex, Copilot, Cursor, Gemini CLI, OpenCode, Devin Desktop, Junie and Roo Code also read `~/.agents/skills/`, so one copy there serves them all; Claude Code reads only `~/.claude/skills/`.
-- `bunx skills` keeps one copy in the shared `.agents/skills/` folder (`~/.agents/skills/` with `-g`) and links it for the other tools; if a tool doesn't see the skill, copy it by hand into the folder from the table.
+- Codex, Copilot, Cursor, Gemini CLI, OpenCode, Devin Desktop, Junie, Roo Code, Antigravity (app and CLI) and Kiro CLI (3.7.1 or later) also read `~/.agents/skills/`, so one copy there serves them all; Claude Code reads only `~/.claude/skills/`.
+- `bunx skills` keeps one copy in the shared `.agents/skills/` folder (`~/.agents/skills/` with `-g`) and links it for the other tools; if a tool doesn't see the skill, copy it by hand into the folder from the table. If you use `npx` instead, it needs Node.js 22.20 or later.
 - Other tools (Amp, Goose, Kilo Code, Trae, Qwen Code and more) can use `bunx skills` too; see the [skills README](https://github.com/vercel-labs/skills) for their `-a` values.
 - Devin Desktop still reads the Windsurf-era `~/.codeium/windsurf/skills/` and `.windsurf/skills/`.
 
@@ -85,16 +85,16 @@ If your tool doesn't pick up the new skill, restart it.
   ```
 
 - **Kiro**: in the Kiro panel, open **Agent Steering & Skills** → **+** → **Import a skill** → **GitHub**, and enter `https://github.com/Scorpio-meow/Threads-skill/tree/main/threads-api` as the URL. Kiro's docs don't say whether subfolders come along, so after importing, check that `scripts/threads_client.py` is there; if not, copy it by hand instead.
-- **Devin Desktop**: manage skills from **⋯** → **Skills** at the top right of the Cascade panel.
+- **Devin Desktop**: open the **Skills** tab on the **Customize** page of the Agents window to see which skills are loaded.
 - **Cline**: new skills are on by default; toggle them in the **Skills** tab at the bottom of the Cline panel.
 
 ## Claude apps (web/desktop)
 
-1. Turn on code execution: on Pro and Max plans, enable "Code execution and file creation" under **Settings > Capabilities**; on Team and Enterprise plans, an organization owner must enable "Code execution and file creation" and "Skills" in the organization settings.
+1. Turn on code execution: on Free, Pro, Max and Ultra plans, enable "Code execution and file creation" ("Create and edit files" in the updated layout) under **Settings > Capabilities**; on Team and Enterprise plans, an organization owner checks that both "Cloud code execution and file creation" and "Skills" are on in the **Policy** tab of **Organization settings > Plugins & skills**.
 2. Zip the `threads-api` folder **on its own**, with `threads-api/` at the top level. GitHub's "Download ZIP" is the whole repo, which can't be uploaded as is.
    - macOS/Linux: in the `Threads-skill` folder, run `zip -r ../threads-api.zip threads-api -x '*.DS_Store'`.
    - Windows: in File Explorer, right-click the `threads-api` folder → **Compress to ZIP file** (on Windows 10, **Send to → Compressed (zipped) folder**).
-3. Go to **Customize > Skills**, click **+** → **Create skill** → **Upload a skill**, and upload the ZIP. If your UI shows **Settings > Capabilities** instead, click **Upload skill** in its Skills section.
+3. In the sidebar, click **Plugins** (or open [claude.ai/plugins](https://claude.ai/plugins)) → **Add** → **Upload plugin**, and upload the ZIP. If your sidebar still shows **Customize**, go to **Customize > Skills** and click **+** → **Create skill** → **Upload a skill**.
 
 Uploaded skills are private to your account; to share one with your whole organization, an owner has to provision it. The environment here can't reach the Threads API by default, so run Operate mode on your own machine.
 
@@ -103,7 +103,7 @@ Uploaded skills are private to your account; to share one with your whole organi
 Skills in ChatGPT are currently available to eligible Business, Enterprise, Healthcare and Edu users, and workspace settings decide whether you can upload one ([official help article](https://help.openai.com/en/articles/20001066-skills-in-chatgpt)).
 
 1. Zip the `threads-api` folder as described in the previous section.
-2. In the sidebar, open **Plugins** → the **Skills** tab → **Create** → **Upload from your computer**, and upload the ZIP.
+2. In the sidebar, open **Plugins** → the **Skills** tab → **Add** → **Upload from your computer**, and upload the ZIP.
 3. Type `@` in a chat to pick `threads-api`, or let ChatGPT decide when to use it.
 
 Skills don't sync between ChatGPT and Codex yet, so install them separately.
@@ -120,7 +120,7 @@ Repository updates reach Agensi only after Agensi approves them.
 
 | Installed with | Update | Remove |
 |---|---|---|
-| `bunx skills` | `bunx skills update threads-api` | `bunx skills remove threads-api` |
+| `bunx skills` | `bunx skills update threads-api` | `bunx skills remove -g threads-api` (drop `-g` for a project-only install) |
 | `gh skill` | `gh skill update` | Delete the `threads-api` folder |
 | Codex (`$skill-installer`) | Delete the `~/.codex/skills/threads-api` folder, then install again | Delete the `~/.codex/skills/threads-api` folder |
 | Copilot CLI (`copilot skill add`) | Run `git pull` in the `Threads-skill` folder; in a running session, also run `/skills reload` | `copilot skill remove` with the path of the `threads-api` folder (the files stay) |
@@ -134,4 +134,4 @@ Kiro's docs don't cover updating or removing; the table is based on where import
 
 ## Official docs for each tool
 
-If paths or UIs change, defer to the official docs: [Claude Code](https://code.claude.com/docs/en/skills)・[Claude apps](https://support.claude.com/en/articles/12512180-using-skills-in-claude)・[ChatGPT](https://help.openai.com/en/articles/20001066-skills-in-chatgpt)・[OpenAI Codex](https://learn.chatgpt.com/docs/build-skills)・[GitHub Copilot](https://docs.github.com/en/copilot/how-tos/copilot-cli/customize-copilot/add-skills)・[VS Code](https://code.visualstudio.com/docs/agent-customization/agent-skills)・[Cursor](https://cursor.com/docs/skills)・[Gemini CLI](https://geminicli.com/docs/cli/skills/)・[Google Antigravity](https://antigravity.google/docs/skills)・[Devin Desktop](https://docs.devin.ai/desktop/cascade/skills)・[OpenCode](https://opencode.ai/docs/skills)・[Cline](https://docs.cline.bot/customization/skills)・[Kiro](https://kiro.dev/docs/skills/)・[JetBrains Junie](https://junie.jetbrains.com/docs/agent-skills.html)・[Roo Code](https://roocodeinc.github.io/Roo-Code/features/skills/)・[skills](https://github.com/vercel-labs/skills)・[gh skill](https://cli.github.com/manual/gh_skill_install)
+If paths or UIs change, defer to the official docs: [Claude Code](https://code.claude.com/docs/en/skills)・[Claude apps](https://support.claude.com/en/articles/12512180-using-skills-in-claude)・[ChatGPT](https://help.openai.com/en/articles/20001066-skills-in-chatgpt)・[OpenAI Codex](https://learn.chatgpt.com/docs/build-skills)・[GitHub Copilot](https://docs.github.com/en/copilot/how-tos/copilot-cli/customize-copilot/add-skills)・[VS Code](https://code.visualstudio.com/docs/agent-customization/agent-skills)・[Cursor (Grok Build)](https://docs.grok.com/build/agents-window/skills)・[Gemini CLI](https://geminicli.com/docs/cli/skills/)・[Google Antigravity](https://antigravity.google/docs/skills)・[Devin Desktop](https://docs.devin.ai/desktop/devin-local/customizations)・[OpenCode](https://opencode.ai/docs/skills)・[Cline](https://docs.cline.bot/customization/skills)・[Kiro](https://kiro.dev/docs/skills/)・[JetBrains Junie](https://junie.jetbrains.com/docs/agent-skills.html)・[Roo Code](https://roocodeinc.github.io/Roo-Code/features/skills/)・[skills](https://github.com/vercel-labs/skills)・[gh skill](https://cli.github.com/manual/gh_skill_install)

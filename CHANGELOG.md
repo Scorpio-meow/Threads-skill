@@ -9,6 +9,10 @@
 - 精簡四語文件和變更記錄的文字；README 的文件同步日期徽章改為 2026-12-25。
 - 網站示範影片的封面從 PNG 換成 WebP，從 418 KB 減為 89 KB。
 
+### Fixed
+
+- 安裝指南：`bunx skills` 的移除指令補上 `-g`，原本的寫法移除不了裝在個人資料夾的技能；Claude 應用程式、ChatGPT、Devin、Antigravity、Kiro、Cursor 的步驟、資料夾和連結依 2026-12-26 的官方文件更新。
+
 ### Removed
 
 - 網站不再使用的舊版截圖與 Logo。
