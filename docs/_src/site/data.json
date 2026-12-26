@@ -95,7 +95,7 @@
   },
   "video": {
     "src": "assets/media/threads-api-skill-demo.mp4",
-    "poster": "assets/media/threads-api-skill-01-cover.png",
+    "poster": "assets/media/threads-api-skill-01-cover.webp",
     "chapters": [
       0,
       4.4,
